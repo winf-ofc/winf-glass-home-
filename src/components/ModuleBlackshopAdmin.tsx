@@ -22,7 +22,7 @@ const ModuleBlackshopAdmin: React.FC = () => {
 
   if (currentRole !== 'Admin') return <div className="text-white p-5 md:p-8">Acesso Restrito. Painel Exclusivo da Matriz.</div>;
 
-  const filteredProducts = products.filter(p => p.name?.toLowerCase().includes(searchTerm.toLowerCase()));
+  const filteredProducts = (products || []).filter(p => (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()));
 
   const handleEdit = (product: any) => {
     setFormData(product);
@@ -39,7 +39,7 @@ const ModuleBlackshopAdmin: React.FC = () => {
   };
 
   const handleSave = async () => {
-    if (user?.id?.startsWith('proto-')) {
+    if (false) {
       alert("Aviso: No modo proto (demo), as alterações não serão salvas permanentemente no banco central. O banco precisaria estar online.");
       setIsEditing(null);
       return;

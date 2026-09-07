@@ -23,7 +23,8 @@ import {
   MapPin,
   Database,
   CreditCard,
-  Activity
+  Activity,
+  X
 } from "lucide-react";
 import { useWinf } from "../contexts/WinfContext";
 import { generateGeminiResponse } from '../lib/gemini';
@@ -92,114 +93,262 @@ const LICENSING_PLANS = [
 ];
 
 const SHOP_ITEMS = [
+  // 1. Vestuário & Lifestyle Oficial WINF™ (Coleção Oficial)
   {
-    id: "m5",
+    id: "bs_01",
     category: "merch",
-    classification: "Acessórios Elite",
-    name: "Óculos de Sol WINF™ DarkMode",
-    desc: "Construção em acetato premium fresado à mão. Lentes polarizadas com bloqueio UV 400 oficial e antirreflexo interno. Hastes com detalhe em metal fosco gravado a laser com logo WINF™. Acompanha estojo de couro sintético texturizado e flanela de microfibra de alta gramatura.",
-    price: 490,
-    img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=800&auto=format&fit=crop",
+    classification: "Uniforme Executivo",
+    name: "Camisa Polo Oficial WINF™ Black & Gold",
+    desc: "Camisa polo de corte executivo confeccionada em piquet nobre com elastano. Detalhes com friso dourado na gola estruturada e nas mangas, bordado de alta definição WINF™ e acabamento de alfaiataria técnica.",
+    price: 220,
+    img: "/images/blackshop/blackshop-01.png",
+    is_new: true,
   },
   {
-    id: "m6",
+    id: "bs_02",
     category: "merch",
-    classification: "Vestuário Técnico",
-    name: "Jaqueta Corta-Vento W-Pro",
-    desc: "Tecido tecnológico 100% impermeável e corta-vento com costuras seladas a quente. Logo refletivo de alta visibilidade aplicado no peito e nas costas, garantindo segurança noturna. Capuz anatômico ajustável e bolsos selados. Design tático, minimalista e ergonômico projetado para total mobilidade.",
-    price: 380,
-    img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop",
+    classification: "Vestuário Técnico Pro",
+    name: "Camisa Técnica Dry-Fit WINF™ Manga Longa",
+    desc: "Desenvolvida para o instalador de alta precisão. Microfibra com tecnologia de resfriamento evaporativo, proteção UV50+ e recortes anatômicos respiráveis. Secagem ultra-rápida e logo WINF™ emborrachado.",
+    price: 195,
+    img: "/images/blackshop/blackshop-02.png",
+    is_new: true,
   },
   {
-    id: "m1",
-    category: "merch",
-    classification: "Uniforme Oficial",
-    name: "Camisa Técnica Dry-Fit WINF™",
-    desc: "Camisa manga longa de alta performance para o instalador avançado. Tecido com tecnologia de microcápsulas de resfriamento ativo, tratamento antibacteriano antiodor e proteção UV50+. Secagem ultra-rápida e recortes ergonômicos em mesh nas laterais e axilas para máxima respirabilidade durante projetos complexos.",
-    price: 180,
-    img: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=800&auto=format&fit=crop",
-  },
-  {
-    id: "m2",
+    id: "bs_03",
     category: "merch",
     classification: "Acessórios de Trabalho",
-    name: "Headwear Performance WINF™",
-    desc: "O headwear essencial dos instaladores da elite WINF™. Aba curva moldada e tecido em poliamida texturizada de peso-pluma. Furos feitos a laser para exaustão térmica constante e tecnologia dry interna de absorção de suor, impedindo que o suor atrapalhe a aplicação da película.",
-    price: 85,
-    img: "https://images.unsplash.com/photo-1542280756-74b2f55e73e1?q=80&w=800&auto=format&fit=crop",
+    name: "Headwear Performance Cap WINF™",
+    desc: "Boné tático com aba curvada estruturada, microperfurações a laser para ventilação térmica e fita interna dry de alta absorção. Acabamento preto fosco com fecho magnético e gravação WINF.",
+    price: 135,
+    img: "/images/blackshop/blackshop-03.png",
+    is_new: true,
   },
   {
-    id: "s1",
-    category: "supplies",
-    classification: "Nanotecnologia Cerâmica",
-    name: "WINF Select Nano® Premium",
-    desc: "Película arquitetônica super premium de alta performance, projetada para as mais altas exigências. Retenção térmica real comprovada de até 90% dos raios IR e 99.9% de bloqueio dos raios UV. Camada antirrrisco de dureza avançada (SR) e claridade ótica livre de distorções. Garantia certificada intra-molecular. Bobina lacrada de fábrica com selo de autenticidade WINF™.",
-    price: 3200,
-    img: "https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=800&auto=format&fit=crop",
+    id: "bs_04",
+    category: "merch",
+    classification: "Vestuário Tático",
+    name: "Jaqueta Corta-Vento W-Pro Stealth",
+    desc: "Membrana 100% impermeável e corta-vento com costuras termossoldadas. Detalhes refletivos de alta visibilidade, zíperes YKK selados e capuz ergonômico anatômico. Conforto térmico em qualquer ambiente.",
+    price: 460,
+    img: "/images/blackshop/blackshop-04.png",
+    is_new: true,
+  },
+  {
+    id: "bs_05",
+    category: "merch",
+    classification: "Acessórios Elite",
+    name: "Óculos de Sol Polarizado WINF™ DarkMode",
+    desc: "Acetato italiano fresado à mão em preto ônix acetinado. Lentes polarizadas com tecnologia Revo de 9 camadas, 100% de bloqueio UV400 e antirreflexo interno. Acompanha estojo rígido texturizado.",
+    price: 490,
+    img: "/images/blackshop/blackshop-05.png",
+    is_new: true,
+  },
+  {
+    id: "bs_06",
+    category: "merch",
+    classification: "Acessórios & Equipamento",
+    name: "Mochila Tática Executiva WINF™ Carry-On",
+    desc: "Nylon balístico militar 1000D resistente à água e abrasão. Compartimento acolchoado anti-impacto para notebook, estojo modular para ferramentas de aplicação e alças ergonômicas com alívio lombar.",
+    price: 580,
+    img: "/images/blackshop/blackshop-06.png",
+    is_new: true,
+  },
+  {
+    id: "bs_07",
+    category: "merch",
+    classification: "Lifestyle & Hidratação",
+    name: "Garrafa Térmica Inox Vacuum Stealth WINF™",
+    desc: "Construção em aço inox cirúrgico 18/8 com parede dupla e isolamento a vácuo. Mantém líquidos gelados por até 24h ou quentes por 12h. Pintura a pó eletrostática matte black e tampa com vedação hermética.",
+    price: 160,
+    img: "/images/blackshop/blackshop-07.png",
+    is_new: true,
+  },
+  {
+    id: "bs_08",
+    category: "merch",
+    classification: "Vestuário Premium",
+    name: "Moletom Hoodie Tactical Black WINF™",
+    desc: "Moletom em algodão pesado 400g/m² com forro aveludado e caimento streetwear oversized. Capuz estruturado de camada dupla, bolso frontal embutido e gravação sutil tonal WINF™ em alta densidade.",
+    price: 390,
+    img: "/images/blackshop/blackshop-08.png",
+    is_new: true,
+  },
+  {
+    id: "bs_16",
+    category: "merch",
+    classification: "Streetwear Premium",
+    name: "Camiseta Tática Oversized Heavyweight WINF™ Stealth",
+    desc: "Algodão penteado 260g/m² com corte boxy estruturado. Estampa minimalista em silk relevo de alta densidade no peito e costas, costuras reforçadas ombro a ombro e gola canelada de 3cm.",
+    price: 180,
+    img: "/images/blackshop/blackshop-16.png",
+    is_new: true,
+  },
+  {
+    id: "bs_21",
+    category: "merch",
+    classification: "Acessório Técnico de Campo",
+    name: "Cinto Tático Utilitário & Bolsa de Cintura WINF™",
+    desc: "Cinto tático modular em cordura de alta resistência com engate rápido em polímero e bolsos magnéticos para espátulas, borrifador e lâminas cirúrgicas. Ergonomia perfeita para instalação ágil.",
+    price: 240,
+    img: "/images/blackshop/blackshop-21.png",
+    is_new: true,
   },
 
+  // 2. Ferramentas Técnicas & Kits de Aplicação
   {
-    id: "svc1",
-    category: "services",
-    classification: "Assessoria de Marketing",
-    name: "Marketing Advanced Windowfilm (MAW)",
-    desc: "A célula de inteligência da matriz assume o ataque cibernético comercial do seu território. Operamos campanhas hiper-agressivas e de altíssima conversão em Meta/Google Ads. Injetamos uma avalanche contínua de clientes qualificados diretamente no seu CRM Winf OS™ e WhatsApp. Você mantém o padrão de excelência na instalação técnica, enquanto nós impulsionamos o monopólio e dominamos brutalmente o mercado digital da sua região.",
-    price: 1500,
-    currency: "BRL",
-    icon: TrendingUp,
-    color: "text-blue-400",
+    id: "bs_09",
+    category: "tools",
+    classification: "Equipamento Profissional",
+    name: "Maleta Organizadora Master Tint Box WINF™",
+    desc: "Case rígido de alumínio anodizado reforçado com divisórias em EVA de alta densidade personalizadas. Acomoda soprador térmico, borrifadores de pressão, réguas de precisão e estojo de lâminas cirúrgicas.",
+    price: 680,
+    img: "/images/blackshop/blackshop-09.png",
+    is_new: true,
   },
   {
-    id: "svc2",
-    category: "services",
-    classification: "Assessoria de Branding",
-    name: "Bureau Design VIP WINF™",
-    desc: "Nossa agência interna de design ao seu dispor. Precisa de adesivação de frota no padrão Elite? Um outdoor local com as especificações da sua franquia? Conteúdos de altíssimo impacto para Instagram em formato carrossel? Contrate créditos para projetos visuais.",
-    price: 250,
-    currency: "BRL",
-    icon: Diamond,
-    color: "text-purple-400",
+    id: "bs_10",
+    category: "tools",
+    classification: "Ferramentas de Precisão",
+    name: "Kit Espátulas & Raspadores Pro Stealth (12 Peças)",
+    desc: "Conjunto completo com espátulas teflonadas, cartões rígidos de canto com ímã embutido, raspadores de silicone ultra-flexível e cortadores de precisão angular para acabamentos sem vincos ou bolhas.",
+    price: 340,
+    img: "/images/blackshop/blackshop-10.png",
+    is_new: true,
   },
   {
-    id: "svc3",
-    category: "services",
-    classification: "Assessoria Corporativa",
-    name: "Hub Contábil & Legal",
-    desc: "Serviço exclusivo de assessoria fiscal, tributária e jurídica homologada pela WINF™. Obtenha análise de contratos com clientes de grande porte, orientação sobre tributação de serviços, blindagem patrimonial e redução estruturada de impostos. Inclui direcionamento e onboarding imediato com nosso contador parceiro direto via WhatsApp para o seu atendimento personalizado.",
-    price: 300,
-    currency: "BRL",
-    icon: Shield,
-    color: "text-emerald-400",
+    id: "bs_15",
+    category: "tools",
+    classification: "Corte & Preparação",
+    name: "Kit Aplicador Master Precision Spray & Lâminas Titanium",
+    desc: "Borrifador pressurizado de bombeamento contínuo com bico de latão ajustável e estojo com 50 lâminas de aço titânio 30 graus com quebra controlada para corte milimétrico de películas.",
+    price: 390,
+    img: "/images/blackshop/blackshop-15.png",
+    is_new: true,
   },
   {
-    id: "svc4",
-    category: "services",
-    classification: "Onboarding Digital",
-    name: "Tuning Técnico de Instagram",
-    desc: "Padronização profissional rigorosa do seu perfil (Asset Light). Reescritura da bio baseada em neurovendas, configuração dos links e CRM integrado, templates homologados WINF™ para destaques e padronização visual da foto de perfil. Após a ativação, nosso time entra em contato imediatamente via WhatsApp para iniciar o seu tuning.",
-    price: 0,
-    icon: Zap,
-    color: "text-winf-primary",
+    id: "bs_17",
+    category: "tools",
+    classification: "Moldagem Térmica",
+    name: "Estação de Termo-Moldagem & Soprador Digital Pro 2000W",
+    desc: "Soprador térmico microprocessado com display digital LCD, controle de temperatura de 50°C a 650°C e fluxo de ar ajustável em 5 níveis. Ideal para moldagem perfeita em vidros curvos sem distorção.",
+    price: 780,
+    img: "/images/blackshop/blackshop-17.png",
+    is_new: true,
+  },
+
+  // 3. Películas & Suprimentos Nanotecnológicos
+  {
+    id: "bs_11",
+    category: "supplies",
+    classification: "Nanotecnologia Cerâmica",
+    name: "WINF Select Nano® IR90 Premium (Rolo 15m x 1.52m)",
+    desc: "Película arquitetônica e automotiva com nanocerâmica de alta densidade. Rejeição térmica real de 90% dos raios infravermelhos (IR) e 99.9% de proteção UV. Claridade ótica cristalina e garantia intra-molecular.",
+    price: 3200,
+    img: "/images/blackshop/blackshop-11.png",
+    is_new: true,
   },
   {
-    id: "i1",
+    id: "bs_12",
+    category: "supplies",
+    classification: "Nanotecnologia Carbono",
+    name: "WINF Carbon Guard® Ultra Shield (Rolo 30m x 1.52m)",
+    desc: "Composto de partículas de carbono puro que não desbotam nem oxidam. Alta estabilidade de cor preta profunda com acabamento acetinado de fábrica, bloqueio térmico estável e facilidade de moldagem no vidro.",
+    price: 2850,
+    img: "/images/blackshop/blackshop-12.png",
+    is_new: true,
+  },
+  {
+    id: "bs_14",
+    category: "supplies",
+    classification: "Nanotecnologia Aeroespacial",
+    name: "AeroCore™ Glass Armor & Liquid Shield (Rolo 15m x 1.52m)",
+    desc: "Película de alta resistência com tecnologia AeroCore™ desenvolvida para máxima dissipação de calor, proteção contra impactos e bloqueio de até 95% de radiação infravermelha com transparência seletiva.",
+    price: 3900,
+    img: "/images/blackshop/blackshop-14.png",
+    is_new: true,
+  },
+  {
+    id: "bs_19",
+    category: "supplies",
+    classification: "Paint Protection Film (PPF)",
+    name: "Bobina WINF AeroCore™ PPF Ultra Gloss 15m",
+    desc: "Filme termoplástico de poliuretano (TPU) premium com tecnologia de auto-regeneração térmica contra arranhões superficiais, hidrofobia avançada e camada cristalina de alto brilho para proteção da carroceria.",
+    price: 4800,
+    img: "/images/blackshop/blackshop-19.png",
+    is_new: true,
+  },
+  {
+    id: "bs_22",
+    category: "supplies",
+    classification: "Película Arquitetônica",
+    name: "WINF Platinum Crystal Shield® Arquitetural (Rolo 30m x 1.52m)",
+    desc: "Solução arquitetônica de alto rendimento térmico para fachadas, coberturas e residências de alto padrão. Alta rejeição de calor com economia comprovada de até 40% em climatização.",
+    price: 3450,
+    img: "/images/blackshop/blackshop-22.png",
+    is_new: true,
+  },
+  {
+    id: "bs_aerocore",
+    category: "supplies",
+    classification: "Proteção Integral Veicular",
+    name: "Pacote Veicular Completo Proteção AeroCore™ Elite",
+    desc: "Combo homologado completo para veículos premium: película AeroCore™ térmica nos vidros + PPF nas zonas de alto impacto (capô, retrovisores e para-choque). Certificação e garantia vitalícia.",
+    price: 8900,
+    img: "/images/blackshop/blackshop-aerocore.png",
+    is_new: true,
+  },
+
+  // 4. Ativos Físicos, Certificações & Licenciamento Imersivo
+  {
+    id: "bs_13",
     category: "investor",
     classification: "Ativo de Alto Retorno",
-    name: "Ilha Imersiva Ponto de Venda KIOSK",
-    desc: "Licenciamento completo para operar um quiosque de demonstração VR (Virtual Reality) e sensorial térmico de alto impacto em shoppings classe A. Retorno sobre investimento estimado altíssimo via captação massiva de leads, arquitetura disruptiva projetada e fabricada pela WINF™.",
+    name: "Ilha Imersiva Ponto de Venda KIOSK WINF™",
+    desc: "Módulo físico completo com estação de demonstração sensorial térmica, display interativo e headset VR para captação massiva de clientes em centros comerciais e shoppings classe A. Produção sob encomenda.",
     price: 120000,
-    icon: BarChart,
-    color: "text-emerald-400",
+    img: "/images/blackshop/blackshop-13.png",
+    is_new: true,
   },
   {
-    id: "i2",
+    id: "bs_18",
     category: "investor",
-    classification: "Licenciamento Master",
-    name: "Ponto Distribuidor STUDIO Regional",
-    desc: "A coroa do licenciamento WINF™. Espaço físico de altíssimo luxo (Flagship), desenhado por nossa equipe arquitetônica global. Domínio comercial exclusivo de região estendida, distribuição de produtos B2B, margem ampliada e conexão direta com a diretoria (Board) WINF™.",
-    price: 250000,
-    icon: Diamond,
-    color: "text-blue-400",
+    classification: "Identificação VIP",
+    name: "Smart Badge & Cartão Executivo NFC WINF™ Partner VIP",
+    desc: "Cartão de metal anodizado gravado a laser com chip NFC integrado e QR Code dinâmico para compartilhamento instantâneo do portfólio digital, credenciamento técnico e dados de contato.",
+    price: 320,
+    img: "/images/blackshop/blackshop-18.png",
+    is_new: true,
+  },
+  {
+    id: "bs_20",
+    category: "investor",
+    classification: "Showroom & Ponto de Venda",
+    name: "Simulador Térmico Interativo de Rejeição IR/UV 250W",
+    desc: "Display de bancada em acrílico fumê com lâmpada infravermelha de 250W, sensor térmico digital e compartimentos de teste para demonstração in loco da eficácia das películas WINF para clientes.",
+    price: 1850,
+    img: "/images/blackshop/blackshop-20.png",
+    is_new: true,
+  },
+  {
+    id: "bs_99",
+    category: "investor",
+    classification: "Certificação Oficial",
+    name: "Placa Selo de Certificação Oficial WINF Specialist 99%",
+    desc: "Placa de parede de alto padrão em metal escovado e acrílico cristal com o selo de certificação técnica 99% UV/IR Blocking, atestando conformidade com os padrões de aplicação da rede homologada.",
+    price: 450,
+    img: "/images/blackshop/blackshop-99.png",
+    is_new: true,
+  },
+  {
+    id: "bs_100",
+    category: "investor",
+    classification: "Garantia Vitalícia",
+    name: "Certificado de Excelência 100% Blindagem Térmica WINF™",
+    desc: "Display de homologação técnica atestando 100% de garantia intra-molecular, controle de qualidade de aplicação e garantia vitalícia contra delaminação, bolhas e desbotamento de cor.",
+    price: 520,
+    img: "/images/blackshop/blackshop-100.png",
+    is_new: true,
   },
 ];
 
@@ -217,6 +366,9 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
   >("storefront");
   const [showAiOverlay, setShowAiOverlay] = useState(false);
   const [checkoutItem, setCheckoutItem] = useState<any>(null);
+
+  const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>("all");
+  const [previewProduct, setPreviewProduct] = useState<any | null>(null);
 
   // Auto scroll and highlight logic for focused items from window (Setup Instagram vs Support)
   useEffect(() => {
@@ -266,7 +418,7 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
     try {
         const q = query(
             collection(db, 'blackshop'),
-            where('userId', '==', user?.id),
+            where('user_id', '==', user?.id),
             orderBy('createdAt', 'desc')
         );
         const snapshot = await getDocs(q);
@@ -359,13 +511,16 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
     if (categoryItems.length === 0) return null;
 
     return (
-      <div className="mb-10 sm:mb-16 md:mb-24">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 md:mb-10 gap-3 border-b border-[#444746] pb-4 md:border-none md:pb-0">
-          <h3 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-[0.1em] text-white">
-            {title}
-          </h3>
-          <span className="text-white text-[10px] sm:text-[11px] font-black tracking-[0.2em] uppercase block">
-            {categoryItems.length} {categoryItems.length === 1 ? 'item' : 'itens'} autenticados
+      <div className="mb-10 sm:mb-16 md:mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 md:mb-8 gap-3 border-b border-[#444746] pb-4">
+          <div className="flex items-center gap-3">
+            <span className="w-2 h-6 bg-white block"></span>
+            <h3 className="text-lg sm:text-2xl font-black uppercase tracking-[0.1em] text-white">
+              {title}
+            </h3>
+          </div>
+          <span className="text-zinc-400 text-[10px] sm:text-[11px] font-black tracking-[0.2em] uppercase block">
+            {categoryItems.length} {categoryItems.length === 1 ? 'item oficial' : 'itens oficiais'}
           </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
@@ -378,11 +533,25 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
               {/* Subtle gradient glow on hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-              <div className="h-52 sm:h-60 md:h-64 bg-[#1e1f20] flex items-center justify-center relative overflow-hidden group-hover:bg-[#282a2c] transition-colors duration-500">
+              <div 
+                onClick={() => item.img && setPreviewProduct(item)}
+                className={`h-56 sm:h-64 bg-[#1a1b1c] flex items-center justify-center relative overflow-hidden group-hover:bg-[#242526] transition-colors duration-500 ${item.img ? 'cursor-pointer' : ''}`}
+              >
                 {item.img ? (
-                  <img src={item.img} alt={item.name} className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" />
+                  <>
+                    <img 
+                      src={item.img} 
+                      alt={item.name} 
+                      className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out" 
+                    />
+                    <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+                      <span className="px-3 py-1.5 bg-black/80 text-white text-[9px] font-mono uppercase tracking-widest border border-white/30 backdrop-blur-sm">
+                        Ver Foto HD
+                      </span>
+                    </div>
+                  </>
                 ) : (
-                  <Package className="text-white/5 group-hover:text-white/10 transition-all duration-700 group-hover:scale-110 w-12 h-12 sm:w-16 sm:h-16" />
+                  <Package className="text-white/20 group-hover:text-white/40 transition-all duration-700 group-hover:scale-110 w-12 h-12 sm:w-16 sm:h-16" />
                 )}
                 {item.id === 'svc4' ? (
                   <div className="absolute top-4 left-4 bg-red-600 text-white px-2.5 py-1 text-[8px] sm:text-[9px] font-black uppercase tracking-widest z-10 rounded-none shadow-[0_0_15px_rgba(220,38,38,0.5)] flex items-center gap-1.5 animate-pulse">
@@ -395,8 +564,8 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
                     ENERGY
                   </div>
                 ) : item.is_new ? (
-                  <div className="absolute top-4 left-4 bg-white text-black px-2.5 py-1 text-[8px] sm:text-[9px] font-black uppercase tracking-widest z-10 rounded-none shadow-md">
-                    Novo
+                  <div className="absolute top-4 left-4 bg-white text-black px-2.5 py-1 text-[8px] sm:text-[9px] font-black uppercase tracking-widest z-10 rounded-none shadow-md font-mono">
+                    Oficial WINF
                   </div>
                 ) : null}
                 {item.price === 0 && (
@@ -408,7 +577,7 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
               <div className="flex-1 flex flex-col p-5 sm:p-6 bg-gradient-to-b from-transparent to-[#131314] relative z-10">
                 <div className="flex-1 mb-6 text-left">
                   {item.classification && (
-                    <span className="inline-block px-2 py-0.5 bg-zinc-800 border border-[#444746] text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-3 rounded-none">
+                    <span className="inline-block px-2 py-0.5 bg-zinc-800 border border-[#444746] text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-zinc-300 mb-3 rounded-none">
                       {item.classification}
                     </span>
                   )}
@@ -423,7 +592,7 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
                     {item.name}
                   </h4>
                   <div className="relative">
-                    <p className="text-xs text-zinc-400 leading-relaxed font-bold uppercase tracking-wider text-[11px] line-clamp-3 group-hover:line-clamp-none transition-all duration-500 ease-in-out">
+                    <p className="text-xs text-zinc-400 leading-relaxed font-normal text-[12px] line-clamp-3 group-hover:line-clamp-none transition-all duration-500 ease-in-out">
                       {item.description || item.desc}
                     </p>
                   </div>
@@ -431,22 +600,17 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between pt-4 gap-4 border-t border-[#444746] transition-colors duration-300">
                   <div className="text-left">
                     <span className="text-[9px] text-zinc-500 tracking-widest uppercase block mb-0.5 font-bold">
-                      Valor do Investimento
+                      Investimento
                     </span>
                     <span className="text-lg sm:text-xl font-black text-white font-mono tracking-tight flex items-center gap-1.5">
-                       {item.price === 0 ? "Gratuito" : false ? (
-                         <>
-                           <Coins size={16} className="text-white" />
-                           {Number(item.price).toLocaleString("pt-BR")}
-                         </>
-                       ) : (
+                       {item.price === 0 ? "Gratuito" : (
                          `R$ ${Number(item.price || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`
                        )}
                     </span>
                   </div>
                   <button
                     onClick={() => handlePurchase(item)}
-                    className="w-full sm:w-auto text-center px-4 py-2.5 bg-white hover:opacity-90 text-black text-[10px] sm:text-xs font-black uppercase tracking-[0.15em] rounded-none transition-all duration-300 border-none cursor-pointer"
+                    className="w-full sm:w-auto text-center px-4 py-2.5 bg-white hover:bg-zinc-200 text-black text-[10px] sm:text-xs font-black uppercase tracking-[0.15em] rounded-none transition-all duration-300 border-none cursor-pointer"
                   >
                     Adquirir
                   </button>
@@ -509,31 +673,72 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
           >
-            {/* Vibe BLACKSHOP (based on provided image) */}
+            {/* Vibe BLACKSHOP (Official Brand Assets) */}
             <div className="py-6 sm:py-10 md:py-14 text-left">
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase text-white mb-4 leading-tight tracking-tight">
                 UMA MARCA.<br />UM LIFESTYLE.
               </h2>
               <p className="text-xs sm:text-sm md:text-base text-zinc-400 mb-8 sm:mb-10 font-normal max-w-2xl">
-                Para clientes que exigem o melhor. Para parceiros e investidores que querem dominar.
+                Para clientes que exigem o melhor. Para parceiros e aplicadores de elite que dominam o mercado.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center mb-10">
-                <div className="bg-[#dfdfdf] aspect-square flex items-center justify-center p-4 sm:p-6 md:p-8 rounded-none border border-[#444746] overflow-hidden shadow-md">
+                <div 
+                  onClick={() => setPreviewProduct(SHOP_ITEMS[0])}
+                  className="bg-[#18191a] aspect-square flex items-center justify-center p-2 rounded-none border border-[#444746] overflow-hidden shadow-lg cursor-pointer group relative"
+                >
                   <img
-                    src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=800&auto=format&fit=crop"
-                    className="w-full h-full object-contain filter grayscale contrast-125 mix-blend-multiply hover:scale-105 transition-all duration-500"
-                    alt="Exclusive Item"
+                    src="/images/blackshop/blackshop-01.png"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
+                    alt="Camisa Polo Oficial WINF™ Black & Gold"
                   />
+                  <div className="absolute bottom-4 left-4 right-4 bg-black/85 backdrop-blur-md p-3 border border-white/20 flex items-center justify-between">
+                    <div>
+                      <span className="text-[9px] font-mono text-zinc-400 uppercase tracking-widest block">Coleção Oficial</span>
+                      <span className="text-xs font-bold text-white uppercase">Camisa Polo Oficial WINF™</span>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-white">R$ 220,00</span>
+                  </div>
                 </div>
                 <div className="space-y-4">
-                  <h3 className="text-base sm:text-lg font-black text-white uppercase tracking-wider">
+                  <div className="inline-block px-3 py-1 bg-white/10 text-white border border-white/20 text-[10px] font-mono uppercase tracking-widest">
+                    BlackShop WINF™ 2026 Collection
+                  </div>
+                  <h3 className="text-base sm:text-xl font-black text-white uppercase tracking-wider">
                     O CÓDIGO WINF™
                   </h3>
-                  <p className="text-white/60 text-xs sm:text-sm leading-relaxed font-bold uppercase tracking-wide">
-                    O ecossistema Blackshop conecta clientes VIP ao universo da marca. Se você já tem a tecnologia em seus vidros, pode vestir a nossa estética. Se quer fazer parte do futuro, torne-se um licenciado ou invista em nossos Kiosks e Studios.
+                  <p className="text-zinc-400 text-xs sm:text-sm leading-relaxed font-normal">
+                    O ecossistema Blackshop conecta clientes VIP e instaladores de alta precisão ao universo da marca. Do vestuário tático em piquet nobre com detalhes dourados às maletas profissionais e nanotecnologia de controle solar com até 90% de rejeição IR.
                   </p>
+                  <div className="pt-2 flex flex-wrap gap-2">
+                    <span className="px-2.5 py-1 bg-zinc-900 border border-zinc-700 text-zinc-300 text-[10px] font-mono uppercase">25 Produtos & Ativos Oficiais</span>
+                    <span className="px-2.5 py-1 bg-zinc-900 border border-zinc-700 text-zinc-300 text-[10px] font-mono uppercase">Garantia Intra-Molecular</span>
+                    <span className="px-2.5 py-1 bg-zinc-900 border border-zinc-700 text-zinc-300 text-[10px] font-mono uppercase">Entrega Expressa B2B</span>
+                  </div>
                 </div>
+              </div>
+
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap gap-2 mb-8 pt-4 border-t border-[#444746]">
+                {[
+                  { id: "all", label: "Todos os Itens (25)" },
+                  { id: "merch", label: "Vestuário & Lifestyle (10)" },
+                  { id: "tools", label: "Ferramentas & Kits (4)" },
+                  { id: "supplies", label: "Películas & Nanotecnologia (6)" },
+                  { id: "investor", label: "Ativos & Certificações (5)" },
+                ].map((cat) => (
+                  <button
+                    key={cat.id}
+                    onClick={() => setSelectedCategoryFilter(cat.id)}
+                    className={`px-4 py-2 text-[10px] sm:text-xs font-black uppercase tracking-widest transition-all rounded-none cursor-pointer border ${
+                      selectedCategoryFilter === cat.id
+                        ? "bg-white text-black border-white"
+                        : "bg-[#1e1f20] text-zinc-400 border-[#444746] hover:text-white hover:border-zinc-500"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mb-12 sm:mb-16">
@@ -543,7 +748,7 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
                   }}
                   className="py-3 sm:py-3.5 border border-[#444746] text-white bg-[#1e1f20] rounded-none font-black tracking-[0.15em] uppercase hover:bg-zinc-800 transition-all text-[10px] sm:text-xs cursor-pointer"
                 >
-                  Explorar Catálogo
+                  Explorar Vitrine
                 </button>
                 <button 
                   onClick={() => setActiveTab('licensing')}
@@ -557,33 +762,36 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-black uppercase text-white mb-2 leading-tight tracking-tight">
                   DESENVOLVIDO PARA A ELITE
                 </h2>
-                <p className="text-xs sm:text-sm text-white/50 font-normal max-w-2xl">
-                  Explore nossas coleções, suprimentos técnicos certificados e passe para o próximo nível.
+                <p className="text-xs sm:text-sm text-zinc-400 font-normal max-w-2xl">
+                  Explore nossas coleções exclusivas, ferramentas de precisão e suprimentos com certificação técnica WINF™.
                 </p>
               </div>
             </div>
 
-            <div id="storefront-items">
-              {renderStorefrontGrid(
-                "Cuidar e Conectar (Serviços)",
-                [...SHOP_ITEMS, ...products].filter((i) => i.category === "services"),
-              )}
-              {renderStorefrontGrid(
-                "WINF™ Lifestyle",
-                [...SHOP_ITEMS, ...products].filter((i) => i.category === "merch"),
-              )}
-              {renderStorefrontGrid(
-                "Oportunidades de Investimento",
-                [...SHOP_ITEMS, ...products].filter((i) => i.category === "investor"),
-              )}
-              {renderStorefrontGrid(
-                "Serviços Digitais",
-                [...SHOP_ITEMS, ...products].filter((i) => i.category === "digital"),
-              )}
-              {renderStorefrontGrid(
-                "Películas Oficiais (Rolo)",
-                [...SHOP_ITEMS, ...products].filter((i) => i.category === "Arquitetura" || i.category === "supplies"),
-              )}
+            <div id="storefront-items" className="space-y-6">
+              {(selectedCategoryFilter === "all" || selectedCategoryFilter === "merch") &&
+                renderStorefrontGrid(
+                  "WINF™ Lifestyle & Vestuário",
+                  SHOP_ITEMS.filter((i) => i.img && i.category === "merch"),
+                )}
+              
+              {(selectedCategoryFilter === "all" || selectedCategoryFilter === "tools") &&
+                renderStorefrontGrid(
+                  "Ferramentas & Kits de Precisão",
+                  SHOP_ITEMS.filter((i) => i.img && i.category === "tools"),
+                )}
+
+              {(selectedCategoryFilter === "all" || selectedCategoryFilter === "supplies") &&
+                renderStorefrontGrid(
+                  "Películas & Suprimentos Nanotecnológicos",
+                  SHOP_ITEMS.filter((i) => i.img && (i.category === "Arquitetura" || i.category === "supplies")),
+                )}
+
+              {(selectedCategoryFilter === "all" || selectedCategoryFilter === "investor") &&
+                renderStorefrontGrid(
+                  "Ativos Físicos & Certificações Oficiais",
+                  SHOP_ITEMS.filter((i) => i.img && i.category === "investor"),
+                )}
             </div>
           </motion.div>
         )}
@@ -1003,6 +1211,108 @@ const ModuleBlackshop: React.FC<ModuleBlackshopProps> = ({ onBack, onNavigateToC
                 </button>
               </div>
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Product Image & Details Preview Modal */}
+      <AnimatePresence>
+        {previewProduct && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[150] bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 md:p-8"
+            onClick={() => setPreviewProduct(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-[#131314] border border-[#444746] w-full max-w-4xl max-h-[90vh] overflow-y-auto flex flex-col md:flex-row shadow-2xl relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setPreviewProduct(null)}
+                className="absolute top-4 right-4 z-20 bg-black/70 hover:bg-white hover:text-black text-white p-2 border border-white/20 transition-all cursor-pointer"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="md:w-1/2 bg-[#1a1b1c] p-6 flex items-center justify-center relative min-h-[320px]">
+                {previewProduct.img ? (
+                  <img
+                    src={previewProduct.img}
+                    alt={previewProduct.name}
+                    className="w-full h-full max-h-[420px] object-contain rounded-none"
+                  />
+                ) : (
+                  <Package size={64} className="text-white/20" />
+                )}
+                <div className="absolute bottom-3 left-3 bg-black/70 px-2.5 py-1 text-[9px] font-mono text-zinc-400 uppercase tracking-widest border border-white/10">
+                  Item Oficial WINF™
+                </div>
+              </div>
+
+              <div className="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between text-left space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-1 bg-zinc-800 border border-zinc-700 text-zinc-300 text-[10px] font-mono uppercase">
+                      {previewProduct.category === 'merch' ? 'Vestuário & Lifestyle' :
+                       previewProduct.category === 'tools' ? 'Ferramentas de Precisão' :
+                       previewProduct.category === 'supplies' ? 'Nanotecnologia & Películas' :
+                       previewProduct.category === 'services' ? 'Serviços Estratégicos' : 'Blackshop Asset'}
+                    </span>
+                    {previewProduct.classification && (
+                      <span className="px-2.5 py-1 bg-white/10 text-white text-[10px] font-mono uppercase">
+                        {previewProduct.classification}
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight">
+                    {previewProduct.name}
+                  </h3>
+
+                  <p className="text-zinc-300 text-xs sm:text-sm leading-relaxed font-normal">
+                    {previewProduct.description || previewProduct.desc}
+                  </p>
+
+                  <div className="p-4 bg-[#1a1b1c] border border-[#333] space-y-2">
+                    <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block">
+                      Especificações & Autenticidade
+                    </span>
+                    <ul className="text-xs text-zinc-300 space-y-1.5 list-disc pl-4 font-mono">
+                      <li>Certificação direta WINF Technologies™</li>
+                      <li>Controle de lote com QR Code de autenticação</li>
+                      <li>Disponibilidade imediata para rede credenciada</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#444746] flex items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[9px] text-zinc-500 tracking-widest uppercase block font-bold">
+                      Valor B2B
+                    </span>
+                    <span className="text-xl sm:text-2xl font-black text-white font-mono">
+                      {previewProduct.price === 0 ? "Gratuito" : `R$ ${Number(previewProduct.price || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`}
+                    </span>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      const item = previewProduct;
+                      setPreviewProduct(null);
+                      handlePurchase(item);
+                    }}
+                    className="px-6 py-3 bg-white text-black hover:bg-zinc-200 text-xs font-black uppercase tracking-widest transition-all cursor-pointer shadow-md"
+                  >
+                    Adquirir Agora
+                  </button>
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

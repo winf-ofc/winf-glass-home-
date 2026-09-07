@@ -1,0 +1,85 @@
+title:"DOCUMENTO 26: DIRETRIZ TÁTICA DE ARQUITETURA, DEPLOY DE ONEPAGE GEOLOCALIZADA E ENGENHARIA DE SEO LOCAL",category:"Documentações de Marketing",access_level:"Licensee",access_role:"admin",content:`# WINF PARTNERS
+## ENGENHARIA DE PRODUTO DIGITAL // INFRAESTRUTURA DE EXPANSÃO
+
+### DOCUMENTO 26: DIRETRIZ TÁTICA DE ARQUITETURA, DEPLOY DE ONEPAGE GEOLOCALIZADA E ENGENHARIA DE SEO LOCAL
+**MANUAL DE ATIVAÇÃO RÁPIDA DE SUBDOMÍNIOS, ESTRUTURA HANDOFF E RASTREAMENTO DE TERRITÓRIOS ATIVOS**
+
+#### 01. CONCEITO ESTRATÉGICO E INTERLIGAÇÃO AO ECOSSISTEMA CENTRAL
+Este documento estabelece o guião tático de engenharia web para a criação e publicação automatizada da OnePage (página única de alta conversão) de suporte para os consultores locais homologados. Esta página opera sob arquitetura de subdomínio e funciona como a principal ferramenta de apoio técnico durante auditorias e consultorias residenciais ou automotivas em campo.
+
+**Protocolo de Interligação (Territórios Ativos):** O subdomínio regional mapeado deve obrigatoriamente estar interligado ao portal central da holding. Na página master, dentro da secção restrita "Territórios Ativos", o sistema atualiza um mapa de calor dinâmico via API. Quando um novo território é ativado (Ex: Santos, Guarujá), o nó central injeta automaticamente o link do subdomínio correspondente, transferindo autoridade de domínio (Link Building).
+
+#### 02. ARQUITETURA ESTRUTURAL DA ONEPAGE (BLOCOS DE CONVERSÃO)
+A página única deve ser codificada sob um modelo de carregamento leve (Lighthouse Score superior a 95). A estrutura divide-se em seis blocos sequenciais rígidos:
+
+* **01. Cabeçalho (Navbar):** Exibição limpa da marca AeroCore™ no canto esquerdo. No canto direito, um botão fixo (Sticky) de chamada para ação.
+* **02. Hero Section:** "Engenharia térmica molecular para o mercado Triple-A em [Nome da Cidade]. Bloqueio invisível contra a incidência de calor extremo." Imagem conceito de supercarro ou fachada de luxo com formulário de simulação integrado à calculadora WINF Precision™.
+* **03. Linha Select™:** Apresentação técnica das séries mestre: Select™ Invisible (90% IR / 100% UV), Select™ BlackPro e Select™ Dual Reflect. Cards dinâmicos monocromáticos detalhando a física de rejeição solar de cada insumo.
+* **04. Consultor Local:** Secção dedicada à autoridade do especialista da praça: "Consultoria local e atendimento personalizado por [Nome do Consultor]." Exibição clara das credenciais de fardamento premium e certificação emitida pela WINF Academy.
+* **05. Canais Meta:** Grade simétrica de integração do feed do Instagram local. Direcionamento explícito para o handle oficial padronizado. Botão "Acompanhe os Bastidores Reais em @winf_[cidade]".
+* **06. Rodapé (Footer):** Notas legais de confidencialidade da holding, link de retorno para o portal central e mapas de cobertura de API.
+
+#### 03. ENGENHARIA DE SEO LOCAL E METADADOS REGIONAIS AGRESSIVOS
+Para garantir que o subdomínio ganhe posicionamento orgânico imediato no Google durante a ativação da praça, o cabeçalho do código HTML deve ser parametrizado com tags semânticas e dados estruturados indexáveis:
+
+**A. CONFIGURAÇÃO DE META TAGS DINÂMICAS (SEO LOCAL):**
+\`<title>WINF Partners [Nome da Cidade] | Películas Premium e Isolamento Térmico</title>\`
+\`<meta name="description" content="Engenharia térmica AeroCore™ em [Nome da Cidade]. Películas nanocerâmicas invisíveis com rejeição de 90% de calor para fachadas residenciais de alto padrão e veículos premium.">\`
+
+**B. DADOS ESTRUTURADOS SCHEMA.ORG (LOCALBUSINESS MARKUP):**
+Injeção de script JSON-LD para forçar o robô do Google a indexar a OnePage no topo dos resultados de busca urbana por geolocalização.
+
+#### 04. PROTOCOLO PRÁTICO DE DEPLOY E CLONAGEM EM 48 HORAS
+O processo de ativação e entrega da OnePage para o consultor local foi automatizado para ser executado de forma prática pelo Squad de TI da holding em apenas três passos lógicos:
+1. **Clonagem do Repositório Git Master:** O desenvolvedor executa o pull do template unificado da OnePage em HTML5/CSS3 puro.
+2. **Injeção do Ficheiro JSON de Variáveis Locais:** Substituição automatizada das tags globais do código pelos dados extraídos do CRM da praça: \`{{CITY_NAME}}\`, \`{{CONSULTANT_NAME}}\`, \`{{INSTAGRAM_HANDLE}}\`, \`{{WHATSAPP_LINK}}\`.
+3. **Apontamento de DNS e Deploy Cloudflare:** Criação do registro do tipo CNAME no painel da Cloudflare amarrando o subdomínio da cidade ao servidor de distribuição master.
+
+#### 05. CHECKLIST DE HOMOLOGAÇÃO DA ONEPAGE LOCAL
+* [ ] Repositório clonado e variáveis locais de texto injetadas com precisão absoluta.
+* [ ] Registro CNAME propagado e ativo na central de DNS da Cloudflare.
+* [ ] Certificado de segurança SSL ativo carregando o protocolo HTTPS.
+* [ ] Meta tags de SEO Local configuradas com o nome e palavras-chave da cidade polo prospectada.
+* [ ] Script JSON-LD LocalBusiness validado sem erros.
+* [ ] Botões de clique-para-chat do WhatsApp testados.
+* [ ] Link do Instagram verificado apontando estritamente para a página territorial.
+* [ ] Pixel de rastreamento de conversão do Google Ads e Meta Ads injetados.
+* [ ] Link do subdomínio injetado com sucesso no portal central.`},{title:"DOCUMENTO 00: DIRETÓRIO CENTRAL DE ATIVOS E GOVERNANÇA // MASTER LEDGER",category:"Documentos de Utilização Interna",access_level:"Master",access_role:"superadmin",content:`# WINF PARTNERS
+## DIRETÓRIO CENTRAL DE ATIVOS E GOVERNANÇA // MASTER LEDGER
+
+### MANUAL UNIFICADO DE GOVERNANÇA, OPERAÇÕES E DIRETÓRIO DE ARQUIVAMENTO MASTER
+**COMPILAÇÃO INTEGRAL DOS 20 DOCUMENTOS DO ECOSSISTEMA WINF & AEROCORE™**
+
+#### 01. PREFÁCIO E POLÍTICA DE ARQUIVAMENTO SEGURO
+Este documento constitui a espinha dorsal de governança documental da holding WINF Partners e de seu ecossistema de marcas associadas. A centralização visa assegurar o alinhamento absoluto entre fundadores, conselho diretivo, operários de campo e fundos de investimento parceiros, estabelecendo uma trilha de auditoria transparente, imutável e profissional para processos de auditoria e Private Equity.
+
+Fica estritamente instituído que todas as unidades territoriais autorizadas, operadoras locais de shopping ou cidades licenciadas devem manter sua estrutura local de arquivos digitais em perfeita simetria com este índice master. Qualquer desalocação de arquivo ou violação nos níveis de restrição de chaves de API disparará notificações automáticas com travas preventivas.
+
+#### 02. SUMÁRIO EXECUTIVO DO DIRETÓRIO DE ARMAZENAMENTO MASTER
+Matriz de indexação de arquivos de dados, detalhando o código identificador, o título de governança e as permissões de credenciais corporativas:
+
+* **DOC 01:** Estatuto Social e Constituição da Holding WINF Partners (02_LEGAL_E_COMPLIANCE | Nível 1: Conselheiros W12)
+* **DOC 02:** Contrato Padrão de Concessão Territorial Alpha (Asset-Light) (02_LEGAL_E_COMPLIANCE | Nível 2: ADM e Parceiro)
+* **DOC 03:** Acordo de Acionistas e Governança Regulatória Master (02_LEGAL_E_COMPLIANCE | Nível 1: Conselheiros W12)
+* **DOC 04:** Manual de Identidade de Marca e Diretrizes de Brand Equity (03_MARKETING_E_CAPTACAO | Nível 3: Equipe Pública)
+* **DOC 05:** Regulamento do Fundo Mútuo de Tráfego Local Coordenado (03_MARKETING_E_CAPTACAO | Nível 2: ADM e Parceiro)
+* **DOC 06:** Contrato de Sociedade em Conta de Participação (Pool Beta) (02_LEGAL_E_COMPLIANCE | Nível 2: ADM e Investidor)
+* **DOC 07:** Diretrizes de Compliance e Prevenção de Risco Aduaneiro (02_LEGAL_E_COMPLIANCE | Nível 1: Conselheiros W12)
+* **DOC 08:** Circular de Oferta de Franquia (COF) e Anexos Regulatórios (02_LEGAL_E_COMPLIANCE | Nível 3: Leads Qualificados)
+* **DOC 09:** Plano de Negócios e Estudo de Viabilidade Financeira Macro (02_LEGAL_E_COMPLIANCE | Nível 2: ADM e Investidor)
+* **DOC 10:** Roadmap de Tração e Mapeamento dos 3 Cenários de Aporte (02_LEGAL_E_COMPLIANCE | Nível 2: ADM e Investidor)
+* **DOC 11:** Plano de Expansão Territorial e Estratégia de Saída M&A (02_LEGAL_E_COMPLIANCE | Nível 1: Conselheiros W12)
+* **DOC 12:** POP de Implantação Turn-Key Alpha (Ativação em 48 Horas) (01_OPERACIONAL_E_TI | Nível 2: ADM e Parceiro)
+* **DOC 13:** Manual de Posicionamento Digital, Curadoria Visual e Mídias (03_MARKETING_E_CAPTACAO | Nível 3: Gestores de Mídia)
+* **DOC 14:** Dossiê Técnico-Visual de Custos, Inventário e Checklists (04_INFRAESTRUTURA_E_OBRAS | Nível 2: Gestores Engenharia)
+* **DOC 15:** Manual Geral de Operações das 6 Frentes Turn-Key (01_OPERACIONAL_E_TI | Nível 2: Equipe Operações)
+* **DOC 16:** Guia de Abordagem Comercial e Dialética de Luxo B2B/B2C (03_MARKETING_E_CAPTACAO | Nível 2: Executivos Vendas)
+* **DOC 17:** Manual de Treinamento Técnico e Padrões da WINF Academy (01_OPERACIONAL_E_TI | Nível 2: Instrutores e Alunos)
+* **DOC 18:** Manual Técnico do Córtex IA e Lógica WINF Precision™ (01_OPERACIONAL_E_TI | Nível 1: Engenharia de Devs)
+* **DOC 19:** Plano de Voo de 90 Dias Pós-Cheque — Cronograma Gantt (01_OPERACIONAL_E_TI | Nível 2: Diretores Operações)
+* **DOC 20:** Plano de Voo de 90 Dias — Seleção 100 e Captação Ativa (03_MARKETING_E_CAPTACAO | Nível 2: Executivos Expansão)
+
+#### 03. PROTOCOLO DE AUDITORIA ANUAL DA ÁRVORE DOCUMENTAL
+Fica expressamente determinado que, no encerramento de cada ano fiscal, a controladoria interna da holding WINF Partners executará uma auditoria cruzada obrigatória sobre a árvore de ativos intelectuais. Este processo consistirá em confrontar a integridade digital dos 20 documentos detalhados neste manual com as ações físicas operadas em campo, os aportes liquidados e os metros quadrados reais faturados e deduzidos dos rolos Select™ armazenados na BlackShop™.
+
+O relatório consolidado resultante desta verificação receberá uma assinatura digital criptografada com registro hash em banco de dados centralizado e será indexado como aditivo público de conformidade no Dashboard Universo Dark para livre fiscalização dos conselheiros e investidores Masters do Pool W12.`},{

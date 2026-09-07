@@ -343,9 +343,13 @@ const ModuleBrandShowcase: React.FC<ModuleBrandShowcaseProps> = ({ onBack, onNav
         
         {/* Intro Slide */}
         <section className="h-screen w-full snap-center relative flex items-center justify-center p-5 md:p-8 lg:p-24">
-           <img 
-             src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=2400" 
-             className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity" 
+           <video
+             src="/intro1.mp4"
+             autoPlay
+             muted
+             loop
+             playsInline
+             className="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-luminosity"
            />
            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/60 to-black"></div>
            

@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWinf } from '../contexts/WinfContext';
+import { uploadFileToTenant } from '../services/storageService';
 import { WINF_LOCAL_UNITS } from '../types';
 import { 
   ShieldCheck, 
@@ -31,7 +32,23 @@ import {
 } from 'lucide-react';
 
 const ModuleInstallations: React.FC<{onBack: () => void}> = ({ onBack }) => {
-  const { installations, products, user, registerInstallation, installationJobs, updateInstallationJob, completeJobAndGenerateWarranty, quotes, addInstallationJob, addTransaction, updateUserCoins } = useWinf();
+  const { 
+    installations = [], 
+    products = [], 
+    user, 
+    registerInstallation, 
+    installationJobs = [], 
+    updateInstallationJob, 
+    completeJobAndGenerateWarranty, 
+    quotes = [], 
+    addInstallationJob, 
+    addTransaction, 
+    updateUserCoins 
+  } = useWinf();
+  const safeInstallationJobs = Array.isArray(installationJobs) ? installationJobs : [];
+  const safeInstallations = Array.isArray(installations) ? installations : [];
+  const safeProducts = Array.isArray(products) ? products : [];
+  const safeQuotes = Array.isArray(quotes) ? quotes : [];
   const [showForm, setShowForm] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(false);
@@ -197,10 +214,10 @@ const ModuleInstallations: React.FC<{onBack: () => void}> = ({ onBack }) => {
     { id: '3', type: 'update', member: 'Ana Arquiteta', project: 'Escritório Central', time: '2 horas atrás' },
   ];
 
-  const filteredJobs = installationJobs.filter(job => 
-    job.customer_name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    job.vehicle_model?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    job.service_order_id?.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredJobs = (installationJobs || []).filter(job => 
+    (job.customer_name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (job.vehicle_model || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (job.service_order_id || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const networkJobs = filteredJobs.filter(job => job.status === 'network_routing');
@@ -216,9 +233,21 @@ const ModuleInstallations: React.FC<{onBack: () => void}> = ({ onBack }) => {
   const [clientSignature, setClientSignature] = useState('');
   const [vehiclePlate, setVehiclePlate] = useState('');
   
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      setPhotosAttached([...photosAttached, `photo_${Date.now()}.jpg`]);
+  const [uploading, setUploading] = useState(false);
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0 && user) {
+      setUploading(true);
+      try {
+        const file = e.target.files[0];
+        const tenantId = user.tenant_id || user.id;
+        const downloadUrl = await uploadFileToTenant(tenantId, 'installations', file);
+        setPhotosAttached([...photosAttached, downloadUrl]);
+      } catch (err) {
+        console.error("Upload error:", err);
+        alert("Erro ao fazer upload da foto. Verifique as dimensões ou conexão.");
+      } finally {
+        setUploading(false);
+      }
     }
   };
 

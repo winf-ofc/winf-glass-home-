@@ -32,7 +32,7 @@ const COURSES_DATA = [
     level: "Fundamental",
     category: "Técnico Avançado",
     thumbnail:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/tecnicos_aplicam_filme_em_vidro_moderno.png",
     reward: 1000,
     completed: false,
     modules: [
@@ -77,7 +77,7 @@ const COURSES_DATA = [
     level: "Iniciante",
     category: "Comportamental",
     thumbnail:
-      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/reuniao_corporativa_de_alta_tecnologia.png",
     reward: 100,
     completed: false,
     modules: [
@@ -122,7 +122,7 @@ const COURSES_DATA = [
     level: "Iniciante",
     category: "Técnico",
     thumbnail:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/instalacao_de_protecao_em_apartamento_de_luxo.png",
     reward: 150,
     completed: false,
     modules: [
@@ -167,7 +167,7 @@ const COURSES_DATA = [
     level: "Intermediário",
     category: "Vendas",
     thumbnail:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/demonstracao_de_tecnologia_em_ambiente_moderno.png",
     reward: 200,
     completed: false,
     modules: [
@@ -218,7 +218,7 @@ const COURSES_DATA = [
     level: "Avançado",
     category: "Instalação",
     thumbnail:
-      "https://images.unsplash.com/photo-1618557219623-64a2747bb7eb?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/instalacao_de_pelicula_em_vidro.png",
     reward: 350,
     completed: false,
     modules: [
@@ -263,7 +263,7 @@ const COURSES_DATA = [
     level: "Avançado",
     category: "Experiência",
     thumbnail:
-      "https://images.unsplash.com/photo-1491933382434-500287f9b54b?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/estudio_de_design_tecnologico_sofisticado.png",
     reward: 400,
     completed: false,
     modules: [
@@ -308,7 +308,7 @@ const COURSES_DATA = [
     level: "Especialista",
     category: "Tecnologia & IA",
     thumbnail:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/central_de_comando_holografica_futurista.png",
     reward: 800,
     completed: false,
     modules: [
@@ -354,7 +354,7 @@ const COURSES_DATA = [
     level: "Intermediário",
     category: "Processos",
     thumbnail:
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/centro_logistico_industrial_futurista.png",
     reward: 350,
     completed: false,
     modules: [
@@ -405,7 +405,7 @@ const COURSES_DATA = [
     level: "Avançado",
     category: "Atendimento",
     thumbnail:
-      "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/reuniao_elegante_em_escritorio_luxuoso.png",
     reward: 500,
     completed: false,
     modules: [
@@ -456,7 +456,7 @@ const COURSES_DATA = [
     level: "Avançado",
     category: "Negócios B2B",
     thumbnail:
-      "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/reuniao_corporativa_com_painel_holografico.png",
     reward: 700,
     completed: false,
     modules: [
@@ -513,7 +513,7 @@ const COURSES_DATA = [
     level: "Master",
     category: "Técnico Avançado",
     thumbnail:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/trabalhador_suspenso_no_arranha_ceu.png",
     reward: 1000,
     completed: false,
     modules: [
@@ -564,7 +564,7 @@ const COURSES_DATA = [
     level: "Master",
     category: "Expansão & Governança",
     thumbnail:
-      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800",
+      "/assets/cursos/elegancia_em_lobby_contemporaneo.png",
     reward: 900,
     completed: false,
     modules: [
@@ -609,7 +609,8 @@ const COURSES_DATA = [
     lessons: 5,
     level: "Especialista",
     category: "Marketing Digital",
-    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
+    thumbnail:
+      "/assets/cursos/analista_em_escritorio_holografico_futurista.png",
     reward: 850,
     completed: false,
     modules: [
@@ -671,8 +672,8 @@ const ModuleAcademy: React.FC<{ onNavigate?: (view: ViewState) => void }> = ({
 
   const filteredCourses = COURSES_DATA.filter(
     (c) =>
-      c.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.category?.toLowerCase().includes(searchQuery.toLowerCase()),
+      (c.title || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (c.category || "").toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const handleCompleteLesson = () => {

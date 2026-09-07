@@ -1,0 +1,252 @@
+[
+  {
+    "id": "bs_01",
+    "category": "merch",
+    "classification": "Uniforme Executivo",
+    "name": "Camisa Polo Oficial WINF™ Black & Gold",
+    "desc": "Camisa polo de corte executivo confeccionada em piquet nobre com elastano. Detalhes com friso dourado na gola estruturada e nas mangas, bordado de alta definição WINF™ e acabamento de alfaiataria técnica.",
+    "price": 220,
+    "img": "/images/blackshop/blackshop-01.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_02",
+    "category": "merch",
+    "classification": "Vestuário Técnico Pro",
+    "name": "Camisa Técnica Dry-Fit WINF™ Manga Longa",
+    "desc": "Desenvolvida para o instalador de alta precisão. Microfibra com tecnologia de resfriamento evaporativo, proteção UV50+ e recortes anatômicos respiráveis. Secagem ultra-rápida e logo WINF™ emborrachado.",
+    "price": 195,
+    "img": "/images/blackshop/blackshop-02.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_03",
+    "category": "merch",
+    "classification": "Acessórios de Trabalho",
+    "name": "Headwear Performance Cap WINF™",
+    "desc": "Boné tático com aba curvada estruturada, microperfurações a laser para ventilação térmica e fita interna dry de alta absorção. Acabamento preto fosco com fecho magnético e gravação WINF.",
+    "price": 135,
+    "img": "/images/blackshop/blackshop-03.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_04",
+    "category": "merch",
+    "classification": "Vestuário Tático",
+    "name": "Jaqueta Corta-Vento W-Pro Stealth",
+    "desc": "Membrana 100% impermeável e corta-vento com costuras termossoldadas. Detalhes refletivos de alta visibilidade, zíperes YKK selados e capuz ergonômico anatômico. Conforto térmico em qualquer ambiente.",
+    "price": 460,
+    "img": "/images/blackshop/blackshop-04.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_05",
+    "category": "merch",
+    "classification": "Acessórios Elite",
+    "name": "Óculos de Sol Polarizado WINF™ DarkMode",
+    "desc": "Acetato italiano fresado à mão em preto ônix acetinado. Lentes polarizadas com tecnologia Revo de 9 camadas, 100% de bloqueio UV400 e antirreflexo interno. Acompanha estojo rígido texturizado.",
+    "price": 490,
+    "img": "/images/blackshop/blackshop-05.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_06",
+    "category": "merch",
+    "classification": "Acessórios & Equipamento",
+    "name": "Mochila Tática Executiva WINF™ Carry-On",
+    "desc": "Nylon balístico militar 1000D resistente à água e abrasão. Compartimento acolchoado anti-impacto para notebook, estojo modular para ferramentas de aplicação e alças ergonômicas com alívio lombar.",
+    "price": 580,
+    "img": "/images/blackshop/blackshop-06.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_07",
+    "category": "merch",
+    "classification": "Lifestyle & Hidratação",
+    "name": "Garrafa Térmica Inox Vacuum Stealth WINF™",
+    "desc": "Construção em aço inox cirúrgico 18/8 com parede dupla e isolamento a vácuo. Mantém líquidos gelados por até 24h ou quentes por 12h. Pintura a pó eletrostática matte black e tampa com vedação hermética.",
+    "price": 160,
+    "img": "/images/blackshop/blackshop-07.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_08",
+    "category": "merch",
+    "classification": "Vestuário Premium",
+    "name": "Moletom Hoodie Tactical Black WINF™",
+    "desc": "Moletom em algodão pesado 400g/m² com forro aveludado e caimento streetwear oversized. Capuz estruturado de camada dupla, bolso frontal embutido e gravação sutil tonal WINF™ em alta densidade.",
+    "price": 390,
+    "img": "/images/blackshop/blackshop-08.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_16",
+    "category": "merch",
+    "classification": "Streetwear Premium",
+    "name": "Camiseta Tática Oversized Heavyweight WINF™ Stealth",
+    "desc": "Algodão penteado 260g/m² com corte boxy estruturado. Estampa minimalista em silk relevo de alta densidade no peito e costas, costuras reforçadas ombro a ombro e gola canelada de 3cm.",
+    "price": 180,
+    "img": "/images/blackshop/blackshop-16.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_21",
+    "category": "merch",
+    "classification": "Acessório Técnico de Campo",
+    "name": "Cinto Tático Utilitário & Bolsa de Cintura WINF™",
+    "desc": "Cinto tático modular em cordura de alta resistência com engate rápido em polímero e bolsos magnéticos para espátulas, borrifador e lâminas cirúrgicas. Ergonomia perfeita para instalação ágil.",
+    "price": 240,
+    "img": "/images/blackshop/blackshop-21.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_09",
+    "category": "tools",
+    "classification": "Equipamento Profissional",
+    "name": "Maleta Organizadora Master Tint Box WINF™",
+    "desc": "Case rígido de alumínio anodizado reforçado com divisórias em EVA de alta densidade personalizadas. Acomoda soprador térmico, borrifadores de pressão, réguas de precisão e estojo de lâminas cirúrgicas.",
+    "price": 680,
+    "img": "/images/blackshop/blackshop-09.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_10",
+    "category": "tools",
+    "classification": "Ferramentas de Precisão",
+    "name": "Kit Espátulas & Raspadores Pro Stealth (12 Peças)",
+    "desc": "Conjunto completo com espátulas teflonadas, cartões rígidos de canto com ímã embutido, raspadores de silicone ultra-flexível e cortadores de precisão angular para acabamentos sem vincos ou bolhas.",
+    "price": 340,
+    "img": "/images/blackshop/blackshop-10.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_15",
+    "category": "tools",
+    "classification": "Corte & Preparação",
+    "name": "Kit Aplicador Master Precision Spray & Lâminas Titanium",
+    "desc": "Borrifador pressurizado de bombeamento contínuo com bico de latão ajustável e estojo com 50 lâminas de aço titânio 30 graus com quebra controlada para corte milimétrico de películas.",
+    "price": 390,
+    "img": "/images/blackshop/blackshop-15.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_17",
+    "category": "tools",
+    "classification": "Moldagem Térmica",
+    "name": "Estação de Termo-Moldagem & Soprador Digital Pro 2000W",
+    "desc": "Soprador térmico microprocessado com display digital LCD, controle de temperatura de 50°C a 650°C e fluxo de ar ajustável em 5 níveis. Ideal para moldagem perfeita em vidros curvos sem distorção.",
+    "price": 780,
+    "img": "/images/blackshop/blackshop-17.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_11",
+    "category": "supplies",
+    "classification": "Nanotecnologia Cerâmica",
+    "name": "WINF Select Nano® IR90 Premium (Rolo 15m x 1.52m)",
+    "desc": "Película arquitetônica e automotiva com nanocerâmica de alta densidade. Rejeição térmica real de 90% dos raios infravermelhos (IR) e 99.9% de proteção UV. Claridade ótica cristalina e garantia intra-molecular.",
+    "price": 3200,
+    "img": "/images/blackshop/blackshop-11.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_12",
+    "category": "supplies",
+    "classification": "Nanotecnologia Carbono",
+    "name": "WINF Carbon Guard® Ultra Shield (Rolo 30m x 1.52m)",
+    "desc": "Composto de partículas de carbono puro que não desbotam nem oxidam. Alta estabilidade de cor preta profunda com acabamento acetinado de fábrica, bloqueio térmico estável e facilidade de moldagem no vidro.",
+    "price": 2850,
+    "img": "/images/blackshop/blackshop-12.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_14",
+    "category": "supplies",
+    "classification": "Nanotecnologia Aeroespacial",
+    "name": "AeroCore™ Glass Armor & Liquid Shield (Rolo 15m x 1.52m)",
+    "desc": "Película de alta resistência com tecnologia AeroCore™ desenvolvida para máxima dissipação de calor, proteção contra impactos e bloqueio de até 95% de radiação infravermelha com transparência seletiva.",
+    "price": 3900,
+    "img": "/images/blackshop/blackshop-14.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_19",
+    "category": "supplies",
+    "classification": "Paint Protection Film (PPF)",
+    "name": "Bobina WINF AeroCore™ PPF Ultra Gloss 15m",
+    "desc": "Filme termoplástico de poliuretano (TPU) premium com tecnologia de auto-regeneração térmica contra arranhões superficiais, hidrofobia avançada e camada cristalina de alto brilho para proteção da carroceria.",
+    "price": 4800,
+    "img": "/images/blackshop/blackshop-19.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_22",
+    "category": "supplies",
+    "classification": "Película Arquitetônica",
+    "name": "WINF Platinum Crystal Shield® Arquitetural (Rolo 30m x 1.52m)",
+    "desc": "Solução arquitetônica de alto rendimento térmico para fachadas, coberturas e residências de alto padrão. Alta rejeição de calor com economia comprovada de até 40% em climatização.",
+    "price": 3450,
+    "img": "/images/blackshop/blackshop-22.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_aerocore",
+    "category": "supplies",
+    "classification": "Proteção Integral Veicular",
+    "name": "Pacote Veicular Completo Proteção AeroCore™ Elite",
+    "desc": "Combo homologado completo para veículos premium: película AeroCore™ térmica nos vidros + PPF nas zonas de alto impacto (capô, retrovisores e para-choque). Certificação e garantia vitalícia.",
+    "price": 8900,
+    "img": "/images/blackshop/blackshop-aerocore.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_13",
+    "category": "investor",
+    "classification": "Ativo de Alto Retorno",
+    "name": "Ilha Imersiva Ponto de Venda KIOSK WINF™",
+    "desc": "Módulo físico completo com estação de demonstração sensorial térmica, display interativo e headset VR para captação massiva de clientes em centros comerciais e shoppings classe A. Produção sob encomenda.",
+    "price": 120000,
+    "img": "/images/blackshop/blackshop-13.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_18",
+    "category": "investor",
+    "classification": "Identificação VIP",
+    "name": "Smart Badge & Cartão Executivo NFC WINF™ Partner VIP",
+    "desc": "Cartão de metal anodizado gravado a laser com chip NFC integrado e QR Code dinâmico para compartilhamento instantâneo do portfólio digital, credenciamento técnico e dados de contato.",
+    "price": 320,
+    "img": "/images/blackshop/blackshop-18.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_20",
+    "category": "investor",
+    "classification": "Showroom & Ponto de Venda",
+    "name": "Simulador Térmico Interativo de Rejeição IR/UV 250W",
+    "desc": "Display de bancada em acrílico fumê com lâmpada infravermelha de 250W, sensor térmico digital e compartimentos de teste para demonstração in loco da eficácia das películas WINF para clientes.",
+    "price": 1850,
+    "img": "/images/blackshop/blackshop-20.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_99",
+    "category": "investor",
+    "classification": "Certificação Oficial",
+    "name": "Placa Selo de Certificação Oficial WINF Specialist 99%",
+    "desc": "Placa de parede de alto padrão em metal escovado e acrílico cristal com o selo de certificação técnica 99% UV/IR Blocking, atestando conformidade com os padrões de aplicação da rede homologada.",
+    "price": 450,
+    "img": "/images/blackshop/blackshop-99.png",
+    "is_new": true
+  },
+  {
+    "id": "bs_100",
+    "category": "investor",
+    "classification": "Garantia Vitalícia",
+    "name": "Certificado de Excelência 100% Blindagem Térmica WINF™",
+    "desc": "Display de homologação técnica atestando 100% de garantia intra-molecular, controle de qualidade de aplicação e garantia vitalícia contra delaminação, bolhas e desbotamento de cor.",
+    "price": 520,
+    "img": "/images/blackshop/blackshop-100.png",
+    "is_new": true
+  }
+]

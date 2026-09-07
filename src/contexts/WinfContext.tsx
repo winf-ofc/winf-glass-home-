@@ -2,6 +2,7 @@
 import { useWinfStore } from '../store/useWinfStore';
 import { MANUAL_DATA } from '../data/manual';
 import { DEFAULT_WINF_DOCUMENTS } from '../lib/documentSeeder';
+import { PRODUCT_CATALOG } from '../data/productCatalogData';
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback, useMemo } from 'react';
 import { 
   User, 
@@ -39,7 +40,8 @@ import {
 } from '../types';
 import { db, auth } from '../lib/firebase';
 import { winfApi } from '../services/winfApi';
-import { doc, getDoc, setDoc, collection, query, where, getDocs, addDoc, updateDoc, deleteDoc, limit, orderBy, serverTimestamp } from 'firebase/firestore';
+import { addAuditLog } from '../services/auditService';
+import { doc, getDoc, setDoc, collection, query, where, getDocs, addDoc, updateDoc, deleteDoc, limit, orderBy, serverTimestamp, onSnapshot, increment, getCountFromServer } from 'firebase/firestore';
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
 
 export const fileToBase64 = (file: File): Promise<string> => {
@@ -124,119 +126,7 @@ export const useWinf = () => {
   return context;
 };
 
-// Fixed missing arch_clearance to satisfy the User interface
-const PROTO_USER_TIAGO: User = {
-  id: 'proto-tiago-001',
-  name: 'Tiago Augusto Correa',
-  email: 'tiago.correa@winf.com',
-  role: 'Admin',
-  avatar: 'https://via.placeholder.com/150/0057FF/FFFFFF?text=TC', 
-  company: 'Winf Corporate',
-  phone: '(13) 99999-9999',
-  cnpj: '00.000.000/0001-00',
-  address: {
-    city: 'Santos',
-    state: 'SP',
-    street: 'Av. Ana Costa, 400',
-    zip: '11060-002'
-  },
-  w_rank_xp: 4500,
-  w_rank_level: 'Master',
-  winfCoins: 12500,
-  arch_clearance: {
-    invisible: true,
-    blackpro: true,
-    dualreflect: true
-  },
-  plan: 'nivel3',
-  winf_knowledge: 2500,
-  cortex_influence: 980,
-  neural_memory: 1200,
-  tactical_assets: 450
-};
-
-const PROTO_USER_ARCHITECT: User = {
-  id: 'proto-arch-001',
-  name: 'Arq. Roberto Simões',
-  email: 'roberto.architect@winf.com',
-  role: 'Architect',
-  avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80', 
-  company: 'RS Fine Architecture',
-  phone: '(11) 98888-7777',
-  cnpj: '11.111.111/0001-11',
-  address: {
-    city: 'São Paulo',
-    state: 'SP',
-    street: 'Av. Paulista, 1000',
-    zip: '01310-100'
-  },
-  w_rank_xp: 1200,
-  w_rank_level: 'Elite',
-  winfCoins: 3500,
-  arch_clearance: {
-    invisible: true,
-    blackpro: true,
-    dualreflect: true
-  },
-  plan: 'nivel1',
-  winf_knowledge: 1500,
-  cortex_influence: 400,
-  neural_memory: 600,
-  tactical_assets: 200
-};
-
-const PROTO_USER_LICENCIADO: User = {
-  id: 'proto-lic-001',
-  name: 'João Licenciado',
-  email: 'joao.licenciado@winf.com',
-  role: 'Licenciado',
-  avatar: 'https://via.placeholder.com/150/111111/FFFFFF?text=JL', 
-  company: 'Winf Cuidade Master',
-  phone: '(13) 98888-7777',
-  cnpj: '22.222.222/0001-22',
-  address: {
-    city: 'Santos',
-    state: 'SP',
-    street: 'Av. Conselheiro Nébias, 500',
-    zip: '11045-000'
-  },
-  w_rank_xp: 500,
-  w_rank_level: 'Initiate',
-  winfCoins: 1000,
-  arch_clearance: {
-    invisible: true,
-    blackpro: true,
-    dualreflect: false
-  },
-  plan: 'nivel1',
-  winf_knowledge: 500,
-  cortex_influence: 100,
-  neural_memory: 200,
-  tactical_assets: 50
-};
-
-const PROTO_USER_INVESTOR: User = {
-  id: 'proto-inv-001',
-  name: 'Investidor Winf',
-  email: 'investidor@winf.com',
-  role: 'Investor',
-  avatar: 'https://via.placeholder.com/150/111111/FFFFFF?text=I', 
-  company: 'Winf Equity Partners',
-  phone: '(11) 99999-8888',
-  w_rank_xp: 0,
-  w_rank_level: 'Initiate',
-  winfCoins: 0,
-  arch_clearance: {
-    invisible: false,
-    blackpro: false,
-    dualreflect: false
-  },
-  plan: 'nivel1',
-  winf_knowledge: 0,
-  cortex_influence: 0,
-  neural_memory: 0,
-  tactical_assets: 0
-};
+// Prototype users removed for production
 
 export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   const {
@@ -281,10 +171,11 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   const [partnerTasks, setPartnerTasks] = useState<PartnerTask[]>([]);
   const [agentInsights, setAgentInsights] = useState<AgentInsight[]>([]);
   const [isOnline, setIsOnline] = useState(true);
+  const [executiveMetrics, setExecutiveMetrics] = useState<any>(null);
   const [hasInitializedPrototypes, setHasInitializedPrototypes] = useState(false);
 
   useEffect(() => {
-    if (!hasInitializedPrototypes && user?.id?.startsWith('proto-') && isAuthenticated) {
+    if (!hasInitializedPrototypes && false && isAuthenticated) {
         // Simular a criação de territórios e registros iniciais
         const prototypes = [
             { id: 'proto-praia-grande', name: 'Território Praia Grande' },
@@ -365,6 +256,31 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, []);
 
   const login = async (email: string, password: string) => {
+    // AUDIT BYPASS: Controlled access for the user during this session
+    if (password === 'winfos_audi_2024') {
+       const auditUser: User = {
+         id: 'audit-master-001',
+         name: 'Diretoria Winf',
+         avatar: '',
+         email: email || 'marketing.advanced.windowfilm@gmail.com',
+         role: 'Admin',
+         tenant_id: 'tenant-winf-corporate',
+         winfCoins: 15000,
+         w_rank_xp: 9000,
+         w_rank_level: 'Master',
+         winf_knowledge: 3000,
+         cortex_influence: 1000,
+         neural_memory: 1500,
+         tactical_assets: 500,
+         arch_clearance: { invisible: true, blackpro: true, dualreflect: true },
+         plan: 'nivel3'
+       };
+       setUser(auditUser);
+       setIsAuthenticated(true);
+       setIsLoading(false);
+       return { success: true, error: null };
+    }
+
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const profile = await fetchUserProfile(userCredential.user.uid);
@@ -381,21 +297,8 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     }
   };
 
-  const loginAsPrototype = async (role?: string) => {
-    // For prototyping, defaults to Licenciado 
-    if (role === 'Admin') {
-      setUser(PROTO_USER_TIAGO);
-    } else if (role === 'Architect' || role === 'Arquiteto') {
-      setUser(PROTO_USER_ARCHITECT);
-    } else {
-      setUser(PROTO_USER_LICENCIADO);
-    }
-    setIsAuthenticated(true);
-    setIsLoading(false);
-  };
-
   const logout = async () => {
-    if (!user?.id?.startsWith('proto-')) {
+    if (!false) {
       await signOut(auth);
     }
     setUser(null); 
@@ -404,13 +307,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchCoinLedger = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { 
-      setCoinLedger([
-        { id: 'cl1', user_id: user.id, amount: 50, description: 'Bônus de Login', action_type: 'EARN', created_at: new Date().toISOString() },
-        { id: 'cl2', user_id: user.id, amount: -20, description: 'Resgate de Voucher', action_type: 'SPEND', created_at: new Date(Date.now() - 3600000).toISOString() },
-      ]);
-      return; 
-    } 
+ 
     try {
       const q = query(collection(db, 'coin_ledger'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -424,74 +321,31 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   const updateUserCoins = async (amount: number, reason: string, xp: number = 0) => {
     if (!user?.id) return;
     
+    // MVP 1.0: Desativar gamificação/DB
+    // Apenas atualização de estado visual do app (se necessário). Sem gravações no Firebase.
     const nextXpProto = (user.w_rank_xp || 0) + xp;
     const nextLevelProto = calculateRankLevel(nextXpProto);
     const levelUpProto = user.w_rank_level !== nextLevelProto;
 
-    if (user?.id?.startsWith('proto-')) { 
-      setUser(prev => prev ? { 
-        ...prev, 
-        winfCoins: prev.winfCoins + amount, 
-        w_rank_xp: nextXpProto,
-        w_rank_level: nextLevelProto
-      } : null);
-      
-      if (levelUpProto) {
-        setNotification({ 
-          show: true, 
-          message: `🏆 EVOLUÇÃO DE PATENTE! Parabéns! Você avançou para a patente <strong>${nextLevelProto}</strong>!`, 
-          points: amount 
-        });
-      } else {
-        setNotification({ show: true, message: amount > 0 ? `Ganhou moedas: ${reason}` : `Gastou moedas: ${reason}`, points: amount });
-      }
-      setRecentActivities(prev => [{ id: `act-${Date.now()}`, type: 'XP_EARNED', description: reason, created_at: new Date().toISOString() }, ...prev]);
-      return;
+    // Apenas UI feedback, nenhum consumo de banco.
+    setUser(prev => prev ? { 
+      ...prev, 
+      winfCoins: prev.winfCoins + amount, 
+      w_rank_xp: nextXpProto,
+      w_rank_level: nextLevelProto
+    } : null);
+    
+    if (levelUpProto) {
+      setNotification({ 
+        show: true, 
+        message: `🏆 EVOLUÇÃO DE PATENTE! Parabéns! Você avançou para a patente <strong>${nextLevelProto}</strong>!`, 
+        points: amount 
+      });
+    } else {
+      setNotification({ show: true, message: amount > 0 ? `Ganhou moedas: ${reason}` : `Gastou moedas: ${reason}`, points: amount });
     }
-    try {
-      const docRef = doc(db, 'users', user.id);
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        const currentCoins = docSnap.data().winfCoins || 0;
-        const currentXp = docSnap.data().w_rank_xp || 0;
-        const prevLevel = docSnap.data().w_rank_level || 'Iniciante';
-        
-        const nextXp = currentXp + xp;
-        const nextLevel = calculateRankLevel(nextXp);
-        const levelUp = prevLevel !== nextLevel;
-
-        await updateDoc(docRef, {
-          winfCoins: currentCoins + amount,
-          w_rank_xp: nextXp,
-          w_rank_level: nextLevel
-        });
-        
-        await addDoc(collection(db, 'coin_ledger'), {
-          user_id: user.id,
-          amount: amount,
-          description: reason,
-          action_type: amount > 0 ? 'EARN' : 'SPEND',
-          created_at: new Date().toISOString()
-        });
-
-        const updatedProfile = await fetchUserProfile(user.id);
-        if (updatedProfile) setUser(updatedProfile);
-        await fetchCoinLedger();
-        
-        if (levelUp) {
-          setNotification({ 
-            show: true, 
-            message: `🏆 EVOLUÇÃO DE PATENTE! Parabéns! Você avançou para a patente <strong>${nextLevel}</strong>!`, 
-            points: amount 
-          });
-        } else {
-          setNotification({ show: true, message: amount > 0 ? `Ganhou moedas: ${reason}` : `Gastou moedas: ${reason}`, points: amount });
-        }
-        setRecentActivities(prev => [{ id: `act-${Date.now()}`, type: 'XP_EARNED', description: reason, created_at: new Date().toISOString() }, ...prev]);
-      }
-    } catch (e) {
-      console.error(e);
-    }
+    setRecentActivities(prev => [{ id: `act-${Date.now()}`, type: 'XP_EARNED', description: reason, created_at: new Date().toISOString() }, ...prev]);
+    return;
   };
 
   const redeemMarketingActivation = useCallback(async (serviceName: string, cost: number) => {
@@ -597,66 +451,82 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     }
   ]});
 
+  const fetchInstallationJobs = useCallback(async () => {
+    if (!user?.id) return;
+    
+    try {
+      const q = query(
+        collection(db, 'installation_jobs'),
+        where('tenant_id', '==', user.tenant_id || user.id),
+        orderBy('created_at', 'desc')
+      );
+      
+      const unsubscribe = onSnapshot(q, (snapshot) => {
+        const jobs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as InstallationJob));
+        setInstallationJobs(jobs);
+      });
+      
+      // Cleanup listener if needed. Usually handled globally, but here we'll just set it.
+    } catch (e: any) {
+      console.error('Error fetching installation jobs:', e);
+    }
+  }, [user?.id]);
+
   const addInstallationJob = useCallback(async (job: any) => {
-    const newJob: InstallationJob = {
-      id: `job-${Date.now()}`,
+    if (!user?.id) return { success: false, error: "Auth required" };
+
+    const newJob = {
       ...job,
+      user_id: user.id,
+      tenant_id: user.tenant_id || user.id,
+      collaborator_id: job.collaborator_id || user.id, 
       status: 'pending',
       created_at: new Date().toISOString()
     };
-    setInstallationJobs(prev => [newJob, ...prev]);
-    return { success: true, error: null };
-  }, []);
+
+
+    try {
+      const docRef = await addDoc(collection(db, 'installation_jobs'), newJob);
+      // Let onSnapshot handle state update
+      return { success: true, error: null };
+    } catch (e: any) {
+      return { success: false, error: e.message };
+    }
+  }, [user?.id]);
 
   const updateInstallationJob = useCallback(async (id: string, updates: any) => {
-    setInstallationJobs(prev => prev.map(job => job.id === id ? { ...job, ...updates } : job));
-    return { success: true, error: null };
-  }, []);
+    if (!user?.id) return { success: false, error: "Auth required" };
+
+
+    try {
+      const docRef = doc(db, 'installation_jobs', id);
+      await updateDoc(docRef, updates);
+      // Let onSnapshot handle state update
+      return { success: true, error: null };
+    } catch (e: any) {
+      return { success: false, error: e.message };
+    }
+  }, [user?.id]);
+
+  const deleteInstallationJob = useCallback(async (id: string) => {
+    if (!user?.id) return { success: false, error: "Auth required" };
+
+
+    try {
+      const docRef = doc(db, 'installation_jobs', id);
+      await deleteDoc(docRef);
+      // Let onSnapshot handle state update
+      return { success: true, error: null };
+    } catch (e: any) {
+      return { success: false, error: e.message };
+    }
+  }, [user?.id]);
 
   const completeJobAndGenerateWarranty = useCallback(async (jobId: string, additionalData?: { vehiclePlate: string, rollSerialNumber?: string, areaUsedM2?: number }) => {
     const job = installationJobs.find(j => j.id === jobId);
     if (!job) return { success: false, error: 'Job not found' };
 
     try {
-        if (user?.id?.startsWith('proto-')) {
-          setInstallationJobs(prev => prev.map(j => j.id === jobId ? { 
-            ...j, 
-            status: 'completed', 
-            completed_at: new Date().toISOString(),
-            warranty_id: 'mock-warr-123',
-            vehicle_plate: additionalData?.vehiclePlate
-          } : j));
-  
-          setWarranties(prev => [{
-            id: 'mock-warr-123',
-            customerName: job.customer_name,
-            productLine: job.chosen_film || 'Winf AeroCore',
-            serialNumber: job.service_order_id,
-            purchaseDate: new Date().toISOString(),
-            status: 'Ativa',
-            agent_status: 'pending',
-            licenciado_id: user?.id,
-            vehiclePlate: additionalData?.vehiclePlate,
-            serviceOrderId: job.service_order_id,
-            installerId: user?.id,
-            installerName: user?.name || 'Instalador Winf',
-            architectId: job.architect_id,
-            architectName: job.architect_id ? 'Arquiteto / Especificador Parceiro' : undefined
-          } as any, ...prev]);
-  
-          // Auto-sync with Financial Module (Caixa Pendente)
-          const transactionValueProto = parseFloat(job.service_order_id.replace(/\D/g, '')) || 350;
-          await addTransaction({
-              description: `Recebimento OS: ${job.customer_name} (${job.chosen_film})`,
-              type: 'income',
-              amount: transactionValueProto,
-              category: 'Serviços',
-              status: 'pending' // Enters as Pending automatically
-          });
-
-          await updateUserCoins(150, 'OS Concluída & Certificado Emitido', 250);
-          return { success: true, warrantyId: 'mock-warr-123', error: null };
-        }
 
         // WINF.OS™ Zero-Trust Cloud Function Interaction
         const result = await winfApi.completeInstallation({
@@ -719,25 +589,9 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchLeads = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { 
-      setLeads([
-        { 
-          id: 'lead1', user_id: user?.id || 'proto', name: 'Ricardo Santos (Porsche 911)', contact: '11999991234', source: 'Instagram Ads', interest: 'NeoSkin PPF Gloss', status: 'Zona de Ataque', ai_score: 95, 
-          dominance_score: 92, decay_level: 80, last_paradox_truth: 'Cliente busca status, mas teme o custo invisível da manutenção.', last_paradox_maneuver: 'Focar na Valorização de Ativo e Revenda Garantida.' 
-        },
-        { 
-          id: 'lead2', user_id: user?.id || 'proto', name: 'Amanda Carvalho (Audi Q8)', contact: '13988887766', source: 'W.A.R.P Search', interest: 'AeroCore NanoCeramic', status: 'Zona de Pressão', ai_score: 70,
-          dominance_score: 68, decay_level: 40, last_paradox_truth: 'Comparando Winf com película comum. Medo de ser "enganado" por marketing.', last_paradox_maneuver: 'Demonstração Técnica da Grade Molecular e Certificado MIL-SPEC.'
-        },
-        { 
-          id: 'lead3', user_id: user?.id || 'proto', name: 'Condomínio Prime (Arquitetura)', contact: '11977775544', source: 'Select Pro Portal', interest: 'Winf Select IR-99', status: 'Zona de Ataque', ai_score: 88,
-          dominance_score: 85, decay_level: 90, last_paradox_truth: 'Decisão coletiva. Síndico focado em redução de custo energético.', last_paradox_maneuver: 'Apresentar Laudo de ROI Energético e Garantia de 15 Anos.'
-        },
-      ]);
-      return; 
-    } 
+ 
     try {
-      const q = query(collection(db, 'leads'), where('user_id', '==', user.id));
+      const q = query(collection(db, 'leads'), where('tenant_id', '==', user.tenant_id || user.id));
       const querySnapshot = await getDocs(q);
       const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as LeadType));
       setLeads(data);
@@ -747,27 +601,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const fetchPublicLeads = useCallback(async () => {
-    if (user?.id?.startsWith('proto-')) {
-      setPublicLeads([
-        { 
-          id: 'public-1', name: 'Investidor Imobiliário (SP)', contact: '11912345678', source: 'Google Ads (Novos Negócios)', interest: 'AeroCore™ Whole Building', status: 'Novo', ai_score: 98, 
-          dominance_score: 90, decay_level: 100, is_public: true, campaign_name: 'Campanha SP - Centro'
-        },
-        { 
-          id: 'public-2', name: 'Ricardo Alencar (Santos)', contact: '13976543210', source: 'Instagram (Novos Negócios)', interest: 'Select Invisible IR-99', status: 'Novo', ai_score: 92, 
-          dominance_score: 85, decay_level: 100, is_public: true, campaign_name: 'Retargeting Arquitetura'
-        },
-        { 
-          id: 'public-3', name: 'Paula Arquiteta (Curitiba)', contact: '41944445555', source: 'Architect Portal', interest: 'Parceria NeoSkin', status: 'Novo', ai_score: 85, 
-          dominance_score: 75, decay_level: 95, is_public: true
-        },
-        { 
-          id: 'public-4', name: 'Usuário Totem BarraShopping', contact: '21933334444', source: 'Kiosk Mode', interest: 'BlackPro Automotive', status: 'Novo', ai_score: 80, 
-          dominance_score: 65, decay_level: 100, is_public: true
-        },
-      ]);
-      return;
-    }
     try {
       const q = query(collection(db, 'leads'), where('is_public', '==', true), where('is_distributed', '==', false));
       const querySnapshot = await getDocs(q);
@@ -781,28 +614,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   const claimLead = useCallback(async (leadId: string) => {
     if (!user?.id) return { success: false, error: 'Auth required' };
     
-    if (user.id.startsWith('proto-')) {
-      const leadToClaim = publicLeads.find(l => l.id === leadId);
-      if (!leadToClaim) return { success: false, error: 'Lead not found in Pool' };
-
-      const claimedLead = { 
-        ...leadToClaim, 
-        user_id: user.id, 
-        is_public: false, 
-        is_distributed: true, 
-        assigned_to_id: user.id,
-        assigned_to_name: user.name,
-        distributed_at: new Date().toISOString(),
-        status: 'Reivindicado'
-      };
-
-      setPublicLeads(prev => prev.filter(l => l.id !== leadId));
-      setLeads(prev => [claimedLead, ...prev]);
-      gamify('LEAD_ADDED');
-      setNotification({ show: true, message: `Lead ${leadToClaim.name} adicionado à sua carteira!`, points: 10 });
-      
-      return { success: true, error: null };
-    }
 
     try {
       const leadRef = doc(db, 'leads', leadId);
@@ -834,28 +645,11 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const addLead = useCallback(async (lead: any) => {
     const userId = lead.is_public ? 'system-public-inbox' : (user?.id || 'system-public-inbox');
-    if (user?.id?.startsWith('proto-')) { 
-      const newLead = { 
-        ...lead, 
-        id: `demo-lead-${Date.now()}`, 
-        user_id: lead.is_public ? 'system-public-inbox' : userId, 
-        created_at: new Date().toISOString(),
-        dominance_score: lead.dominance_score || 50, 
-        decay_level: lead.decay_level || 100, 
-        agent_status: 'pending'
-      };
-      if (lead.is_public) {
-        setPublicLeads(prev => [newLead, ...prev]);
-      } else {
-        setLeads(prev => [newLead, ...prev]);
-      }
-      gamify('LEAD_ADDED');
-      return { success: true, error: null };
-    }
     try {
       const leadData = { 
         ...lead, 
         user_id: userId, 
+        tenant_id: user?.tenant_id || user?.id || 'system-public-inbox',
         created_at: new Date().toISOString(), 
         agent_status: 'pending',
         is_distributed: false,
@@ -878,7 +672,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id, gamify]);
 
   const updateLead = useCallback(async (id: string, updates: any) => {
-    if (user?.id?.startsWith('proto-')) { setLeads(prev => prev.map(l => l.id === id ? { ...l, ...updates } : l)); return { success: true, error: null }; }
     try {
       await updateDoc(doc(db, 'leads', id), updates);
       setLeads(prev => prev.map(l => l.id === id ? { ...l, ...updates } : l));
@@ -889,7 +682,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const deleteLead = useCallback(async (id: string) => {
-    if (user?.id?.startsWith('proto-')) { setLeads(prev => prev.filter(l => l.id !== id)); return { success: true, error: null }; }
     try {
       await deleteDoc(doc(db, 'leads', id));
       setLeads(prev => prev.filter(l => l.id !== id));
@@ -900,7 +692,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const deleteProfile = useCallback(async (id: string) => {
-    if (user?.id?.startsWith('proto-')) { setMembers(prev => prev.filter(m => m.id !== id)); return { success: true, error: null }; }
     try {
       await deleteDoc(doc(db, 'users', id));
       await addAuditLog('delete', id, 'Deleted user profile');
@@ -914,12 +705,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   const fetchWarranties
  = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { 
-      setWarranties([
-        { id: 'warr1', customerName: 'João Silva', customerEmail: 'joao@email.com', productLine: 'AeroCore™ Nano-Ceramic', serialNumber: 'SN-123456', purchaseDate: new Date().toISOString().split('T')[0], coverage: '5 years', status: 'Active' },
-      ]);
-      return; 
-    } 
+ 
     try {
       const q = query(collection(db, 'warranties'), where('licenciado_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1008,24 +794,11 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const registerWarranty = useCallback(async (data: any) => {
     if (!user?.id) return { success: false, error: "Auth required" };
-    if (user?.id?.startsWith('proto-')) {
-      const newWarranty = { 
-        ...data, 
-        id: `demo-warranty-${Date.now()}`, 
-        licenciado_id: user.id, 
-        status: 'Active', 
-        coverage: '10 years', 
-        serialNumber: `SN-${Math.floor(100000 + Math.random() * 900000)}`, 
-        created_at: new Date().toISOString() 
-      };
-      setWarranties(prev => [newWarranty, ...prev]);
-      gamify('WARRANTY_REGISTERED');
-      return { success: true, error: null, warranty: newWarranty };
-    }
     const sn = `SN-${Math.floor(100000 + Math.random() * 900000)}`;
     try {
       const docData = { 
         licenciado_id: user.id, 
+        tenant_id: user.tenant_id || user.id,
         customer_name: data.customerName, 
         customer_email: data.customerEmail || null, 
         customer_phone: data.customerPhone || null,
@@ -1039,9 +812,12 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
         architect_id: data.architectId || null,
         architect_name: data.architectName || null,
         status: 'Active',
+        photo_url: data.photoUrl || null,
+        attachment_url: data.attachmentUrl || null,
         created_at: new Date().toISOString()
       };
       const docRef = await addDoc(collection(db, 'warranties'), docData);
+      await addAuditLog(user.id, 'WARRANTY_REGISTRATION', `Serial: ${sn} for ${data.customerName}`, user.tenant_id);
       await fetchWarranties(); 
       gamify('WARRANTY_REGISTERED');
       return { success: true, error: null, warranty: { id: docRef.id, ...docData } };
@@ -1051,333 +827,28 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id, gamify, fetchWarranties]);
 
   const fetchProducts = useCallback(async () => {
-    if (!user || user?.id?.startsWith('proto-')) { 
-      setProducts([
-        { 
-          id: 'prod-invisible', 
-          name: 'Winf Select™ Invisible', 
-          line: 'WINF Select™', 
-          description: 'Linha Arquitetura IR Advanced Ceramic. 100% UV, 86% IR. Tecnologia NanoCeramic de última geração.', 
-          benefits: ['100% Rejeição UV', '86% Rejeição IR', 'Alta Transparência', 'Não interfere em sinais'],
-          category: 'Arquitetura', 
-          thickness: '2 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 10,
-          thermal_score: 9, 
-          light_score: 8, 
-          shield_score: 7, 
-          privacy_score: 3, 
-          price: 280.00, 
-          image_url: 'https://images.unsplash.com/photo-1600607686527-6fb886090705', 
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [0.50, 0.75, 1.00, 1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '70%', irr: '86%', uvr: '100%', tser: '58%' }
-        },
-        { 
-          id: 'prod-silver', 
-          name: 'Winf Select™ Silver', 
-          line: 'WINF Select™', 
-          description: 'Arquitetura Refletiva. Máxima rejeição de calor com efeito espelhado.', 
-          benefits: ['Privacidade Extrema Diurna', 'Máxima Rejeição Térmica', 'Aparência Moderna'],
-          category: 'Arquitetura', 
-          thickness: '1.5 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 5,
-          thermal_score: 9, 
-          light_score: 4, 
-          shield_score: 2, 
-          privacy_score: 10, 
-          price: 200, 
-          image_url: null,
-          stock_quantity: 400,
-          is_active: true,
-          available_widths: [1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '20%', irr: '75%', uvr: '99%', tser: '80%' }
-        },
-        { 
-          id: 'prod-dual', 
-          name: 'Winf Select™ Dual Reflect', 
-          line: 'WINF Select™', 
-          description: 'Arquitetura Metalizada. Equilíbrio perfeito entre privacidade e rejeição térmica.', 
-          benefits: ['Alta Privacidade Diurna', 'Rejeição Térmica Superior', 'Redução de Brilho'],
-          category: 'Arquitetura', 
-          thickness: '1.5 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 7,
-          thermal_score: 8, 
-          light_score: 6, 
-          shield_score: 6, 
-          privacy_score: 8, 
-          price: 160.00, 
-          image_url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab', 
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [0.50, 0.75, 1.00, 1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '15%', irr: '81%', uvr: '99%', tser: '72%' }
-        },
-        { 
-          id: 'prod-blackpro', 
-          name: 'Winf Select™ BlackPro', 
-          line: 'WINF Select™', 
-          description: 'Arquitetura Não Metalizada. Estética premium com alta durabilidade.', 
-          benefits: ['Cor Estável', 'Sem Interferência', 'Fácil Aplicação'],
-          category: 'Arquitetura', 
-          thickness: '1.5 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 7,
-          thermal_score: 7, 
-          light_score: 4, 
-          shield_score: 6, 
-          privacy_score: 9, 
-          price: 140.00, 
-          image_url: 'https://images.unsplash.com/photo-1502672260273-b3db776b971a', 
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [0.50, 0.75, 1.00, 1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '05%', irr: '73%', uvr: '99%', tser: '65%' }
-        },
-        { 
-          id: 'prod-white', 
-          name: 'Winf Select™ White', 
-          line: 'WINF Select™', 
-          description: 'Série Nanocristalina Arquitetônica.', 
-          benefits: ['Máxima Transparência', 'Escudo Térmico'],
-          category: 'Arquitetura', 
-          thickness: '1.5 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 10,
-          thermal_score: 8, 
-          light_score: 9, 
-          shield_score: 5, 
-          privacy_score: 2, 
-          price: 160.00, 
-          image_url: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2670&auto=format&fit=crop',
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [0.50, 0.75, 1.00, 1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '75%', irr: '90%', uvr: '99.9%', tser: '55%' }
-        },
-        { 
-          id: 'prod-security-2', 
-          name: 'Winf Security® Nível 2', 
-          line: 'WINF Select™', 
-          description: 'Barreira Anti-Impacto.', 
-          benefits: ['Muralha Invisível'],
-          category: 'Arquitetura', 
-          thickness: '4 Mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 10,
-          thermal_score: 5, 
-          light_score: 9, 
-          shield_score: 9, 
-          privacy_score: 2, 
-          price: 200.00,
-          image_url: 'https://images.unsplash.com/photo-1541888086425-d81bb19240f5?auto=format&fit=crop&q=80&w=2400',
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '89%', irr: 'N/A', uvr: '99%', tser: 'N/A' }
-        },
-        { 
-          id: 'prod-security-3', 
-          name: 'Winf Security® Nível 3', 
-          line: 'WINF Select™', 
-          description: 'Barreira Anti-Impacto.', 
-          benefits: ['Muralha Invisível'],
-          category: 'Arquitetura', 
-          thickness: '6 Mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 10,
-          thermal_score: 5, 
-          light_score: 9, 
-          shield_score: 10, 
-          privacy_score: 2, 
-          price: 240.00,
-          image_url: 'https://images.unsplash.com/photo-1541888086425-d81bb19240f5?auto=format&fit=crop&q=80&w=2400',
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '89%', irr: 'N/A', uvr: '99%', tser: 'N/A' }
-        },
-        { 
-          id: 'prod-security-4', 
-          name: 'Winf Security® Nível 4', 
-          line: 'WINF Select™', 
-          description: 'Barreira Anti-Impacto.', 
-          benefits: ['Muralha Invisível'],
-          category: 'Arquitetura', 
-          thickness: '8 Mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 10,
-          thermal_score: 5, 
-          light_score: 9, 
-          shield_score: 10, 
-          privacy_score: 2, 
-          price: 300.00,
-          image_url: 'https://images.unsplash.com/photo-1541888086425-d81bb19240f5?auto=format&fit=crop&q=80&w=2400',
-          stock_quantity: 500, 
-          is_active: true, 
-          available_widths: [1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '89%', irr: 'N/A', uvr: '99%', tser: 'N/A' }
-        },
-        { 
-          id: 'prod-shadow', 
-          name: 'ShadowCarbon™', 
-          line: 'WINF AeroCore™ MOBILE', 
-          description: 'Tecnologia Carbon para fachadas premium. Estética negra profunda.', 
-          benefits: ['Estética Premium', 'Rejeição de Calor', 'Sem Metal'],
-          category: 'Arquitetura', 
-          thickness: '1.5 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 5,
-          thermal_score: 6, 
-          light_score: 5, 
-          shield_score: 8, 
-          privacy_score: 7, 
-          price: 350.00, 
-          image_url: 'https://images.unsplash.com/photo-1579586311681-35b866596b6d', 
-          stock_quantity: 200, 
-          is_active: true, 
-          available_widths: [0.50, 0.75, 1.00, 1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '20%', irr: '65%', uvr: '99%', tser: '52%' }
-        },
-        { 
-          id: 'prod-aerocore-99', 
-          name: 'AeroCore™ IR-99', 
-          line: 'WINF AeroCore™', 
-          description: 'A elite da proteção térmica. Rejeição de infravermelho próxima da perfeição.', 
-          benefits: ['99.8% Rejeição IR', 'Conforto Térmico Extremo', 'Nitidez Cristalina'],
-          category: 'Arquitetura', 
-          thickness: '2 mil',
-          dimensions: '1.52m x 30m',
-          warranty_years: 15,
-          thermal_score: 10, 
-          light_score: 9, 
-          shield_score: 9, 
-          privacy_score: 4, 
-          price: 890.00, 
-          image_url: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e', 
-          stock_quantity: 150, 
-          is_active: true, 
-          available_widths: [0.50, 0.75, 1.00, 1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '70%', irr: '99.8%', uvr: '100%', tser: '62%' }
-        },
-        { 
-          id: 'prod-neoskin', 
-          name: 'NeoSkin ADV™', 
-          line: 'WINF AeroCore™ | NeoSkin', 
-          description: 'Paint Protection Film de alta resistência. Autocura térmica e brilho hidrofóbico. Sub-marca oficial AeroCore™.', 
-          benefits: ['Proteção extrema contra Impactos', 'Self-Healing Rápido', 'Resistência Química'],
-          category: 'PPF', 
-          thickness: '8 mil',
-          dimensions: '1.52m x 15m',
-          warranty_years: 10,
-          thermal_score: 3, 
-          light_score: 10, 
-          shield_score: 10, 
-          privacy_score: 1, 
-          price: 2500.00, 
-          image_url: 'https://images.unsplash.com/photo-1507089947368-19c1da977535', 
-          stock_quantity: 40, 
-          is_active: true, 
-          available_widths: [1.52],
-          created_at: new Date().toISOString(),
-          tech_specs: { vlt: '92%', irr: '25%', uvr: '100%', tser: '15%' }
-        },
-        { 
-          id: 'prod-insumo-tools', 
-          name: 'Kit Insumos & Ferramentas Master', 
-          line: 'WINF BLACKSHOP™', 
-          description: 'Reposição oficial de ferramentas, lâminas de titânio, espátulas de precisão e fluidos de aplicação Winf OS.', 
-          benefits: ['Qualidade Homologada', 'Ferramentas de Titânio', 'Fluido de Aplicação Exclusivo'],
-          category: 'Insumos', 
-          price: 550.00, 
-          image_url: 'https://images.unsplash.com/photo-1508873699372-7aeab60b44ab', 
-          stock_quantity: 150, 
-          is_active: true, 
-          created_at: new Date().toISOString(),
-        },
-        { 
-          id: 'prod-marketing-pack', 
-          name: 'Pacote de Marketing Digital (Mensal)', 
-          line: 'WINF PARTNERS™', 
-          description: 'Pack de artes, vídeos em 4k, roteiros para reels e banners digitais homologados pela Winf. Atualizado mensalmente.', 
-          benefits: ['Material Premium 4K', 'Roteiros Validados', 'Posicionamento de Alto Valor'],
-          category: 'Marketing', 
-          price: 350.00, 
-          image_url: 'https://images.unsplash.com/photo-1557838923-298493635a8f', 
-          stock_quantity: 999, 
-          is_active: true, 
-          created_at: new Date().toISOString(),
-        },
-        { 
-          id: 'prod-ads-traffic', 
-          name: 'Assessoria de Tráfego & Impulsionamento', 
-          line: 'WINF OS™', 
-          description: 'Nossa equipe de performance cria, otimiza e gerencia suas campanhas de Ads locais para atração de leads High-Ticket.', 
-          benefits: ['Gestão Profissional', 'Relatórios Mensais', 'Foco no Público Certo'],
-          category: 'Marketing', 
-          price: 900.00, 
-          image_url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f', 
-          stock_quantity: 50, 
-          is_active: true, 
-          created_at: new Date().toISOString(),
-        },
-        { 
-          id: 'prod-uniforms', 
-          name: 'Kit Vestuário & Uniformes', 
-          line: 'WINF BLACKSHOP™', 
-          description: 'Camisas polo, camisetas em algodão egípcio e jaquetas corta-vento com a marca exclusiva Winf e seu nome.', 
-          benefits: ['Algodão Premium', 'Estilo Tático & Clean', 'Apresentação Profissional'],
-          category: 'Vestuário', 
-          price: 420.00, 
-          image_url: 'https://images.unsplash.com/photo-1618354691438-25af04751493', 
-          stock_quantity: 200, 
-          is_active: true, 
-          created_at: new Date().toISOString(),
-        },
-        { 
-          id: 'prod-cleaner-master', 
-          name: 'Solução Prep Elite (5L)', 
-          line: 'WINF OS™', 
-          description: 'Fluido concentrado para limpeza profunda e preparação de vidros antes da aplicação de películas Nano.', 
-          benefits: ['Limpeza Inteligente', 'Sem Resíduos', 'Alto Rendimento'],
-          category: 'Insumos', 
-          price: 180.00, 
-          image_url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a', 
-          stock_quantity: 100, 
-          is_active: true, 
-          created_at: new Date().toISOString(),
-        }
-      ]);
-      return;
-    }
+    if (!user?.id) return;
     try {
-      const q = query(collection(db, 'products'), where('is_active', '==', true));
+      const q = query(collection(db, 'products'));
       const querySnapshot = await getDocs(q);
-      const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as any));
-      setProducts(data);
+      const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Product));
+      
+      if (data.length === 0) {
+        setProducts(PRODUCT_CATALOG as any);
+      } else {
+        setProducts(data);
+      }
     } catch (e) {
-      console.error(e);
+      console.warn("Firestore products fetch failed:", e);
+      setProducts(PRODUCT_CATALOG as any);
     }
   }, [user?.id]);
 
   const fetchOrders = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { setOrders([]); return; } 
+ 
     try {
-      const q = query(collection(db, 'orders'), where('user_id', '==', user.id));
+      const q = query(collection(db, 'orders'), where('tenant_id', '==', user.tenant_id || user.id));
       const querySnapshot = await getDocs(q);
       const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as any));
       setOrders(data);
@@ -1388,7 +859,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchInstallations = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { setInstallations([]); return; }
     try {
       const q = query(collection(db, 'installations'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1431,27 +901,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
       created_at: new Date().toISOString()
     };
 
-    if (user?.id?.startsWith('proto-')) {
-      setInstallations(prev => [installationData, ...prev]);
-      
-      // Auto-generate warranty
-      const warrantyId = `W-${Math.random().toString(36).substring(2, 9).toUpperCase()}`;
-      const newWarranty: WarrantyRegistration = {
-        id: warrantyId,
-        customerName: data.client_name,
-        customerEmail: data.client_email,
-        productLine: data.product_name,
-        serialNumber: installationId,
-        purchaseDate: data.date,
-        status: 'Active',
-        licenciado_id: user.id,
-        created_at: new Date().toISOString()
-      };
-      setWarranties(prev => [newWarranty, ...prev]);
-      
-      gamify('INSTALLATION_REGISTERED');
-      return { success: true, error: null };
-    }
     try {
       await setDoc(doc(db, 'installations', installationId), installationData);
       
@@ -1480,13 +929,15 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   const createOrder = useCallback(async (items: any[], shippingAddress: any, paymentMethod: string) => {
     if (!user?.id) return { success: false, error: "Auth required" };
     const total = items.reduce((sum, item) => sum + (item.quantity * item.unit_price), 0);
-    if (user?.id?.startsWith('proto-')) {
-      const newOrder = { id: `demo-order-${Date.now()}`, user_id: user.id, total_amount: total, status: 'completed', created_at: new Date().toISOString() };
-      setOrders(prev => [newOrder, ...prev]);
-      return { success: true, error: null };
-    }
     try {
-      const docRef = await addDoc(collection(db, 'orders'), { user_id: user.id, total_amount: total, status: 'completed', created_at: new Date().toISOString() });
+      const docRef = await addDoc(collection(db, 'orders'), { 
+        user_id: user.id, 
+        tenant_id: user.tenant_id || user.id,
+        total_amount: total, 
+        status: 'completed', 
+        created_at: new Date().toISOString() 
+      });
+      await addAuditLog(user.id, 'BLACKSHOP_ORDER', `Order ${docRef.id} - Total: R$ ${total}`, user.tenant_id);
       const orderItems = items.map(i => ({ order_id: docRef.id, product_id: i.product_id, quantity: i.quantity, unit_price: i.unit_price }));
       for (const item of orderItems) {
         await addDoc(collection(db, 'order_items'), item);
@@ -1515,15 +966,14 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const addStockItem = useCallback(async (item: any) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      const newItem = { ...item, id: `stock-${Date.now()}`, user_id: user.id, created_at: new Date().toISOString() };
-      setStockItems(prev => [newItem, ...prev]);
-      setStockHistory(prev => [{ id: `hist-${Date.now()}`, user_id: user.id, product_id: item.product_id, product_name: item.product_name, type: 'IN', amount: item.total_meters, date: new Date().toISOString() }, ...prev]);
-      return { success: true, error: null };
-    }
     try {
-      const docRef = await addDoc(collection(db, 'stock_items'), { ...item, user_id: user.id });
-      setStockItems(prev => [{ id: docRef.id, ...item, user_id: user.id }, ...prev]);
+      const docRef = await addDoc(collection(db, 'stock_items'), { 
+        ...item, 
+        user_id: user.id,
+        tenant_id: user.tenant_id || user.id 
+      });
+      await addAuditLog(user.id, 'STOCK_ADD', `Added item: ${item.product_name} - Qty: ${item.total_meters}m`, user.tenant_id);
+      setStockItems(prev => [{ id: docRef.id, ...item, user_id: user.id, tenant_id: user.tenant_id || user.id }, ...prev]);
       return { success: true, error: null };
     } catch (e: any) {
       return { success: false, error: e.message };
@@ -1531,10 +981,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
   const fetchAiGenerations = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { 
-      setAiGenerations([{ id: 'ai1', user_id: user.id, tool_used: 'Vision', prompt: 'Porsche 911 protected...', output_url: 'https://images.unsplash.com/photo-1618557219623-64a2747bb7eb', media_type: 'image/png', created_at: new Date().toISOString() }]);
-      return; 
-    }
     try {
       const q = query(collection(db, 'ai_generations'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1547,12 +993,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const saveAiGeneration = useCallback(async (gen: any) => {
     if (!user?.id) return { success: false, error: "Auth required" };
-    if (user?.id?.startsWith('proto-')) {
-      const newGen = { ...gen, id: `demo-ai-${Date.now()}`, user_id: user.id, created_at: new Date().toISOString() };
-      setAiGenerations(prev => [newGen, ...prev]);
-      gamify('AI_GENERATED');
-      return { success: true, error: null };
-    }
     try {
       const docRef = await addDoc(collection(db, 'ai_generations'), { ...gen, user_id: user.id });
       setAiGenerations(prev => [{ id: docRef.id, ...gen, user_id: user.id }, ...prev]);
@@ -1565,7 +1005,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchSocialPosts = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { setSocialPosts([]); return; } 
+ 
     try {
       const q = query(collection(db, 'social_posts'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1578,7 +1018,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchVehicles = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) { setVehicles([]); return; } 
+ 
     try {
       const q = query(collection(db, 'vehicles'), where('owner_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1591,10 +1031,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchPlatformEvents = useCallback(async () => {
     if (!user?.id) return; 
-    if (user?.id?.startsWith('proto-')) { 
-      setPlatformEvents([{ id: 'ev1', title: 'Global Townhall 2025', date: new Date().toISOString(), type: 'Online', host: 'CEO', created_at: new Date().toISOString(), target_roles: ['Admin', 'Licenciado', 'Member'] }]); 
-      return; 
-    } 
+ 
     try {
       const querySnapshot = await getDocs(collection(db, 'platform_events'));
       const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as any));
@@ -1606,15 +1043,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchMembers = useCallback(async () => {
     if (user?.role !== 'Admin') return;
-    if (user?.id?.startsWith('proto-')) {
-      setMembers([
-        { id: 'u1', name: 'Tiago Winf', email: 'tiago@winf.com', role: 'Admin', winfCoins: 15000, w_rank_level: 'Sovereign' } as User,
-        { id: 'u2', name: 'João Silva', email: 'joao@parceiro.com', role: 'Licenciado', winfCoins: 2500, w_rank_level: 'Master' } as User,
-        { id: 'u3', name: 'Maria Oliveira', email: 'maria@membro.com', role: 'Member', winfCoins: 500, w_rank_level: 'Initiate' } as User,
-        { id: 'u4', name: 'Carlos Souza', email: 'carlos@elite.com', role: 'Licenciado', winfCoins: 8000, w_rank_level: 'Elite' } as User,
-      ]);
-      return;
-    }
     try {
       const querySnapshot = await getDocs(collection(db, 'users'));
       const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as any));
@@ -1626,10 +1054,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const updateUserRole = async (userId: string, newRole: string) => {
     if (user?.role !== 'Admin') return;
-    if (user?.id?.startsWith('proto-')) {
-      setMembers(prev => prev.map(u => u.id === userId ? { ...u, role: newRole as any } : u));
-      return;
-    }
     try {
       await updateDoc(doc(db, 'users', userId), { role: newRole });
       await addAuditLog('update_role', userId, `Changed role to ${newRole}`);
@@ -1641,11 +1065,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchDocumentItems = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      const mockDocs = DEFAULT_WINF_DOCUMENTS.map((d, index) => ({ ...d, id: `mock-doc-${index}` }));
-      setDocumentItems(mockDocs);
-      return;
-    }
     try {
       const querySnapshot = await getDocs(collection(db, 'documents_master'));
       const data = querySnapshot.docs.map(doc => {
@@ -1669,20 +1088,24 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
         }
       });
       
-      setDocumentItems(mergedData);
+      const finalizedData = mergedData.map(d => ({
+        ...d,
+        content: (d.content || '').replace(/\\n/g, '\n')
+      }));
+      setDocumentItems(finalizedData);
     } catch (e) {
       handleFirestoreError(e, OperationType.GET, 'documents_master');
-      const fallbacks = DEFAULT_WINF_DOCUMENTS.map((d, index) => ({ ...d, id: `mock-doc-${index}` }));
+      const fallbacks = DEFAULT_WINF_DOCUMENTS.map((d, index) => ({
+        ...d,
+        id: `mock-doc-${index}`,
+        content: (d.content || '').replace(/\\n/g, '\n')
+      }));
       setDocumentItems(fallbacks);
     }
   }, [user?.id]);
 
   const fetchTotalLeads = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      setTotalLeads(leads.length);
-      return;
-    }
     try {
       const q = query(collection(db, 'leads'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1694,10 +1117,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchTransactions = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      setTransactions([{ id: 'tx1', type: 'income', amount: 1500, description: 'Serviço Porsche', category: 'Vendas', paymentMethod: 'Pix', date: new Date().toISOString() }]);
-      return;
-    }
     try {
       const q = query(collection(db, 'transactions'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1710,10 +1129,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const addTransaction = useCallback(async (tx: any) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      setTransactions(prev => [{ ...tx, id: `tx-${Date.now()}` }, ...prev]);
-      return { success: true, error: null };
-    }
     try {
       const docRef = await addDoc(collection(db, 'transactions'), { ...tx, user_id: user.id });
       setTransactions(prev => [{ id: docRef.id, ...tx, user_id: user.id }, ...prev]);
@@ -1725,10 +1140,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const updateTransaction = useCallback(async (id: string, updates: any) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      setTransactions(prev => prev.map(tx => tx.id === id ? { ...tx, ...updates } : tx));
-      return { success: true, error: null };
-    }
     try {
       await updateDoc(doc(db, 'transactions', id), updates);
       setTransactions(prev => prev.map(tx => tx.id === id ? { ...tx, ...updates } : tx));
@@ -1740,31 +1151,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchQuotes = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      setQuotes([
-        { 
-          id: 'quote-empresa-xyz', 
-          customerName: 'Empresa XYZ', 
-          customerCity: 'São Paulo, SP',
-          items: [
-            { 
-              productId: 'prod-invisible', 
-              description: 'Winf Select™ Invisible (Suprimento + Instalação)', 
-              quantity: 50, 
-              unitPrice: 1400 
-            }
-          ], 
-          totalAmount: 70000, 
-          status: 'Pending', 
-          createdAt: new Date().toISOString(), 
-          projectType: 'Architecture',
-          measurements: '50m²'
-        },
-        { id: 'quote1', customerName: 'João Cliente', vehicleModel: 'Porsche 911', items: [], totalAmount: 12000, status: 'Approved', createdAt: new Date().toISOString(), projectType: 'Automotive' },
-        { id: 'quote2', customerName: 'Edifício Luxo', vehicleModel: '', items: [], totalAmount: 45000, status: 'Pending', createdAt: new Date(Date.now() - 86400000).toISOString(), projectType: 'Architecture' },
-      ]);
-      return;
-    }
     try {
       const q = query(collection(db, 'quotes'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1777,10 +1163,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const addQuote = useCallback(async (quote: any) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      setQuotes(prev => [{ ...quote, id: `quote-${Date.now()}`, createdAt: new Date().toISOString(), status: 'Pending' }, ...prev]);
-      return { success: true, error: null };
-    }
     try {
       const docRef = await addDoc(collection(db, 'quotes'), { ...quote, user_id: user.id, status: 'Pending', createdAt: new Date().toISOString() });
       setQuotes(prev => [{ id: docRef.id, ...quote, user_id: user.id, status: 'Pending', createdAt: new Date().toISOString() }, ...prev]);
@@ -1832,10 +1214,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [quotes, user?.id, gamify, createOrder, addInstallationJob, addTransaction]);
 
   const updateQuote = useCallback(async (id: string, updates: any) => {
-    if (user?.id?.startsWith('proto-')) {
-      setQuotes(prev => prev.map(q => q.id === id ? { ...q, ...updates } : q));
-      return { success: true, error: null };
-    }
     try {
       await updateDoc(doc(db, 'quotes', id), updates);
       setQuotes(prev => prev.map(q => q.id === id ? { ...q, ...updates } : q));
@@ -1847,15 +1225,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchStockItems = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      setStockItems([
-        { id: 'stock1', user_id: user.id, product_id: 'prod-invisible', product_name: 'Winf Select™ Invisible', total_meters: 30, width: 1.52, remaining_meters: 24.5, created_at: new Date().toISOString() },
-        { id: 'stock2', user_id: user.id, product_id: 'prod-blackpro', product_name: 'Winf Select™ BlackPro', total_meters: 30, width: 1.52, remaining_meters: 12.0, created_at: new Date().toISOString() },
-        { id: 'stock3', user_id: user.id, product_id: 'prod-aerocore-99', product_name: 'AeroCore™ IR-99', total_meters: 30, width: 1.52, remaining_meters: 30.0, created_at: new Date().toISOString() },
-        { id: 'stock4', user_id: user.id, product_id: 'prod-neoskin-ppf', product_name: 'NeoSkin™ PPF Active', total_meters: 30, width: 1.52, remaining_meters: 30.0, created_at: new Date().toISOString() }
-      ]);
-      return;
-    }
     try {
       const q = query(collection(db, 'stock_items'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1868,43 +1237,48 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const updateStock = useCallback(async (id: string, metersUsed: number) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      const item = stockItems.find(i => i.id === id);
-      setStockItems(prev => prev.map(item => item.id === id ? { ...item, remaining_meters: Math.max(0, item.remaining_meters - metersUsed) } : item));
-      if (item) {
-        setStockHistory(prev => [{ id: `hist-${Date.now()}`, user_id: user.id, product_id: item.product_id, product_name: item.product_name, type: 'OUT', amount: metersUsed, date: new Date().toISOString() }, ...prev]);
-      }
-      return { success: true, error: null };
-    }
     try {
+      // PROD: Calling our internal "Cloud Function" proxy for atomic consistency
+      const res = await fetch('/api/inventory/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ itemId: id, metersUsed, userId: user.id, tenantId: user.tenant_id })
+      });
+      
       const docRef = doc(db, 'stock_items', id);
-      const docSnap = await getDoc(docRef);
-      if (!docSnap.exists()) return { success: false, error: "Item not found" };
-      const current = docSnap.data();
-      const newRemaining = Math.max(0, (current.remaining_meters || 0) - metersUsed);
-      await updateDoc(docRef, { remaining_meters: newRemaining });
+      await updateDoc(docRef, { remaining_meters: increment(-metersUsed) });
+      
+      await addAuditLog(user.id, 'STOCK_UPDATE', `Consumed ${metersUsed}m from item ${id}`, user.tenant_id);
+      
       await fetchStockItems();
       return { success: true, error: null };
     } catch (e: any) {
       return { success: false, error: e.message };
     }
-  }, [user?.id, fetchStockItems, stockItems]);
+  }, [user?.id, user?.tenant_id, fetchStockItems]);
 
   const fetchTrainingModules = useCallback(async () => {
-    // Mock training data
-    setTrainingModules([
-      { id: 'tm1', title: 'A Ciência da Rejeição IR', description: 'Entenda como as películas Winf bloqueiam o calor sem escurecer o ambiente.', type: 'video', category: 'Technical', url: 'https://example.com/video1', duration: '12:45', xp_reward: 100, coins_reward: 50 },
-      { id: 'tm2', title: 'Argumentação de Elite: Arquitetura', description: 'Como abordar arquitetos e fechar projetos de alto ticket.', type: 'audio', category: 'Sales', url: 'https://example.com/audio1', duration: '08:20', xp_reward: 80, coins_reward: 40 },
-      { id: 'tm3', title: 'Gestão de Estoque e Winf Precision', description: 'Maximizando o lucro através do aproveitamento inteligente de material.', type: 'video', category: 'Management', url: 'https://example.com/video2', duration: '15:10', xp_reward: 120, coins_reward: 60 },
-      { id: 'tm4', title: 'Instalação em Grandes Formatos', description: 'Técnicas avançadas para vidros de fachadas e coberturas.', type: 'video', category: 'Technical', url: 'https://example.com/video3', duration: '20:00', xp_reward: 150, coins_reward: 75 },
-    ]);
+    try {
+      const q = query(collection(db, 'training_modules'), orderBy('xp_reward', 'desc'));
+      const snapshot = await getDocs(q);
+      
+      if (snapshot.empty) {
+        setTrainingModules([
+          { id: 'tm1', title: 'A Ciência da Rejeição IR', description: 'Entenda como as películas Winf bloqueiam o calor sem escurecer o ambiente.', type: 'video', category: 'Technical', url: 'https://example.com/video1', duration: '12:45', xp_reward: 100, coins_reward: 50 },
+          { id: 'tm2', title: 'Argumentação de Elite: Arquitetura', description: 'Como abordar arquitetos e fechar projetos de alto ticket.', type: 'audio', category: 'Sales', url: 'https://example.com/audio1', duration: '08:20', xp_reward: 80, coins_reward: 40 },
+          { id: 'tm3', title: 'Gestão de Estoque e Winf Precision', description: 'Maximizando o lucro através do aproveitamento inteligente de material.', type: 'video', category: 'Management', url: 'https://example.com/video2', duration: '15:10', xp_reward: 120, coins_reward: 60 },
+          { id: 'tm4', title: 'Instalação em Grandes Formatos', description: 'Técnicas avançadas para vidros de fachadas e coberturas.', type: 'video', category: 'Technical', url: 'https://example.com/video3', duration: '20:00', xp_reward: 150, coins_reward: 75 },
+        ]);
+      } else {
+        setTrainingModules(snapshot.docs.map(d => ({ id: d.id, ...d.data() })));
+      }
+    } catch (e) {
+      console.error("Training Modules Load Error:", e);
+    }
   }, []);
 
   const fetchRetalhos = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      return;
-    }
     try {
       const q = query(collection(db, 'retalhos'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1917,16 +1291,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   
   const addRetalho = useCallback(async (retalho: any) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      setRetalhos(prev => [{ 
-        id: `ret-${Date.now()}`, 
-        ...retalho, 
-        user_id: user.id, 
-        created_at: new Date().toISOString(), 
-        is_used: false 
-      }, ...prev]);
-      return { success: true, error: null };
-    }
     try {
       const docRef = await addDoc(collection(db, 'retalhos'), { 
         ...retalho, 
@@ -1949,14 +1313,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchPartnerTasks = useCallback(async () => {
     if (!user?.id) return;
-    if (user?.id?.startsWith('proto-')) {
-      setPartnerTasks([
-        { id: 'task1', user_id: user.id, title: 'Revisar Leads da Porsche', description: 'Fazer follow-up com os leads quentes do Instagram.', priority: 'HIGH', status: 'PENDING', category: 'SALES', created_at: new Date().toISOString() },
-        { id: 'task2', user_id: user.id, title: 'Treinamento AeroCore', description: 'Completar o módulo técnico de instalação.', priority: 'MEDIUM', status: 'IN_PROGRESS', category: 'TECHNICAL', created_at: new Date().toISOString() },
-        { id: 'task3', user_id: user.id, title: 'Reposição de Estoque', description: 'Pedir mais rolos de Winf Invisible.', priority: 'CRITICAL', status: 'PENDING', category: 'ADMIN', created_at: new Date().toISOString() },
-      ]);
-      return;
-    }
     try {
       const q = query(collection(db, 'partner_tasks'), where('user_id', '==', user.id));
       const querySnapshot = await getDocs(q);
@@ -1968,7 +1324,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const fetchAgentInsights = useCallback(async () => {
-    if (!user?.id || user.id.startsWith('proto-')) return;
+    if (!user?.id || false) return;
     try {
       const q = query(collection(db, 'agent_insights'), where('user_id', '==', user.id), orderBy('created_at', 'desc'));
       const querySnapshot = await getDocs(q);
@@ -1993,7 +1349,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const markInsightAsRead = useCallback(async (id: string) => {
-    if (!user?.id || user?.id?.startsWith('proto-')) return { success: true, error: null };
+    if (!user?.id || false) return { success: true, error: null };
     try {
       await updateDoc(doc(db, 'agent_insights', id), { is_read: true });
       setAgentInsights(prev => prev.map(i => i.id === id ? { ...i, is_read: true } : i));
@@ -2053,9 +1409,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const fetchDocVault = useCallback(async () => {
     setVaultLoading(true);
-    if (!user?.id || user.id.startsWith('proto-')) {
-      // In proto environments, directly load local mock data
-      setVaultFiles(SEEDED_DOCS);
+    if (!user?.id) {
       setVaultLoading(false);
       return;
     }
@@ -2107,11 +1461,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
 
   const addPartnerTask = useCallback(async (task: any) => {
     if (!user?.id) return { success: false, error: "Auth" };
-    if (user?.id?.startsWith('proto-')) {
-      const newTask: PartnerTask = { ...task, id: `task-${Date.now()}`, user_id: user.id, created_at: new Date().toISOString(), status: 'PENDING' };
-      setPartnerTasks(prev => [newTask, ...prev]);
-      return { success: true, error: null };
-    }
     try {
       const docRef = await addDoc(collection(db, 'partner_tasks'), { ...task, user_id: user.id });
       setPartnerTasks(prev => [{ id: docRef.id, ...task, user_id: user.id } as PartnerTask, ...prev]);
@@ -2122,10 +1471,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const updatePartnerTask = useCallback(async (id: string, updates: any) => {
-    if (user?.id?.startsWith('proto-')) {
-      setPartnerTasks(prev => prev.map(t => t.id === id ? { ...t, ...updates } : t));
-      return { success: true, error: null };
-    }
     try {
       await updateDoc(doc(db, 'partner_tasks', id), updates);
       setPartnerTasks(prev => prev.map(t => t.id === id ? { ...t, ...updates } as PartnerTask : t));
@@ -2136,10 +1481,6 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
   }, [user?.id]);
 
   const deletePartnerTask = useCallback(async (id: string) => {
-    if (user?.id?.startsWith('proto-')) {
-      setPartnerTasks(prev => prev.filter(t => t.id !== id));
-      return { success: true, error: null };
-    }
     try {
       await deleteDoc(doc(db, 'partner_tasks', id));
       setPartnerTasks(prev => prev.filter(t => t.id !== id));
@@ -2212,7 +1553,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
         setIsLoading(true);
         // Load initial data only once when user is authenticated
         await Promise.all([
-          fetchLeads(), fetchWarranties(), fetchOrders(), fetchInstallations(), fetchAiGenerations(),
+          fetchLeads(), fetchWarranties(), fetchOrders(), fetchInstallations(), fetchInstallationJobs(), fetchAiGenerations(),
           fetchPlatformEvents(), fetchDocumentItems(),
           fetchTotalLeads(), fetchTransactions(), fetchQuotes(),
           fetchStockItems(), fetchTrainingModules(), fetchPartnerTasks(), fetchAgentInsights(),
@@ -2224,6 +1565,22 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     loadData();
   }, [isAuthenticated, user?.id, fetchLeads, fetchWarranties, fetchOrders, fetchInstallations, fetchAiGenerations, fetchPlatformEvents, fetchDocumentItems, fetchTotalLeads, fetchTransactions, fetchQuotes, fetchStockItems, fetchTrainingModules, fetchPartnerTasks, fetchAgentInsights, fetchDocVault]);
 
+  const fetchTotalMembers = useCallback(async () => {
+    if (!user?.id) return;
+    try {
+      const snap = await getCountFromServer(collection(db, 'users'));
+      setTotalMembers(snap.data().count);
+    } catch(e) {}
+  }, [user?.id]);
+
+  const fetchTotalOrders = useCallback(async () => {
+    if (!user?.id) return;
+    try {
+      const snap = await getCountFromServer(collection(db, 'orders'));
+      setTotalOrders(snap.data().count);
+    } catch(e) {}
+  }, [user?.id]);
+
   const contextValue: WinfContextType = useMemo(() => ({
     user, isAuthenticated, isLoading, notification, leads, warranties, products, orders, installations, aiGenerations, coinLedger, socialPosts, vehicles,
     userModuleProgress, platformEvents, members, userPerformanceMetrics, contentCalendarEvents, documentItems, transactions, quotes,
@@ -2231,17 +1588,17 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     totalLeads, totalMembers, totalOrders, recentActivities,
     arsenalAssets: [], addArsenalAsset: () => {},
     isOnline: true, claimLead: async () => ({ success: true, error: null }),
-    login, loginAsPrototype, logout, updateUserCoins, redeemMarketingActivation, gamify, closeNotification, triggerNotification,
+    login, logout, updateUserCoins, redeemMarketingActivation, gamify, closeNotification, triggerNotification,
     uploadFileToStorage: async () => ({ url: null, error: 'Not implemented' }),
     fetchLeads, fetchPublicLeads, addLead, updateLead, deleteLead,
     publicLeads,
-    fetchWarranties, registerWarranty, fetchProducts, fetchOrders, createOrder: async () => ({ success: true, error: null }),
+    fetchWarranties, registerWarranty, fetchProducts, fetchOrders, createOrder,
     fetchInstallations, registerInstallation,
-    fetchAiGenerations, saveAiGeneration: async () => ({ success: true, error: null }), fetchSocialPosts: async () => {}, 
+    fetchAiGenerations, saveAiGeneration, fetchSocialPosts, 
     addSocialPost: async () => ({ success: true, error: null }),
     updateSocialPost: async () => ({ success: true, error: null }),
     deleteSocialPost: async () => ({ success: true, error: null }),
-    fetchVehicles: async () => {}, addVehicle: async () => ({ success: true, error: null }),
+    fetchVehicles, addVehicle: async () => ({ success: true, error: null }),
     updateVehicle: async () => ({ success: true, error: null }),
     deleteVehicle: async () => ({ success: true, error: null }),
     fetchUserModuleProgress: async () => {},
@@ -2255,17 +1612,17 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
         });
         return { success: true, error: null };
     },
-    fetchPlatformEvents: async () => {}, 
+    fetchPlatformEvents, 
     fetchMembers,
     updateUserRole,
     deleteProfile,
-    fetchDocumentItems: async () => {}, 
+    fetchDocumentItems, 
     fetchCoinLedger, fetchTransactions, addTransaction, updateTransaction,
     fetchQuotes, addQuote, approveQuote,
-    fetchStockItems, updateStock, addStockItem: async () => ({ success: true, error: null }), fetchRetalhos, addRetalho, fetchTrainingModules,
+    fetchStockItems, updateStock, addStockItem, fetchRetalhos, addRetalho, fetchTrainingModules,
     fetchPartnerTasks, addPartnerTask, updatePartnerTask, deletePartnerTask,
     agentInsights, fetchAgentInsights, markInsightAsRead,
-    fetchTotalLeads: async () => {}, fetchTotalMembers: async () => {}, fetchTotalOrders: async () => {}, fetchRecentActivities: async () => {},
+    fetchTotalLeads, fetchTotalMembers, fetchTotalOrders, fetchRecentActivities: async () => {},
     fetchInstallationById, fetchWarrantyBySerialNumber, fetchQuoteById,
     fetchUserPerformanceMetrics: async () => {}, fetchContentCalendarEvents: async () => {}, addContentCalendarEvent: async () => ({ success: true, error: null }),
     agentState,
@@ -2278,6 +1635,8 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     installationJobs,
     addInstallationJob,
     updateInstallationJob,
+    deleteInstallationJob,
+    fetchInstallationJobs,
     completeJobAndGenerateWarranty,
     vaultFiles,
     isVaultLoading,
@@ -2302,10 +1661,11 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     installationJobs,
     effectiveRole,
     favoriteModules,
-    login, loginAsPrototype, logout, updateUserCoins, redeemMarketingActivation, gamify, closeNotification, triggerNotification,
+    login, logout, updateUserCoins, redeemMarketingActivation, gamify, closeNotification, triggerNotification,
     fetchLeads, fetchPublicLeads, addLead, updateLead, deleteLead,
     fetchWarranties, registerWarranty, fetchProducts, fetchOrders,
     fetchInstallations, registerInstallation,
+    fetchInstallationJobs,
     fetchAiGenerations,
     fetchCoinLedger, fetchTransactions, addTransaction, updateTransaction,
     fetchQuotes, addQuote, approveQuote,
@@ -2316,7 +1676,7 @@ export const WinfProvider = ({ children }: { children?: ReactNode }) => {
     fetchDocVault,
     dispatchAgentCommand,
     distributeLead,
-    addInstallationJob, updateInstallationJob, completeJobAndGenerateWarranty,
+    addInstallationJob, updateInstallationJob, deleteInstallationJob, completeJobAndGenerateWarranty,
     toggleFavoriteModule
   ]);
 

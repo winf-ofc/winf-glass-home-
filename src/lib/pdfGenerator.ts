@@ -323,7 +323,9 @@ export const generateDocPDF = (docItem: any) => {
     return maxY;
   };
 
-  const paragraphs = docItem.content.split('\n\n');
+  const rawContent = docItem.content || '';
+  const normalizedContent = rawContent.replace(/\\n/g, '\n');
+  const paragraphs = normalizedContent.split('\n\n');
   
   paragraphs.forEach((p: string, index: number) => {
     // Disable double-rendering because WINF PARTNERS header is already static at top

@@ -18,7 +18,7 @@ const AgentAutomationsEngine: React.FC = () => {
   const processingRef = useRef(false);
 
   useEffect(() => {
-    if (!user?.id || user.id.startsWith('proto-') || processingRef.current) return;
+    if (!user?.id || false || processingRef.current) return;
 
     const runAutomations = async () => {
       processingRef.current = true;

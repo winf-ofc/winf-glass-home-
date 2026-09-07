@@ -221,7 +221,7 @@ DIRETRIZES TÁTICAS:
       } else if (name === 'skill_buscar_pelicula') {
         resultMessage = `[ANÁLISE DE CAMADAS]\nRecomendação Óptica: ${input.recommendedFilm}\nSustentação Técnica: ${input.technicalJustification}`;
       } else if (name === 'skill_criar_post') {
-        if (user?.id && !user.id.startsWith('proto-')) {
+        if (user?.id && !false) {
           await addDoc(collection(db, 'agent_insights'), {
             user_id: user.id,
             type: 'SOCIAL_POST_GENERATED',
@@ -237,7 +237,7 @@ DIRETRIZES TÁTICAS:
       } else if (name === 'skill_calcular_corte') {
         resultMessage = `[OTIMIZAÇÃO DE CORTE]\nDimensão da Bobina Mestra: ${input.rollWidth}m\nAlvos: ${input.windowDimensions.join(', ')}\n\nMapa de Corte Estratégico:\n${input.calculationResult}`;
       } else if (name === 'skill_responder_whatsapp') {
-        if (user?.id && !user.id.startsWith('proto-')) {
+        if (user?.id && !false) {
           await addDoc(collection(db, 'agent_insights'), {
             user_id: user.id,
             type: 'WHATSAPP_SIMULATION',
@@ -249,7 +249,7 @@ DIRETRIZES TÁTICAS:
         }
         resultMessage = `[ROUTING OMNICHANNEL]\nPayload finalizado para ${input.customerPhone}\nClassificação Detectada: ${input.leadClassification}\nMensagem Neural Emitida:\n"${input.messageText}"`;
       } else if (name === 'skill_agendar_visita') {
-        if (user?.id && !user.id.startsWith('proto-')) {
+        if (user?.id && !false) {
           await addPartnerTask({
             title: `Visita Técnica: ${input.customerName}`,
             description: `Data: ${input.date} às ${input.time}. Confirmado via E-mail: ${input.sendConfirmation ? 'Sim' : 'Não'}.`,
@@ -259,7 +259,7 @@ DIRETRIZES TÁTICAS:
         }
         resultMessage = `[CALENDAR PIPELINE] Ataque de agenda com ${input.customerName} para ${input.date} às ${input.time} gravado em suas Tarefas.\n${input.sendConfirmation ? 'Confirmação automatizada via E-mail acionada.' : ''}`;
       } else if (name === 'skill_enviar_email') {
-        if (user?.id && !user.id.startsWith('proto-')) {
+        if (user?.id && !false) {
           await addDoc(collection(db, 'agent_insights'), {
             user_id: user.id,
             type: 'EMAIL_SENT',
@@ -271,7 +271,7 @@ DIRETRIZES TÁTICAS:
         }
         resultMessage = `[OUTBOUND EMAIL REGISTRADO]\nDestinatário: ${input.toEmail}\nAssunto: ${input.subject}\nAssinatura Premium WINF™: ${input.usePremiumSignature ? 'Injetada' : 'Ignorada'}\n\n[PAYLOAD DE CONTEÚDO]\n${input.bodyHtml}`;
       } else if (name === 'skill_aprender_fato') {
-        if (user?.id && !user.id.startsWith('proto-')) {
+        if (user?.id && !false) {
           await addDoc(collection(db, 'wno_knowledge'), {
             user_id: user.id,
             topic: input.topic,

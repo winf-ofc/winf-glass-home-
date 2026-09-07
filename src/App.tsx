@@ -14,6 +14,7 @@ const ModuleCustomerRegistration = lazy(() => import('./components/ModuleCustome
 const ModuleSystemManual = lazy(() => import('./components/ModuleSystemManual'));
 const ModuleWno = lazy(() => import('./components/ModuleWno').then(m => ({ default: m.ModuleWno })));
 const WinfCortexTerminal = lazy(() => import('./components/WinfCortexTerminal'));
+const WinFCortex = lazy(() => import('./components/WinFCortex'));
 const AdminDocuments = lazy(() => import('./components/AdminDocuments'));
 const DashboardWinf = lazy(() => import('./components/DashboardWinf'));
 const WarrantySystem = lazy(() => import('./components/WarrantySystem'));
@@ -104,6 +105,7 @@ const ModuleCuidarConectar = lazy(() => import('./components/ModuleCuidarConecta
 const WinfBrandLanding = lazy(() => import('./components/WinfBrandLanding'));
 const LandingSynthwave = lazy(() => import('./components/LandingSynthwave'));
 const ModuleBrandShowcase = lazy(() => import('./components/ModuleBrandShowcase'));
+const PageWinf = lazy(() => import('./components/PageWinf'));
 
 const CHART_DATA: ChartDataPoint[] = [
   { name: 'Jan', value: 4000, secondary: 2400 },
@@ -120,7 +122,7 @@ const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 import SecurityGate from './components/SecurityGate';
 
 const App: React.FC = () => {
-  const { user, isAuthenticated, logout, notification, closeNotification, gamify, updateUserCoins, loginAsPrototype, effectiveRole } = useWinf();
+  const { user, isAuthenticated, logout, notification, closeNotification, gamify, updateUserCoins, effectiveRole } = useWinf();
   const [currentView, setCurrentView] = useState<ViewState>(ViewState.DASHBOARD_WINF);
   const [navigationStack, setNavigationStack] = useState<ViewState[]>([]);
   const [selectedInstallationId, setSelectedInstallationId] = useState<string | undefined>();
@@ -172,6 +174,8 @@ const App: React.FC = () => {
       }
     } else if (path.startsWith('/blackshop')) {
       setCurrentMarketingView(ViewState.MODULE_BLACKSHOP);
+    } else if (path === '/winf' || path.startsWith('/winf')) {
+      setCurrentMarketingView(ViewState.PAGE_WINF);
     }
   }, []);
 
@@ -375,6 +379,8 @@ const App: React.FC = () => {
         return <ModuleAvatarJourney onBack={handleBack} onNavigate={handleNavigate} />;
       case ViewState.MODULE_SYSTEM_MANUAL:
         return <ModuleSystemManual onBack={handleBack} onNavigate={handleNavigate} />;
+      case ViewState.Cortex_component_module_infocortex:
+        return <WinFCortex onBack={handleBack} onNavigate={handleNavigate} />;
       case ViewState.MODULE_RAY:
         return <WinfCortexTerminal onBack={handleBack} />;
       case ViewState.MODULE_CUSTOMER_REGISTRATION:
@@ -432,6 +438,8 @@ const App: React.FC = () => {
         return <SecurityGate level="CONFIDENTIAL" onDecline={handleBack}><ModuleStrategicPresentation onBack={handleBack} /></SecurityGate>;
       case ViewState.EXECUTIVE_DOCS:
         return <SecurityGate level="CONFIDENTIAL" onDecline={handleBack}><ModuleExecutiveDocs onBack={handleBack} /></SecurityGate>;
+      case ViewState.PAGE_WINF:
+        return <PageWinf onEnter={() => handleNavigate(ViewState.DASHBOARD_WINF)} onBack={handleBack} />;
       default:
         return <DashboardWinf user={user!} data={{}} onChangeView={handleNavigate} />;
     }
@@ -495,9 +503,8 @@ const App: React.FC = () => {
           <AccessForm 
             onBack={handleBackFromMarketing} 
             onSuccess={() => {
-              loginAsPrototype('Licenciado');
-              setCurrentMarketingView(null);
-              setCurrentView(ViewState.MODULES);
+              setCurrentMarketingView(ViewState.LOGIN);
+              alert("Solicitação enviada! Em breve entraremos em contato. Use suas credenciais enviadas por email.");
             }}
           />
         )}
@@ -550,6 +557,12 @@ const App: React.FC = () => {
         )}
         {currentMarketingView === ViewState.MODULE_BLACKSHOP && (
           <ModuleBlackshop onBack={() => setCurrentMarketingView(ViewState.LANDING_BRIEFING)} onNavigateToChain={() => {}} />
+        )}
+        {currentMarketingView === ViewState.PAGE_WINF && (
+          <PageWinf 
+            onEnter={() => setCurrentMarketingView(ViewState.LOGIN)}
+            onBack={() => setCurrentMarketingView(ViewState.LANDING_BRIEFING)}
+          />
         )}
 
         {!currentMarketingView ? (

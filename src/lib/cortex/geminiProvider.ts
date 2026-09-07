@@ -5,7 +5,7 @@ import { generateGeminiResponse } from '../gemini';
 export class GeminiLLMProvider implements ILLMProvider {
   private model: string;
 
-  constructor(model: string = 'gemini-2.0-flash') {
+  constructor(model: string = 'gemini-3.7-flash') {
     this.model = model;
   }
 

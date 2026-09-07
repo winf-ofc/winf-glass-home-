@@ -14,8 +14,8 @@ const ModuleProducts: React.FC = () => {
   const categories = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
 
   const filteredProducts = products.filter(p => {
-    const matchesSearch = p.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                          (p.description?.toLowerCase().includes(searchTerm.toLowerCase()));
+    const matchesSearch = (p.name || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
+                          ((p.description || '').toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesCategory = selectedCategory ? p.category === selectedCategory : true;
     return matchesSearch && matchesCategory;
   });
@@ -115,23 +115,23 @@ const ModuleProducts: React.FC = () => {
                     </div>
                   )}
 
-                  {product.tech_specs && (
+                  {(product.tech_specs || product.specs) && (
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-4 border-t border-[#444746]">
                       <div className="text-center">
                         <div className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black text-white/40 uppercase tracking-tighter">VLT</div>
-                        <div className="text-xs font-bold text-white">{product.tech_specs.vlt}</div>
+                        <div className="text-xs font-bold text-white">{(product.tech_specs || product.specs).vlt}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black text-white/40 uppercase tracking-tighter">IRR</div>
-                        <div className="text-xs font-bold text-white">{product.tech_specs.irr}</div>
+                        <div className="text-xs font-bold text-white">{(product.tech_specs || product.specs).irr || (product.tech_specs || product.specs).irer}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black text-white/40 uppercase tracking-tighter">UVR</div>
-                        <div className="text-xs font-bold text-white">{product.tech_specs.uvr}</div>
+                        <div className="text-xs font-bold text-white">{(product.tech_specs || product.specs).uvr || product.keyMetrics?.uv}</div>
                       </div>
                       <div className="text-center">
                         <div className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black text-white/40 uppercase tracking-tighter">TSER</div>
-                        <div className="text-xs font-bold text-white">{product.tech_specs.tser}</div>
+                        <div className="text-xs font-bold text-white">{(product.tech_specs || product.specs).tser || (product.tech_specs || product.specs).tsr}</div>
                       </div>
                     </div>
                   )}
@@ -272,7 +272,7 @@ const ModuleProducts: React.FC = () => {
 
                 {/* Specs */}
                 <div className="space-y-8">
-                   {selectedProductDetails.tech_specs && (
+                   {(selectedProductDetails.tech_specs || selectedProductDetails.specs) && (
                    <div>
                      <h3 className="text-sm font-bold text-white uppercase tracking-widest mb-4 flex items-center gap-2">
                        <Zap className="w-4 h-4 text-white" /> Raio-X Molecular
@@ -281,19 +281,19 @@ const ModuleProducts: React.FC = () => {
                      <div className="bg-[#131314]/50 border border-[#444746] rounded-none overflow-hidden divide-y divide-[#444746]">
                         <div className="flex justify-between items-center p-4 hover:bg-[#131314] transition-colors">
                            <span className="text-xs text-white/40 uppercase tracking-widest font-bold">Transmissão de Luz (VLT)</span>
-                           <span className="text-sm font-mono text-white">{selectedProductDetails.tech_specs?.vlt || 'N/A'}</span>
+                           <span className="text-sm font-mono text-white">{(selectedProductDetails.tech_specs || selectedProductDetails.specs)?.vlt || 'N/A'}</span>
                         </div>
                         <div className="flex justify-between items-center p-4 hover:bg-[#131314] transition-colors">
                            <span className="text-xs text-white/40 uppercase tracking-widest font-bold">Rejeição Infravermelho (IRR)</span>
-                           <span className="text-sm font-mono text-white">{selectedProductDetails.tech_specs?.irr || 'N/A'}</span>
+                           <span className="text-sm font-mono text-white">{((selectedProductDetails.tech_specs || selectedProductDetails.specs)?.irr || (selectedProductDetails.tech_specs || selectedProductDetails.specs)?.irer) || 'N/A'}</span>
                         </div>
                         <div className="flex justify-between items-center p-4 hover:bg-[#131314] transition-colors">
                            <span className="text-xs text-white/40 uppercase tracking-widest font-bold">Bloqueio UV (UVR)</span>
-                           <span className="text-sm font-mono text-white">{selectedProductDetails.tech_specs?.uvr || 'N/A'}</span>
+                           <span className="text-sm font-mono text-white">{((selectedProductDetails.tech_specs || selectedProductDetails.specs)?.uvr || selectedProductDetails.keyMetrics?.uv) || 'N/A'}</span>
                         </div>
                         <div className="flex justify-between items-center p-4 hover:bg-[#131314] transition-colors">
                            <span className="text-xs text-white/40 uppercase tracking-widest font-bold">Energia Rejeitada (TSER)</span>
-                           <span className="text-sm font-mono text-white">{selectedProductDetails.tech_specs?.tser || 'N/A'}</span>
+                           <span className="text-sm font-mono text-white">{((selectedProductDetails.tech_specs || selectedProductDetails.specs)?.tser || (selectedProductDetails.tech_specs || selectedProductDetails.specs)?.tsr) || 'N/A'}</span>
                         </div>
                      </div>
                    </div>

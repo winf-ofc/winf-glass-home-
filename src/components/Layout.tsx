@@ -112,8 +112,7 @@ const Layout: React.FC<LayoutProps> = ({
     installations = [],
     stockItems = [],
     activeChats = [],
-    triggerNotification,
-    loginAsPrototype
+    triggerNotification
   } = useWinf();
 
   const currentRole = effectiveRole || user?.role || 'Guest';
@@ -515,24 +514,6 @@ const Layout: React.FC<LayoutProps> = ({
 
                   {/* Menu Options */}
                   <div className="flex flex-col gap-0.5 mt-1">
-                    {user?.id?.startsWith('proto-') && (
-                      <>
-                        <button 
-                          onClick={() => { loginAsPrototype('Admin'); setIsProfileDropdownOpen(false); }}
-                          className="flex items-center gap-3 w-full p-2 rounded-none hover:bg-emerald-500/10 text-emerald-400/70 hover:text-emerald-400 transition-all text-left group border border-dashed border-emerald-500/20 mb-1"
-                        >
-                          <ShieldCheck size={14} className="text-emerald-500/50 group-hover:text-emerald-400 transition-colors" />
-                          <span className="font-semibold text-[10px] uppercase font-mono tracking-widest">Testar como Admin</span>
-                        </button>
-                        <button 
-                          onClick={() => { loginAsPrototype('Licenciado'); setIsProfileDropdownOpen(false); }}
-                          className="flex items-center gap-3 w-full p-2 rounded-none hover:bg-emerald-500/10 text-emerald-400/70 hover:text-emerald-400 transition-all text-left group border border-dashed border-emerald-500/20 mb-1"
-                        >
-                          <Users size={14} className="text-emerald-500/50 group-hover:text-emerald-400 transition-colors" />
-                          <span className="font-semibold text-[10px] uppercase font-mono tracking-widest">Testar como Licenciado</span>
-                        </button>
-                      </>
-                    )}
                     <button 
                       onClick={() => handleNavClick(ViewState.PROFILE)}
                       className="flex items-center gap-3 w-full p-2 rounded-none hover:bg-white/5 text-zinc-400 hover:text-white transition-all text-left group"
@@ -623,68 +604,71 @@ const Layout: React.FC<LayoutProps> = ({
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         
         {/* Topbar */}
-        <header className="h-16 lg:h-20 bg-[#131314]/80 backdrop-blur-xl border-b border-[#444746] flex items-center justify-between px-4 lg:px-6 sticky top-0 z-30">
+        <header className="h-16 lg:h-18 bg-[#131314]/90 backdrop-blur-xl border-b border-[#383a3c] flex items-center justify-between px-4 lg:px-6 sticky top-0 z-30 shadow-sm">
           <div className="flex items-center gap-3">
             <button 
-              className="lg:hidden text-white/40 hover:text-white transition-colors p-1"
+              className="lg:hidden text-zinc-400 hover:text-white transition-colors p-2 rounded-none hover:bg-white/5"
               onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Abrir Menu"
             >
-              <Menu size={22} />
+              <Menu size={20} />
             </button>
             <div className="flex items-center gap-2">
               {currentView !== ViewState.DASHBOARD_WINF && currentView !== ViewState.DASHBOARD_ARCHITECT && (
                 <button 
                   onClick={() => onBack ? onBack() : onChangeView(isArchitect ? ViewState.DASHBOARD_ARCHITECT : ViewState.DASHBOARD_WINF)}
-                  className="flex items-center gap-1 text-[9px] font-mono uppercase tracking-widest text-zinc-300 hover:text-white transition-colors bg-white/5 px-2.5 py-1.5 border border-[#444746] hover:border-[#444746]"
+                  className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-zinc-300 hover:text-white transition-all bg-[#1e1f20] px-3 py-1.5 border border-[#383a3c] hover:border-zinc-500 rounded-none shadow-sm"
                 >
-                  <ChevronLeft size={12} /> Voltar
+                  <ChevronLeft size={13} /> Voltar
                 </button>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Quick Access Client Button */}
             <button
               onClick={() => handleNavClick(ViewState.MODULE_CUSTOMER_REGISTRATION)}
-              className="flex items-center gap-2 px-2 sm:px-3 py-1.5 bg-white/5 border border-[#444746] hover:bg-white/10 text-white/60 hover:text-white transition-all font-mono text-[10px] uppercase tracking-widest font-bold"
+              className="flex items-center gap-2 px-3 py-1.5 bg-[#1a1b1c] border border-[#383a3c] hover:bg-[#242628] hover:border-zinc-500 text-zinc-300 hover:text-white transition-all font-mono text-[10px] uppercase tracking-widest font-semibold rounded-none"
               title="Acesso Rápido - Cadastro de Clientes"
             >
-              <Users size={14} className="text-zinc-500 shrink-0 hidden sm:block" />
+              <Users size={13} className="text-zinc-400 shrink-0 hidden sm:block" />
               <span>Clientes</span>
             </button>
             <button
               onClick={() => handleNavClick(ViewState.ADMIN_PANEL)}
-              className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-amber-500/10 border border-amber-500/35 hover:bg-amber-500/20 text-amber-400 hover:text-amber-300 transition-all font-mono text-[10px] uppercase tracking-widest font-bold"
+              className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 text-amber-400 hover:text-amber-300 transition-all font-mono text-[10px] uppercase tracking-widest font-semibold rounded-none"
               title="Acesso Rápido - Gestão de Licenciados Administrador"
             >
-              <ShieldCheck size={14} className="text-amber-500 shrink-0" />
-              <span>🛠️ Atalho Admin</span>
+              <ShieldCheck size={13} className="text-amber-400 shrink-0" />
+              <span>Painel Admin</span>
             </button>
 
-            {/* Role Switcher (Always available during final development for quick tests) */}
-            <div className="hidden lg:flex items-center gap-2 border-r border-[#444746] pr-4 mr-2">
-              <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Modo:</span>
-              <select 
-                value={effectiveRole || 'Admin'}
-                onChange={(e) => setEffectiveRole(e.target.value as any)}
-                className="bg-[#131314] border border-[#444746] text-[10px] font-mono uppercase tracking-wider px-2 py-1 outline-none text-white focus:border-white/30 cursor-pointer"
-              >
-                <option value="Admin">System Admin</option>
-                <option value="Licenciado">Licenciado</option>
-                <option value="Architect">Architect</option>
-              </select>
-            </div>
+            {/* Role Switcher (Hidden in production) */}
+            {isRealAdmin && !import.meta.env.PROD && (
+              <div className="hidden lg:flex items-center gap-2 border-r border-[#383a3c] pr-3 mr-1">
+                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">Modo:</span>
+                <select 
+                  value={effectiveRole || 'Admin'}
+                  onChange={(e) => setEffectiveRole(e.target.value as any)}
+                  className="bg-[#18191a] border border-[#383a3c] text-[10px] font-mono uppercase tracking-wider px-2 py-1 outline-none text-zinc-200 focus:border-zinc-500 cursor-pointer rounded-none"
+                >
+                  <option value="Admin">System Admin</option>
+                  <option value="Licenciado">Licenciado</option>
+                  <option value="Architect">Architect</option>
+                </select>
+              </div>
+            )}
 
             {/* Search Toggle */}
             <button 
               onClick={() => onChangeView(ViewState.SEARCH)}
-              className="flex items-center gap-2 px-3 py-1.5 bg-[#131314] border border-[#444746] rounded-none text-white/40 hover:text-white transition-all group"
+              className="flex items-center gap-2 px-3 py-1.5 bg-[#18191a] border border-[#383a3c] hover:border-zinc-500 rounded-none text-zinc-400 hover:text-white transition-all group"
               title="Busca Global (Ctrl+K)"
             >
-              <Search size={14} className="group-hover:text-white transition-colors" />
+              <Search size={13} className="group-hover:text-white transition-colors" />
               <span className="text-[10px] font-mono uppercase tracking-wider hidden md:block">Buscar...</span>
-              <kbd className="hidden md:flex h-5 items-center gap-1 border border-[#444746] bg-[#18181b] px-1.5 font-mono text-[10px] opacity-100">
+              <kbd className="hidden md:flex h-4.5 items-center gap-0.5 border border-zinc-700 bg-zinc-900 px-1.5 font-mono text-[9px] text-zinc-400 rounded-none">
                 <span>⌘</span>K
               </kbd>
             </button>
@@ -692,22 +676,22 @@ const Layout: React.FC<LayoutProps> = ({
             {/* Feedback Button */}
             <button
                onClick={() => setIsFeedbackOpen(true)}
-               className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/5 border border-[#444746] rounded-none hover:bg-white/10 text-white/60 hover:text-white transition-colors"
+               className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-white/5 border border-[#383a3c] rounded-none hover:bg-white/10 hover:border-zinc-500 text-zinc-400 hover:text-white transition-all"
                title="Enviar Feedback desta ferramenta"
             >
-               <MessageSquare size={14} />
-               <span className="text-[10px] font-mono uppercase tracking-wider">Feedback (Labs)</span>
+               <MessageSquare size={13} />
+               <span className="text-[10px] font-mono uppercase tracking-wider">Feedback</span>
             </button>
-
 
             <div className="relative hidden sm:block">
               <button 
                 onClick={() => setIsInsightsOpen(!isInsightsOpen)}
-                className="relative p-2 text-white/40 hover:text-white transition-colors rounded-none hover:bg-[#131314]"
+                className="relative p-2 text-zinc-400 hover:text-white transition-colors rounded-none hover:bg-white/5 border border-transparent hover:border-[#383a3c]"
+                title="WINF AI Insights"
               >
-                <Brain size={20} className={unreadInsights.length > 0 ? "text-purple-400 animate-pulse" : ""} />
+                <Brain size={18} className={unreadInsights.length > 0 ? "text-purple-400 animate-pulse" : ""} />
                 {unreadInsights.length > 0 && (
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-purple-500 rounded-none"></span>
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-purple-500 rounded-none shadow-[0_0_6px_#a855f7]"></span>
                 )}
               </button>
 
@@ -717,7 +701,7 @@ const Layout: React.FC<LayoutProps> = ({
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-2 w-80 bg-zinc-900 border border-[#444746] rounded-none shadow-2xl overflow-hidden z-50"
+                    className="absolute right-0 mt-2 w-80 bg-[#18191a] border border-[#444746] rounded-none shadow-2xl overflow-hidden z-50"
                   >
                     <div className="p-4 border-b border-[#444746] bg-white/5 flex justify-between items-center">
                       <h3 className="text-sm font-bold text-white uppercase tracking-tight flex items-center gap-2">
@@ -760,14 +744,15 @@ const Layout: React.FC<LayoutProps> = ({
             </div>
 
             {/* Notifications */}
-            <button className="relative p-2 text-white/40 hover:text-white transition-colors rounded-none hover:bg-[#131314]">
-              <Bell size={20} />
+            <button 
+              className="relative p-2 text-zinc-400 hover:text-white transition-colors rounded-none hover:bg-white/5 border border-transparent hover:border-[#383a3c]"
+              title="Notificações do Sistema"
+            >
+              <Bell size={18} />
               {notification && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-white rounded-none animate-pulse"></span>
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-400 rounded-none animate-pulse shadow-[0_0_6px_#34d399]"></span>
               )}
             </button>
-
-            {/* Profile Greeting & Avatar - Moved completely into the sidebar per User Request */}
           </div>
         </header>
 

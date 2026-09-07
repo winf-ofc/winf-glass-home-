@@ -261,13 +261,10 @@ const SimulatorTechnicalCharts: React.FC<SimulatorTechnicalChartsProps> = ({ int
             </div>
           </div>
 
-          <div className="mt-10 p-6 bg-white text-black rounded-none text-center">
-            <p className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black uppercase tracking-widest mb-1">Payback Estimado</p>
-            <p className="text-4xl font-black tracking-tighter">
-              {Math.max(12, Math.round(paybackMonths * 0.85))} a {Math.max(18, Math.round(paybackMonths * 1.15))} 
-              <span className="text-sm uppercase tracking-widest ml-1">Meses</span>
-            </p>
-            <p className="text-[10px] md:text-[8px] font-bold uppercase tracking-widest mt-2 opacity-50">*Simulação física certificada baseada na eficiência térmica (TSER)</p>
+          <div className="mt-10 space-y-4">
+            <div className="p-6 bg-white/5 border border-white/10 rounded-none text-center">
+              <p className="text-[10px] md:text-[8px] font-bold uppercase tracking-widest opacity-50 text-white">*Simulação física certificada baseada na eficiência térmica (TSER)</p>
+            </div>
           </div>
         </div>
 

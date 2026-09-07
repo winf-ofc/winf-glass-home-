@@ -41,12 +41,7 @@ const DashboardSynapse: React.FC = () => {
         <div className="bg-winf-card border border-[#444746] rounded-none p-6">
             <h3 className="text-white font-bold mb-4 flex gap-2 items-center"><Activity size={18}/> Feed de Atividade Real</h3>
             <div className="space-y-4">
-                {recentActivities.map(act => (
-                    <div key={act.id} className="border-l-2 border-zinc-700 pl-4 py-1">
-                        <p className="text-sm text-white">{act.description}</p>
-                        <p className="text-xs text-white/40">{new Date(act.created_at).toLocaleString()}</p>
-                    </div>
-                ))}
+                <p className="text-sm text-zinc-500 italic mt-4">Em breve</p>
             </div>
         </div>
     </div>

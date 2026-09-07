@@ -161,9 +161,12 @@ const ProductsCatalog: React.FC<ProductsCatalogProps> = ({
     window.open(whatsappUrl, "_blank");
   };
 
-  const filteredProducts = PRODUCT_CATALOG.filter(
-    (product) => product.category === activeCategory,
-  );
+  const filteredProducts = PRODUCT_CATALOG.filter((product) => {
+    if (activeCategory === "marine" || activeCategory === "aero") {
+      return product.category === "auto";
+    }
+    return product.category === activeCategory;
+  });
   const isAuto = activeCategory === "auto";
   const isDarkTheme = activeCategory !== "arch";
 
@@ -255,34 +258,28 @@ const ProductsCatalog: React.FC<ProductsCatalogProps> = ({
             Arch
           </button>
           <button
-            onClick={() => setToast({
-              message: "AeroCore™ / Neo Skin® (Automotivo)",
-              sub: "Standby Estratégico. Lançamento exclusivo na inauguração do WINF Studio."
-            })}
-            className="px-4 md:px-7 py-2.5 text-[10px] md:text-[9px] tracking-[0.25em] uppercase font-black transition-all duration-300 rounded-none whitespace-nowrap text-zinc-600 hover:text-zinc-400 flex items-center justify-center gap-1.5"
-            title="Standby Estratégico - Lançamento Futuro na Inauguração do WINF Studio"
+            onClick={() => setActiveCategory("auto")}
+            className={`px-4 md:px-7 py-2.5 text-[10px] md:text-[9px] tracking-[0.25em] uppercase font-black transition-all duration-300 rounded-none whitespace-nowrap
+              ${activeCategory === 'auto' ? "bg-white text-black font-extrabold shadow-lg" : "text-zinc-500 hover:text-zinc-100 opacity-90"}
+            `}
           >
-            Auto <span className="text-[10px] opacity-60">🔒</span>
+            Auto
           </button>
           <button
-            onClick={() => setToast({
-              message: "AeroCore™ / Neo Skin® (Marítimo)",
-              sub: "Standby Estratégico. Lançamento exclusivo na inauguração do WINF Studio."
-            })}
-            className="px-4 md:px-7 py-2.5 text-[10px] md:text-[9px] tracking-[0.25em] uppercase font-black transition-all duration-300 rounded-none whitespace-nowrap text-zinc-600 hover:text-zinc-400 flex items-center justify-center gap-1.5"
-            title="Standby Estratégico - Lançamento Futuro na Inauguração do WINF Studio"
+            onClick={() => setActiveCategory("marine")}
+            className={`px-4 md:px-7 py-2.5 text-[10px] md:text-[9px] tracking-[0.25em] uppercase font-black transition-all duration-300 rounded-none whitespace-nowrap
+              ${activeCategory === 'marine' ? "bg-white text-black font-extrabold shadow-lg" : "text-zinc-500 hover:text-zinc-100 opacity-90"}
+            `}
           >
-            Marine <span className="text-[10px] opacity-60">🔒</span>
+            Marine
           </button>
           <button
-            onClick={() => setToast({
-              message: "AeroCore™ / Neo Skin® (Aeroespacial)",
-              sub: "Standby Estratégico. Lançamento exclusivo na inauguração do WINF Studio."
-            })}
-            className="px-4 md:px-7 py-2.5 text-[10px] md:text-[9px] tracking-[0.25em] uppercase font-black transition-all duration-300 rounded-none whitespace-nowrap text-zinc-600 hover:text-zinc-400 flex items-center justify-center gap-1.5"
-            title="Standby Estratégico - Lançamento Futuro na Inauguração do WINF Studio"
+            onClick={() => setActiveCategory("aero")}
+            className={`px-4 md:px-7 py-2.5 text-[10px] md:text-[9px] tracking-[0.25em] uppercase font-black transition-all duration-300 rounded-none whitespace-nowrap
+              ${activeCategory === 'aero' ? "bg-white text-black font-extrabold shadow-lg" : "text-zinc-500 hover:text-zinc-100 opacity-90"}
+            `}
           >
-            Aero <span className="text-[10px] opacity-60">🔒</span>
+            Aero
           </button>
         </div>
 

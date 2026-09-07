@@ -20,7 +20,10 @@ dev-utils/
 # Build
 dist-ssr
 .eslintcache
+
+# Vite
 .vite
+vite.config.ts.timestamp-*
 
 # Other
 workspaces

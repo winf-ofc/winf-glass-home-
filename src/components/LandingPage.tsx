@@ -36,7 +36,7 @@ import {
   Layers,
   Shield,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { ViewState } from "../types";
 import { WINF_CONSTANTS } from "../constants";
 import { useWinf } from "../contexts/WinfContext";
@@ -566,7 +566,7 @@ const LandingPage: React.FC<LandingPageContainerProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 pt-20 flex flex-col p-5 md:p-8 bg-[#131314]"
+                className="absolute inset-0 pt-16 md:pt-20 flex flex-col p-4 md:p-10 bg-[#131314]"
               >
                 <div className="flex-1 grid grid-cols-1 gap-3 overflow-y-auto no-scrollbar pr-1">
                   {[
@@ -599,6 +599,16 @@ const LandingPage: React.FC<LandingPageContainerProps> = ({
                       name: "Asset Light",
                       view: ViewState.LANDING_ASSET_LIGHT,
                       desc: "Nível 1 Select",
+                    },
+                    {
+                      name: "KIOSK",
+                      view: ViewState.LANDING_KIOSK,
+                      desc: "Retail Imersivo",
+                    },
+                    {
+                      name: "STUDIO",
+                      view: ViewState.LANDING_STUDIO,
+                      desc: "Flagship de Performance",
                     },
                     {
                       name: "AEROCORE",
@@ -701,236 +711,145 @@ const LandingPage: React.FC<LandingPageContainerProps> = ({
       </nav>
 
       {/* Hero Section */}
-      <header className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-12">
+      <header className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Cinematic Video Background */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_0%,#050505_80%)]"></div>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentImageIndex}
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 0.45, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 2.5, ease: "easeInOut" }}
-              className="absolute inset-0 bg-cover bg-center grayscale contrast-110 brightness-75"
-              style={{
-                backgroundImage: `url(${heroImages[currentImageIndex]})`,
-              }}
-            />
-          </AnimatePresence>
-
-          {/* Elite Overlays */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-[#050505]"></div>
-          <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-white/5 rounded-none blur-[120px] animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-white/5 rounded-none blur-[120px] animate-pulse delay-1000"></div>
-
-          {/* Mission Control Grid Overlay */}
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle, #fff 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          ></div>
-
-          {/* Terminal Data Stream Effect - Removed for sophistication */}
-          <div className="absolute inset-0 overflow-hidden opacity-[0.01] pointer-events-none">
-            <div className="absolute top-0 left-10 h-full w-px bg-white/10"></div>
-            <div className="absolute top-0 right-10 h-full w-px bg-white/20"></div>
-          </div>
+          <div className="absolute inset-0 bg-black/60 z-10" />
+          <video
+            src="/intro1.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="w-full h-full object-cover grayscale brightness-[0.7] contrast-125"
+          />
         </div>
 
-        <div className="relative z-10 text-center max-w-6xl px-6 flex flex-col items-center">
+        {/* Dynamic Overlays */}
+        <div className="absolute inset-0 z-[5] bg-gradient-to-b from-black/40 via-transparent to-[#131314]" />
+        
+        {/* Animated Scanline Effect */}
+        <div className="absolute inset-0 z-[6] pointer-events-none opacity-[0.03] overflow-hidden">
+          <motion.div 
+            animate={{ y: ['-100%', '100%'] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+            className="w-full h-1/2 bg-gradient-to-b from-transparent via-white to-transparent"
+          />
+        </div>
+
+        <div className="relative z-20 text-center max-w-6xl px-6 flex flex-col items-center pt-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-3 px-6 py-2 border border-[#444746] bg-transparent text-white/50 text-xs md:text-[10px] md:text-sm md:text-[11px] md:text-xs md:text-[10px] font-bold uppercase tracking-[0.4em] md:tracking-[0.6em] mb-8 md:mb-12"
+            className="inline-flex items-center gap-5 px-8 py-2.5 border border-white/10 bg-white/5 backdrop-blur-md text-white/60 text-[14px] font-black uppercase tracking-[1em] mb-20"
           >
+            <div className="w-2.5 h-2.5 bg-white/40 rounded-full animate-pulse" />
             <span>NÚCLEO ESTRATÉGICO</span>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.8 }}
-            className="relative mb-6 md:mb-8"
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="mb-20"
           >
-            <h1 className="text-4xl sm:text-6xl md:text-[6rem] lg:text-[7rem] font-bold tracking-tighter leading-[0.9] uppercase text-white">
-              WINF™ PARTNERS
-            </h1>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3, duration: 1 }}
-            className="mb-12 md:mb-16 relative"
-          >
-            <h2 className="text-base md:text-xl font-light tracking-[0.2em] md:tracking-[0.3em] text-white/70 uppercase max-w-4xl mx-auto leading-relaxed">
-              <span className="font-medium text-white">
-                Tecnologia Invisível.
-              </span>{" "}
-              Domínio Absoluto.
+            <h2 className="text-3xl md:text-6xl font-light tracking-[0.3em] md:tracking-[0.6em] text-white uppercase max-w-6xl mx-auto leading-[1.1]">
+              Tecnologia <span className="font-bold text-white">Invisível.</span> <br className="hidden md:block" /> Domínio Absoluto.
             </h2>
-            <p className="text-xs md:text-[10px] md:text-xs font-medium text-white/50 uppercase tracking-[0.4em] mt-6">
-              Fim da competição. <span className="text-white">Domine.</span>
+            <p className="text-sm md:text-lg font-medium text-white/30 uppercase tracking-[0.8em] mt-16">
+              <span className="text-white/70">Domine.</span>
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 md:gap-6 items-center w-full sm:w-auto"
+            transition={{ delay: 0.5, duration: 0.8 }}
+            className="flex flex-col sm:flex-row gap-8 items-center"
           >
-            <button
+            <motion.button
+              whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.15)' }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => {
-                document
-                  .getElementById("licensing-plans")
-                  ?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById("licensing-plans")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="w-full sm:w-auto bg-white text-black px-6 md:px-10 md:px-12 py-4 md:py-4 rounded-none text-xs md:text-[10px] md:text-sm md:text-[11px] md:text-xs md:text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-zinc-200 transition-all text-center flex items-center justify-center gap-3"
+              className="w-full sm:w-auto bg-white/10 backdrop-blur-2xl border border-white/20 text-white px-14 py-6 text-[12px] font-black uppercase tracking-[0.5em] transition-all flex items-center justify-center gap-4 shadow-3xl"
             >
-              Explorar Modelos{" "}
-              <ArrowRight
-                size={14}
-                className="group-hover:translate-x-1 transition-transform"
-              />
-            </button>
-            <button
-              onClick={() =>
-                onNavigateToMarketingPage(ViewState.INSTITUTIONAL_SITE)
-              }
-              className="w-full sm:w-auto bg-transparent border border-white/30 text-white px-6 md:px-10 md:px-12 py-4 md:py-4 rounded-none text-xs md:text-[10px] md:text-sm md:text-[11px] md:text-xs md:text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white/10 transition-all backdrop-blur-sm"
+              Explorar Modelos 
+              <ArrowRight size={18} />
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.05)' }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onNavigateToMarketingPage(ViewState.INSTITUTIONAL_SITE)}
+              className="w-full sm:w-auto bg-transparent border border-white/10 text-white/50 px-14 py-6 text-[12px] font-black uppercase tracking-[0.5em] transition-all backdrop-blur-sm hover:text-white"
             >
               Conhecer a Marca
-            </button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="mt-12 flex flex-col items-center gap-4"
-          >
-            <button
-              onClick={() =>
-                onNavigateToMarketingPage(ViewState.LANDING_PARTNERS_CORPORATE)
-              }
-              className="group flex flex-col items-center gap-2"
-            >
-              <span className="text-xs md:text-[10px] text-white/50 font-bold uppercase tracking-[0.4em] transition-all group-hover:text-white group-hover:tracking-[0.5em]">
-                Acessar Protocolo WINF
-              </span>
-              <div className="w-12 h-[1px] bg-white/20 group-hover:w-24 group-hover:bg-white transition-all duration-500"></div>
-            </button>
+            </motion.button>
           </motion.div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
-        >
-          <span className="text-[10px] md:text-[8px] font-black uppercase tracking-[0.6em] text-white/20">
-            Mission Control
-          </span>
-          <div className="w-px h-12 bg-gradient-to-b from-white/40 to-transparent"></div>
-        </motion.div>
       </header>
 
-      {/* VSL Section */}
-      <section className="py-24 bg-[#131314] relative overflow-hidden">
+      {/* VSL / Manifesto Section */}
+      <section className="py-32 bg-[#131314] relative overflow-hidden border-t border-white/5">
         <div className="max-w-6xl mx-auto px-6 relative z-10">
-          <div className="text-center mb-16">
-            <motion.h2
+          <div className="text-center mb-24">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-xs md:text-[10px] font-bold text-white/50 uppercase tracking-[0.5em] mb-4 flex items-center justify-center gap-2"
+              className="text-[10px] font-black text-white/30 uppercase tracking-[0.6em] mb-6"
             >
-              <div className="w-8 h-[1px] bg-white/20"></div>A Engenharia do
-              Posicionamento
-              <div className="w-8 h-[1px] bg-white/20"></div>
-            </motion.h2>
+              A Engenharia do Posicionamento
+            </motion.div>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-3xl md:text-5xl font-bold text-white tracking-tight"
+              className="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-none mb-8"
             >
-              Onde o mercado enxerga preço, <br className="hidden md:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">
-                Nós construímos valor inquestionável.
-              </span>
+              Onde o mercado enxerga preço,<br />
+              <span className="text-white/40">Nós construímos valor.</span>
             </motion.h3>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="text-white/60 text-lg max-w-3xl mx-auto mt-6 leading-relaxed"
+              className="text-white/60 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed font-light"
             >
-              A verdadeira liderança não se conquista disputando orçamentos, mas
-              redefinindo o padrão. Enquanto o mercado comum dilui margens para
-              sobreviver, entregamos a você a infraestrutura, a tecnologia e a
-              exclusividade para se tornar a única escolha lógica no segmento
-              premium. Pare de competir. Comece a dominar.
+              A verdadeira liderança não se conquista disputando orçamentos, mas redefinindo o padrão. 
+              Entregamos a infraestrutura para que você seja a única escolha lógica no segmento premium.
             </motion.p>
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative aspect-video rounded-none overflow-hidden border border-[#444746] bg-zinc-900 shadow-2xl group"
+            className="relative aspect-video rounded-3xl overflow-hidden border border-white/10 bg-black shadow-2xl group group"
           >
-            {/* Video Placeholder / VSL UI */}
-            <div
-              className="absolute inset-0 bg-cover bg-center opacity-40 grayscale group-hover:scale-105 transition-transform duration-1000"
-              style={{
-                backgroundImage:
-                  "url(https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1920)",
-              }}
-            ></div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
+            <video 
+              src="/intro2.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-1000"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
+            
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                className="w-24 h-24 md:w-32 md:h-32 bg-white text-black rounded-none flex items-center justify-center shadow-[0_0_50px_rgba(255,255,255,0.3)] group-hover:shadow-[0_0_80px_rgba(255,255,255,0.5)] transition-all"
+                className="w-24 h-24 bg-white text-black rounded-full flex items-center justify-center shadow-2xl"
               >
-                <ArrowRight size={40} className="ml-2" />
+                <ArrowRight size={32} />
               </motion.button>
-              <div className="text-center">
-                <p className="text-xs md:text-sm font-black uppercase tracking-[0.4em] text-white mb-2">
-                  Manifesto Winf Partners™
-                </p>
-                <p className="text-xs md:text-[10px] font-bold text-white/40 uppercase tracking-widest">
-                  Análise Estratégica: 4:20 min
-                </p>
-              </div>
-            </div>
-
-            {/* Controls Overlay */}
-            <div className="absolute bottom-8 left-8 right-8 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
-              <div className="flex items-center gap-4">
-                <div className="w-2 h-2 bg-white rounded-none animate-pulse"></div>
-                <span className="text-xs md:text-[10px] font-bold uppercase tracking-widest text-white/60">
-                  Winf™ Partners Ecosystem Overview
-                </span>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="h-1 w-32 bg-white/10 rounded-none overflow-hidden">
-                  <div className="h-full w-1/3 bg-white"></div>
-                </div>
-                <span className="text-xs md:text-[10px] font-mono text-white/40">
-                  01:24 / 04:20
-                </span>
+              <div className="mt-8 text-center">
+                <span className="text-[10px] font-black uppercase tracking-[0.5em] text-white">Manifesto WINF™</span>
               </div>
             </div>
           </motion.div>
@@ -940,20 +859,16 @@ const LandingPage: React.FC<LandingPageContainerProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="flex justify-center mt-12"
+            className="flex justify-center mt-24"
           >
             <button
               onClick={() => onNavigateToMarketingPage(ViewState.ACCESS_FORM)}
-              className="bg-white text-black px-12 py-5 rounded-none text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:translate-y-[-2px] transition-all shadow-[0_20px_40px_rgba(255,255,255,0.2)] hover:bg-zinc-200"
+              className="bg-white text-black px-12 py-5 rounded-none text-xs font-black uppercase tracking-[0.3em] flex items-center justify-center gap-4 hover:bg-zinc-200 transition-all shadow-[0_20px_40px_rgba(255,255,255,0.1)]"
             >
               Aplicar para Membro Partner <ArrowRight size={18} />
             </button>
           </motion.div>
         </div>
-
-        {/* Decorative Elements */}
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-1/3 h-full bg-gradient-to-r from-white/5 to-transparent pointer-events-none"></div>
       </section>
 
       <div
@@ -966,71 +881,83 @@ const LandingPage: React.FC<LandingPageContainerProps> = ({
       {/* STRATEGIC PILLARS SECTION */}
       <section
         id="models"
-        className="py-24 bg-[#131314] relative border-t border-[#444746] overflow-hidden"
+        className="py-32 bg-[#131314] relative border-t border-white/5 overflow-hidden"
       >
+        {/* Ambient Glows */}
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-white/5 blur-[120px] pointer-events-none opacity-50" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-white/5 blur-[120px] pointer-events-none opacity-50" />
+
         <div className="max-w-[1400px] mx-auto px-6 relative z-10">
-          <div className="text-center mb-16">
-            <motion.h2
+          <div className="text-center mb-24">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-xs md:text-[10px] font-bold text-white/50 uppercase tracking-[0.4em] mb-4"
+              className="text-[10px] font-black text-white/30 uppercase tracking-[0.6em] mb-6"
             >
               Diferenciação Absoluta
-            </motion.h2>
-            <h3 className="text-3xl md:text-6xl font-bold text-white uppercase tracking-tighter">
-              HIERARQUIA DE{" "}
-              <span className="text-white/70 italic font-medium">PODER</span>.
-            </h3>
+            </motion.div>
+            <motion.h3 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-4xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none"
+            >
+              HIERARQUIA DE <span className="text-white/20">PODER.</span>
+            </motion.h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10">
             {[
               {
-                icon: <TrendingUp size={24} />,
+                icon: <TrendingUp size={32} />,
                 title: "Blindagem de Valor",
                 desc: "Desconecte-se da guerra de preços. Nosso ecossistema estabelece um posicionamento onde margens premium são a única realidade aceitável.",
                 tag: "Controle Absoluto",
               },
               {
-                icon: <Star size={24} />,
+                icon: <Star size={32} />,
                 title: "Transferência de Autoridade",
                 desc: "A percepção molda o julgamento. Ao absorver a assinatura WINF™, seu negócio adquire instantaneamente o status e a reverência do luxo.",
                 tag: "Ancoragem de Prestígio",
               },
               {
-                icon: <Zap size={24} />,
+                icon: <Zap size={32} />,
                 title: "A Força Oculta",
                 desc: "Opere com a retaguarda de um império. Uma engenharia avançada e silenciosa trabalhando nos bastidores para orquestrar sua expansão.",
                 tag: "Vantagem Assimétrica",
               },
               {
-                icon: <Cpu size={24} />,
+                icon: <Cpu size={32} />,
                 title: "Presciência Operacional",
-                desc: "A inteligência do WINF OS™ atua como uma extensão da sua visão, decodificando o mercado e o comportamento do cliente antes mesmo que se formem.",
+                desc: "A inteligência do WINF OS™ atua como uma extensão da sua visão, decodificando o mercado e o comportamento do cliente.",
                 tag: "Supremacia de Dados",
               },
             ].map((pillar, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="p-8 rounded-none bg-[#131314] border border-[#444746] hover:border-white/30 transition-all group"
+                className="p-12 bg-[#131314] hover:bg-white/[0.02] transition-all group relative overflow-hidden"
               >
-                <div className="w-12 h-12 rounded-none bg-white/5 flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform">
-                  {pillar.icon}
+                <div className="relative z-10">
+                  <div className="w-16 h-16 bg-white/5 flex items-center justify-center text-white/40 mb-10 group-hover:text-white group-hover:bg-white/10 transition-all">
+                    {pillar.icon}
+                  </div>
+                  <div className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em] mb-4">
+                    {pillar.tag}
+                  </div>
+                  <h4 className="text-xl font-black text-white uppercase tracking-tight mb-6">
+                    {pillar.title}
+                  </h4>
+                  <p className="text-white/40 text-sm leading-relaxed font-light uppercase tracking-widest text-[10px]">
+                    {pillar.desc}
+                  </p>
                 </div>
-                <div className="text-[10px] md:text-[8px] font-bold text-white/50 uppercase tracking-[0.4em] mb-3">
-                  {pillar.tag}
-                </div>
-                <h4 className="text-lg font-bold text-white uppercase tracking-tighter mb-4 group-hover:text-white/80 transition-colors">
-                  {pillar.title}
-                </h4>
-                <p className="text-sm md:text-[11px] text-white/40 uppercase tracking-widest leading-relaxed font-light">
-                  {pillar.desc}
-                </p>
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-white scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
               </motion.div>
             ))}
           </div>
@@ -1577,226 +1504,19 @@ const LandingPage: React.FC<LandingPageContainerProps> = ({
         </div>
       </section>
 
+
       {/* Dark Factory / Industry Section */}
-      <section className="py-40 bg-[#020202] relative overflow-hidden border-t border-[#444746]">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center grayscale mix-blend-overlay"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#020202] via-transparent to-[#020202]"></div>
-        </div>
-
-        <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="space-y-12"
-          >
-            <div className="inline-flex items-center gap-4 px-6 py-2 rounded-none border border-[#444746] bg-[#131314] backdrop-blur-xl">
-              <div className="w-1.5 h-1.5 bg-white rounded-none animate-pulse"></div>
-              <span className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-bold text-white/40 uppercase tracking-[0.5em]">
-                ORIGEM TECNOLÓGICA // MANUFATURA_AVANÇADA
-              </span>
-            </div>
-
-            <h2 className="text-4xl md:text-[6rem] font-bold text-white uppercase tracking-tighter leading-[0.8] mb-12">
-              A Origem Real. <br />
-              <span className="text-white/80 italic font-medium">
-                O Topo da Cadeia.
-              </span>
+      <section className="py-20 bg-[#020202] border-t border-[#444746]">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+            <h2 className="text-4xl md:text-[4rem] font-bold text-white uppercase tracking-tighter leading-[0.8] mb-8">
+              SOLUÇÕES AVANÇADAS <br />
+              <span className="text-white/80 italic font-medium">PARA SEU PROJETO.</span>
             </h2>
-
-            <div className="space-y-12">
-              <p className="text-xl md:text-3xl font-light text-white/80 leading-tight tracking-tight max-w-5xl mx-auto italic border-l-8 border-[#444746] pl-8 md:pl-12 text-left">
-                "Esqueça argumentos de venda genéricos. A liderança global em
-                proteção térmica é desenhada por engenharia molecular em parques
-                nanotecnológicos de altíssimo investimento (ex: KDX). Dominar a
-                ponta é ter acesso direto à origem."
-              </p>
-
-              <p className="text-sm md:text-lg font-medium text-white/50 leading-relaxed max-w-4xl mx-auto uppercase tracking-[0.2em] md:tracking-[0.4em]">
-                A realidade corporativa: 80% das marcas dependem de terceiros. A
-                WINF™ exige e opera no núcleo tecnológico dos maiores
-                desenvolvedores do mundo. Nossos 4 pilares inegociáveis:
-              </p>
-
-              {/* Molecular Specs & Certifications Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-px bg-white/5 mt-20 border border-[#444746] p-px">
-                {/* 1 */}
-                <div className="p-8 bg-[#020202] text-left group hover:bg-[#131314] transition-all relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-[50px] group-hover:bg-white/10 transition-all rounded-none -mt-16 -mr-16"></div>
-                  <div className="flex flex-col gap-6 relative z-10">
-                    <div className="w-10 h-10 border border-[#444746] flex items-center justify-center bg-[#131314]">
-                      <Hexagon size={18} className="text-white/80" />
-                    </div>
-                    <h4 className="text-sm md:text-[11px] font-bold text-white uppercase tracking-[0.2em] mb-2">
-                      Tecnologia
-                      <br />
-                      <span className="text-white/40 font-normal">
-                        Core do Jogo
-                      </span>
-                    </h4>
-                  </div>
-                  <ul className="space-y-4 mt-8 relative z-10">
-                    {[
-                      {
-                        label: "MAGNETRON SPUTTERING",
-                        value: "Multi-metálica",
-                      },
-                      { label: "NANO_CERÂMICA", value: "Dispersa" },
-                      { label: "FILMES_ÓPTICOS", value: "200+ Layers" },
-                    ].map((spec, i) => (
-                      <li
-                        key={i}
-                        className="flex flex-col gap-1 border-l-2 border-[#444746] pl-3"
-                      >
-                        <span className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-white/50 font-bold uppercase tracking-widest">
-                          {spec.label}
-                        </span>
-                        <span className="text-xs md:text-[10px] text-white font-mono">
-                          {spec.value}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 2 */}
-                <div className="p-8 bg-[#020202] text-left group hover:bg-[#131314] transition-all relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-[50px] group-hover:bg-white/10 transition-all rounded-none -mt-16 -mr-16"></div>
-                  <div className="flex flex-col gap-6 relative z-10">
-                    <div className="w-10 h-10 border border-[#444746] flex items-center justify-center bg-[#131314]">
-                      <Microscope size={18} className="text-white/80" />
-                    </div>
-                    <h4 className="text-sm md:text-[11px] font-bold text-white uppercase tracking-[0.2em] mb-2">
-                      Controle
-                      <br />
-                      <span className="text-white/40 font-normal">
-                        de Ambiente
-                      </span>
-                    </h4>
-                  </div>
-                  <ul className="space-y-4 mt-8 relative z-10">
-                    {[
-                      { label: "CLEAN_ROOM", value: "Nível Óptico Alto" },
-                      { label: "MEDIDA_EXATA", value: "Controle Molecular" },
-                      { label: "ATMOSFERA", value: "Nível Aeroespacial" },
-                    ].map((spec, i) => (
-                      <li
-                        key={i}
-                        className="flex flex-col gap-1 border-l-2 border-[#444746] pl-3"
-                      >
-                        <span className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-white/50 font-bold uppercase tracking-widest">
-                          {spec.label}
-                        </span>
-                        <span className="text-xs md:text-[10px] text-white font-mono">
-                          {spec.value}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 3 */}
-                <div className="p-8 bg-[#020202] text-left group hover:bg-[#131314] transition-all relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-[50px] group-hover:bg-white/10 transition-all rounded-none -mt-16 -mr-16"></div>
-                  <div className="flex flex-col gap-6 relative z-10">
-                    <div className="w-10 h-10 border border-[#444746] flex items-center justify-center bg-[#131314]">
-                      <Factory size={18} className="text-white/80" />
-                    </div>
-                    <h4 className="text-sm md:text-[11px] font-bold text-white uppercase tracking-[0.2em] mb-2">
-                      Cadeia
-                      <br />
-                      <span className="text-white/40 font-normal">
-                        Verticalizada
-                      </span>
-                    </h4>
-                  </div>
-                  <ul className="space-y-4 mt-8 relative z-10">
-                    {[
-                      { label: "PROCESSO", value: "PET > Coating" },
-                      { label: "ESTRUTURA", value: "Metal > Adesivo" },
-                      { label: "PRODUÇÃO ELITE", value: "200 Milhões m²/ano" },
-                    ].map((spec, i) => (
-                      <li
-                        key={i}
-                        className="flex flex-col gap-1 border-l-2 border-[#444746] pl-3"
-                      >
-                        <span className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-white/50 font-bold uppercase tracking-widest">
-                          {spec.label}
-                        </span>
-                        <span className="text-xs md:text-[10px] text-white font-mono">
-                          {spec.value}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* 4 */}
-                <div className="p-8 bg-[#020202] text-left group hover:bg-[#131314] transition-all relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 blur-[50px] group-hover:bg-white/10 transition-all rounded-none -mt-16 -mr-16"></div>
-                  <div className="flex flex-col gap-6 relative z-10">
-                    <div className="w-10 h-10 border border-[#444746] flex items-center justify-center bg-[#131314]">
-                      <Fingerprint size={18} className="text-white/80" />
-                    </div>
-                    <h4 className="text-sm md:text-[11px] font-bold text-white uppercase tracking-[0.2em] mb-2">
-                      Patentes
-                      <br />
-                      <span className="text-white/40 font-normal">Reais</span>
-                    </h4>
-                  </div>
-                  <ul className="space-y-4 mt-8 relative z-10">
-                    {[
-                      { label: "CONTROLE_ESPECTRAL", value: "IR/UV" },
-                      { label: "REJEIÇÃO_DE_CALOR", value: "Seletiva" },
-                      { label: "NANOMATERIAIS", value: "Transp. + Proteção" },
-                    ].map((spec, i) => (
-                      <li
-                        key={i}
-                        className="flex flex-col gap-1 border-l-2 border-[#444746] pl-3"
-                      >
-                        <span className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-white/50 font-bold uppercase tracking-widest">
-                          {spec.label}
-                        </span>
-                        <span className="text-xs md:text-[10px] text-white font-mono">
-                          {spec.value}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-12 flex justify-center gap-12 opacity-60">
-              <div className="flex flex-col items-center gap-2 group">
-                <div className="w-12 h-12 flex items-center justify-center rounded-none bg-white/5 border border-[#444746] text-white/80">
-                  <Hexagon size={24} />
-                </div>
-                <span className="text-[10px] md:text-[8px] font-bold uppercase tracking-widest text-white/50">
-                  GLOBALLY SOURCED
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-2 group">
-                <div className="w-12 h-12 flex items-center justify-center rounded-none bg-white/5 border border-[#444746] text-white/80">
-                  <Layers size={24} />
-                </div>
-                <span className="text-[10px] md:text-[8px] font-bold uppercase tracking-widest text-white/50">
-                  NANO_LAYER
-                </span>
-              </div>
-              <div className="flex flex-col items-center gap-2 group">
-                <div className="w-12 h-12 flex items-center justify-center rounded-none bg-white/5 border border-[#444746] text-white/80">
-                  <Fingerprint size={24} />
-                </div>
-                <span className="text-[10px] md:text-[8px] font-bold uppercase tracking-widest text-white/50">
-                  MIL_SPEC SECURE
-                </span>
-              </div>
-            </div>
-          </motion.div>
+            <p className="text-lg text-white/60">Tecnologia de ponta integrada na coleção WINF™.</p>
         </div>
       </section>
+
+
 
       {/* Footer (ELITE REFINEMENT) */}
       <footer className="py-32 border-t border-[#444746] bg-[#010203] relative overflow-hidden">

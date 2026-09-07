@@ -69,14 +69,19 @@ const LandingKiosk: React.FC<LandingKioskProps> = ({ onBack }) => {
         </div>
       </section>
 
+      {/* Animation Space */}
+      <section className="h-[400px] md:h-[800px] w-full bg-[#131314] flex items-center justify-center border-b border-black/5">
+        <p className="text-white/20 uppercase tracking-widest text-sm font-bold">Space for Motion Animation</p>
+      </section>
+
       {/* Pillars - Light Grid Layout */}
-      <section className="grid lg:grid-cols-3 border-b border-black/5 relative z-10 bg-[#F9F9F9]">
+      <section className="grid md:grid-cols-2 lg:grid-cols-3 border-b border-black/5 relative z-10 bg-[#F9F9F9]">
         {[
           { title: "HARDWARE OTIMIZADO", desc: "No Kiosk Mode, o cliente não compra o produto, ele sente o ambiente. Nosso simulador infravermelho e totem VR fecham a venda técnica visualmente, sem atrito.", icon: Crosshair },
           { title: "ATAQUE RÁPIDO", desc: "Desenho minimalista e modular que permite instalação e Setup Rápido (overnight) em shopping, ligando o seu faturamento no primeiro horário no dia seguinte.", icon: Zap },
           { title: "GESTÃO DESCENTRALIZADA", desc: "Você não é refém do balcão. Acompanhe em tempo real as conversões, fluxo de caixa e os agendamentos de forma remota, totalmente unificado pelo WINF OS.", icon: BarChart }
         ].map((item, idx) => (
-          <div key={idx} className={`p-10 md:p-16 border-b lg:border-b-0 border-black/5 bg-white hover:bg-[#F9F9F9] transition-colors ${idx !== 2 ? 'lg:border-r' : ''}`}>
+          <div key={idx} className={`p-10 md:p-16 border-b md:border-b-0 border-black/5 bg-white hover:bg-[#F9F9F9] transition-colors ${idx !== 2 ? 'md:border-r' : ''}`}>
             <item.icon size={28} className="text-[#050505]/40 mb-8" />
             <h3 className="text-sm font-black uppercase tracking-widest mb-4 text-[#050505]">{item.title}</h3>
             <p className="text-zinc-500 text-sm leading-relaxed font-light">{item.desc}</p>
@@ -122,6 +127,16 @@ const LandingKiosk: React.FC<LandingKioskProps> = ({ onBack }) => {
               <div className="text-xs md:text-[10px] text-[#050505] bg-white/80 px-2 py-0.5 mt-2 rounded-none inline-block uppercase font-bold tracking-widest">Linhas de crédito disponíveis</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Image Gallery */}
+      <section className="py-20 px-6 md:px-12 bg-white border-b border-black/5">
+        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-[#050505] mb-12">Visual Documentation</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[1, 2, 3, 4, 5, 6].map(i => (
+            <div key={i} className="aspect-video bg-zinc-200"></div>
+          ))}
         </div>
       </section>
 

@@ -252,7 +252,7 @@ Regras adicionais:
     }
 
     if (name === 'tool_aprender_fato') {
-      if (user?.id && !user.id.startsWith('proto-')) {
+      if (user?.id && !false) {
         await addDoc(collection(db, 'wno_knowledge'), {
           user_id: user.id,
           topic: input.topic,
@@ -288,7 +288,7 @@ Regras adicionais:
       const response = await generateGeminiResponse(finalPrompt, sysPrompt, GEMINI_WHATSAPP_TOOLS);
 
       const logToDB = async (text: string) => {
-        if (user?.id && !user.id.startsWith('proto-')) {
+        if (user?.id && !false) {
           await addDoc(collection(db, 'agent_logs'), {
             user_id: user.id,
             agentType: mode === 'ASSET_LIGHT' ? 'Copiloto Asset Light' : mode === 'B2C' ? 'Lead Capture & Sales (B2C)' : 'Partner Assistance (B2B)',

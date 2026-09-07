@@ -1,28 +1,33 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ShieldCheck,
-  Plus,
-  Search,
-  Calendar,
-  History,
-  FileText,
-  ChevronLeft,
-  CheckCircle,
-  Clock,
-  Share2,
-  ExternalLink,
-  MessageCircle,
+import { 
+  ShieldCheck, 
+  Plus, 
+  Search, 
+  Calendar, 
+  History, 
+  FileText, 
+  ChevronLeft, 
+  CheckCircle, 
+  Clock, 
+  Share2, 
+  ExternalLink, 
+  MessageCircle, 
   FileSearch,
+  Upload,
+  Camera,
+  Loader
 } from "lucide-react";
 import { useWinf } from "../contexts/WinfContext";
 import { Quote, WarrantyRegistration } from "../types";
+import { uploadFileToTenant } from "../services/storageService";
 
 type Tab = "register" | "history" | "schedule";
 
 const WarrantySystem: React.FC<{onBack?: () => void}> = ({onBack}) => {
-  const { warranties, registerWarranty, fetchWarranties, quotes, fetchQuotes } = useWinf();
+  const { warranties, registerWarranty, fetchWarranties, quotes, fetchQuotes, user } = useWinf();
   const [activeTab, setActiveTab] = useState<Tab>("register");
+  const [isUploading, setIsUploading] = useState(false);
   const [form, setForm] = useState({
     customerName: "",
     customerEmail: "",
@@ -30,6 +35,8 @@ const WarrantySystem: React.FC<{onBack?: () => void}> = ({onBack}) => {
     productLine: "AeroCore",
     purchaseDate: new Date().toISOString().split('T')[0],
     quoteId: "",
+    photoUrl: "",
+    attachmentUrl: ""
   });
 
   const [lastIssuedWarranty, setLastIssuedWarranty] = useState<WarrantyRegistration | null>(null);
@@ -50,6 +57,27 @@ const WarrantySystem: React.FC<{onBack?: () => void}> = ({onBack}) => {
         customerPhone: quote.customerWhatsApp || "",
         quoteId: quote.id,
       });
+    }
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, type: 'photo' | 'document') => {
+    const file = e.target.files?.[0];
+    if (!file || !user?.tenant_id) return;
+
+    setIsUploading(true);
+    try {
+      const folder = type === 'photo' ? 'installations' : 'warranties';
+      const url = await uploadFileToTenant(user.tenant_id, folder, file);
+      if (type === 'photo') {
+        setForm(prev => ({ ...prev, photoUrl: url }));
+      } else {
+        setForm(prev => ({ ...prev, attachmentUrl: url }));
+      }
+    } catch (err) {
+      console.error("Upload error:", err);
+      alert("Erro ao enviar arquivo.");
+    } finally {
+      setIsUploading(false);
     }
   };
 
@@ -242,6 +270,53 @@ const WarrantySystem: React.FC<{onBack?: () => void}> = ({onBack}) => {
                         className="w-full bg-[#131314] border border-[#444746] p-4 pl-12 text-sm md:text-[11px] font-bold text-white uppercase focus:border-white/30 outline-none transition-all [color-scheme:dark]"
                         required
                       />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <label className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black text-white/40 uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
+                      <Camera size={14} /> Foto da Instalação
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleFileUpload(e, 'photo')}
+                        className="hidden"
+                        id="warranty-photo"
+                        disabled={isUploading}
+                      />
+                      <label 
+                        htmlFor="warranty-photo"
+                        className="w-full bg-[#131314] border border-[#444746] p-4 text-xs font-bold text-white uppercase flex items-center justify-center gap-2 cursor-pointer hover:bg-white/5 transition-all"
+                      >
+                        {isUploading ? <Loader className="animate-spin" size={16} /> : (form.photoUrl ? <CheckCircle className="text-green-500" size={16} /> : <Upload size={16} />)}
+                        {form.photoUrl ? "Foto Vinculada" : "Fazer Upload de Foto"}
+                      </label>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <label className="text-xs md:text-[10px] md:text-sm md:text-[11px] font-black text-white/40 uppercase tracking-[0.2em] ml-1 flex items-center gap-2">
+                    <Upload size={14} /> Documento Adicional (PDF)
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        onChange={(e) => handleFileUpload(e, 'document')}
+                        className="hidden"
+                        id="warranty-doc"
+                        disabled={isUploading}
+                      />
+                      <label 
+                        htmlFor="warranty-doc"
+                        className="w-full bg-[#131314] border border-[#444746] p-4 text-xs font-bold text-white uppercase flex items-center justify-center gap-2 cursor-pointer hover:bg-white/5 transition-all"
+                      >
+                        {isUploading ? <Loader className="animate-spin" size={16} /> : (form.attachmentUrl ? <CheckCircle className="text-green-500" size={16} /> : <Upload size={16} />)}
+                        {form.attachmentUrl ? "Doc Vinculado" : "Fazer Upload de PDF"}
+                      </label>
                     </div>
                   </div>
                 </div>

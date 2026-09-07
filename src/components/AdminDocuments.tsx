@@ -28,9 +28,13 @@ const AdminDocuments: React.FC<AdminDocumentsProps> = ({ onBack }) => {
         const localMatched = DEFAULT_WINF_DOCUMENTS.find(d => d.title === docData.title);
         if (localMatched) {
           docData.category = localMatched.category;
-          docData.access_level = localMatched.access_level;
+          docData.access_level = localMatched.access_level as DocumentItem['access_level'];
         }
-        return { id: doc.id, ...docData };
+        return { 
+          id: doc.id, 
+          ...docData,
+          content: (docData.content || '').replace(/\\n/g, '\n')
+        };
       });
       setDocuments(data);
     } catch (e) {

@@ -21,10 +21,11 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWinf } from '../contexts/WinfContext';
 import WhatsAppAgentSimulator from './WhatsAppAgentSimulator';
+import WhatsAppHistory from './WhatsAppHistory';
 
 const ModuleWhatsAppHub: React.FC = () => {
   const { whatsappConfigs, activeChats, distributeLead, agentState } = useWinf();
-  const [activeTab, setActiveTab] = useState<'overview' | 'simulator' | 'configs' | 'history'>('simulator');
+  const [activeTab, setActiveTab] = useState<'overview' | 'simulator' | 'configs' | 'history'>('overview');
   const [isSimulating, setIsSimulating] = useState(false);
 
   const handleSimulateLead = async () => {
@@ -62,9 +63,15 @@ const ModuleWhatsAppHub: React.FC = () => {
            </button>
            <button 
              onClick={() => setActiveTab('simulator')}
-             className={`px-6 py-2 rounded-none text-xs font-bold uppercase tracking-wider transition-all ${activeTab === 'simulator' ? 'bg-white text-black' : 'text-white/40 hover:text-white'}`}
+             className={`px-6 py-2 rounded-none text-xs font-bold uppercase tracking-wider transition-all ${activeTab === 'simulator' ? 'bg-white/10 text-white' : 'text-white/40 hover:text-white'}`}
            >
              Simulador Inteligente
+           </button>
+           <button 
+             onClick={() => setActiveTab('history')}
+             className={`px-6 py-2 rounded-none text-xs font-bold uppercase tracking-wider transition-all ${activeTab === 'history' ? 'bg-white/10 text-white' : 'text-white/40 hover:text-white'}`}
+           >
+             Histórico IA
            </button>
         </div>
       </div>
@@ -76,6 +83,15 @@ const ModuleWhatsAppHub: React.FC = () => {
            className="max-w-3xl mx-auto"
         >
           <WhatsAppAgentSimulator />
+        </motion.div>
+      )}
+
+      {activeTab === 'history' && (
+        <motion.div
+           initial={{ opacity: 0, y: 20 }}
+           animate={{ opacity: 1, y: 0 }}
+        >
+          <WhatsAppHistory />
         </motion.div>
       )}
 

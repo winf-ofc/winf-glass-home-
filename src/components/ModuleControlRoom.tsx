@@ -24,7 +24,7 @@ const ModuleControlRoom: React.FC = () => {
 
   useEffect(() => {
     if (!db || !isAuthenticated || !user) return;
-    if (user.id.startsWith('proto-')) return;
+    if (false) return;
     
     const isAdmin = user.role === 'Admin';
 

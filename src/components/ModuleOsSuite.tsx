@@ -3,19 +3,19 @@ import { useWinf } from '../contexts/WinfContext';
 import { motion } from 'framer-motion';
 import { 
   FileText, Plus, Clock, CheckCircle, 
-  Box, MapPin, Database, Car, Printer
+  Box, MapPin, Database, Car, Printer, ArrowLeft
 } from 'lucide-react';
 
 const OS_STATUS_FLOW = ['Aguardando Veiculo', 'Pelicula no Corte', 'Em Execucao', 'Inspecao Final', 'Completed'];
 
-export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
+export const ModuleOsSuite: React.FC<{onBack?: () => void}> = ({ onBack }) => {
   const { 
-    stockItems, 
+    stockItems = [], 
     updateStock, 
-    products, 
+    products = [], 
     addInstallationJob, 
     updateInstallationJob,
-    installationJobs,
+    installationJobs = [],
     addTransaction
   } = useWinf();
 
@@ -41,17 +41,23 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
   const [cep, setCep] = useState('');
   const [razaoSocial, setRazaoSocial] = useState('');
 
-  const selectedProduct = products.find(p => p.id === selectedProductId);
+  const safeProducts = Array.isArray(products) ? products : [];
+  const safeStockItems = Array.isArray(stockItems) ? stockItems : [];
+  const safeInstallationJobs = Array.isArray(installationJobs) ? installationJobs : [];
+
+  const selectedProduct = safeProducts.find(p => p && p.id === selectedProductId);
 
   const handleSubmitOS = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName) {
-      alert('Favor preencher o nome do cliente.');
+      setNotification('Favor preencher o nome do cliente.');
+      setTimeout(() => setNotification(''), 3000);
       return;
     }
 
     if (!projectDetails) {
-      alert('Favor preencher os detalhes do projeto (Veículo ou Endereço/Ambiente).');
+      setNotification('Favor preencher os detalhes do projeto (Veículo ou Endereço/Ambiente).');
+      setTimeout(() => setNotification(''), 3000);
       return;
     }
 
@@ -63,7 +69,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
       projectName: projectType === 'Automotivo' ? `Auto: ${projectDetails}` : `Arq: ${projectDetails}`,
       projectType,
       projectDetails,
-      status: viewMode === 'create' ? 'Aguardando Veiculo' : (installationJobs.find(j => j.id === editingOsId)?.status || 'Aguardando Veiculo'),
+      status: viewMode === 'create' ? 'Aguardando Veiculo' : (safeInstallationJobs.find(j => j.id === editingOsId)?.status || 'Aguardando Veiculo'),
       priority: osPriority,
       chosen_film: selectedProduct?.name || 'Winf Película',
       product_id: selectedProductId,
@@ -79,18 +85,22 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
     };
 
     if (viewMode === 'edit' && editingOsId) {
-      const res = await updateInstallationJob(editingOsId, technicalOS);
-      if (res.success) {
-        setNotification(`OS atualizada com sucesso para ${customerName}!`);
-        clearForm();
-        setViewMode('list');
+      if (updateInstallationJob) {
+        const res = await updateInstallationJob(editingOsId, technicalOS);
+        if (res && res.success) {
+          setNotification(`OS atualizada com sucesso para ${customerName}!`);
+          clearForm();
+          setViewMode('list');
+        }
       }
     } else {
-      const res = await addInstallationJob(technicalOS as any);
-      if (res.success) {
-        setNotification(`OS criada com sucesso para ${customerName}!`);
-        clearForm();
-        setViewMode('list');
+      if (addInstallationJob) {
+        const res = await addInstallationJob(technicalOS as any);
+        if (res && res.success) {
+          setNotification(`OS criada com sucesso para ${customerName}!`);
+          clearForm();
+          setViewMode('list');
+        }
       }
     }
   };
@@ -112,16 +122,17 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
   };
 
   const handleEditClick = (job: any) => {
+    if (!job) return;
     setCustomerName(job.customer_name || job.customerName || '');
     setProjectType(job.projectType || 'Automotivo');
-    setProjectDetails(job.projectDetails || '');
+    setProjectDetails(job.projectDetails || job.projectName || '');
     setSelectedProductId(job.product_id || '');
     setSelectedStockId(job.stock_id || '');
-    setInputMeters(job.meters ? job.meters.toString() : '5.0');
+    setInputMeters(job.meters !== undefined && job.meters !== null ? String(job.meters) : '5.0');
     setOsPriority(job.priority || 'Normal');
-    setServiceValue(job.serviceValue ? job.serviceValue.toString() : '');
+    setServiceValue(job.serviceValue !== undefined && job.serviceValue !== null ? String(job.serviceValue) : '');
     setAvariaText(job.avariaText || '');
-    setNeedsInvoice(job.needs_invoice || false);
+    setNeedsInvoice(Boolean(job.needs_invoice));
     setCnpj(job.cnpj || '');
     setCep(job.cep || '');
     setRazaoSocial(job.razao_social || '');
@@ -130,12 +141,13 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
   };
 
   const handleAdvanceFlowOS = async (job: any) => {
+    if (!job || !updateInstallationJob) return;
     const currentIndex = OS_STATUS_FLOW.indexOf(job.status || 'Aguardando Veiculo');
     if (currentIndex < OS_STATUS_FLOW.length - 2) {
       // Advance normally
       const nextStatus = OS_STATUS_FLOW[currentIndex + 1];
       const res = await updateInstallationJob(job.id, { status: nextStatus, progress: (currentIndex + 1) * 25 });
-      if (res.success) {
+      if (res && res.success) {
         setNotification(`OS avançou para: ${nextStatus}`);
         setTimeout(() => setNotification(''), 3000);
       }
@@ -146,17 +158,19 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
   };
 
   const handleFinalizeOS = async (job: any) => {
-    const metersToConsume = job.meters || 0;
+    if (!job) return;
+    const metersToConsume = Number(job.meters) || 0;
     
-    if (job.stock_id && metersToConsume > 0) {
+    if (job.stock_id && metersToConsume > 0 && updateStock) {
       await updateStock(job.stock_id, metersToConsume);
     }
 
-    if (job.serviceValue > 0) {
+    const val = Number(job.serviceValue) || 0;
+    if (val > 0 && addTransaction) {
       await addTransaction({
         description: `Recebimento OS: ${job.customer_name || 'Cliente'} (${job.chosen_film || 'Serviço'})`,
         type: 'income',
-        amount: job.serviceValue,
+        amount: val,
         category: 'Serviços',
         date: new Date().toISOString(),
         paymentMethod: 'Credit',
@@ -164,36 +178,49 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
       });
     }
 
-    const res = await updateInstallationJob(job.id, { status: 'Completed', progress: 100 });
-    if (res.success) {
-      setNotification(`OS Finalizada! Estoque e Financeiro atualizados.`);
-      setTimeout(() => setNotification(''), 3000);
+    if (updateInstallationJob) {
+      const res = await updateInstallationJob(job.id, { status: 'Completed', progress: 100 });
+      if (res && res.success) {
+        setNotification(`OS Finalizada! Estoque e Financeiro atualizados.`);
+        setTimeout(() => setNotification(''), 3000);
+      }
     }
   };
 
   const printOS = (job: any) => {
-    // Generate a print representation
-    const printContent = `
-      <div style="font-family: monospace; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px dashed black;">
-        <h1 style="text-align: center; text-transform: uppercase;">Winf - Ordem de Serviço</h1>
-        <hr style="border-top: 1px dashed black;" />
-        <p><strong>CLIENTE:</strong> ${job.customer_name}</p>
-        <p><strong>PROJETO:</strong> ${job.projectName}</p>
-        <p><strong>PELÍCULA:</strong> ${job.chosen_film} (${job.meters}m)</p>
-        <p><strong>VALOR APROVADO:</strong> R$ ${(job.serviceValue || 0).toFixed(2)}</p>
-        <hr style="border-top: 1px dashed black;" />
-        <h3>FICHA DE VISTORIA PRÉ-SERVIÇO:</h3>
-        <p style="white-space: pre-wrap;">${job.avariaText || 'Nenhuma avaria relatada.'}</p>
-        <hr style="border-top: 1px dashed black;" />
-        <p style="text-align: center;">Colar via no Capô / Prancheta de Execução</p>
-      </div>
-    `;
-    const newWindow = window.open('', '', 'width=800,height=600');
-    if (newWindow) {
-      newWindow.document.write(printContent);
-      newWindow.document.close();
-      newWindow.focus();
-      setTimeout(() => { newWindow.print(); newWindow.close(); }, 250);
+    if (!job) return;
+    try {
+      const printContent = `
+        <div style="font-family: monospace; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px dashed black;">
+          <h1 style="text-align: center; text-transform: uppercase;">Winf - Ordem de Serviço</h1>
+          <hr style="border-top: 1px dashed black;" />
+          <p><strong>CLIENTE:</strong> ${job.customer_name || job.customerName || 'N/A'}</p>
+          <p><strong>PROJETO:</strong> ${job.projectName || job.projectDetails || 'N/A'}</p>
+          <p><strong>PELÍCULA:</strong> ${job.chosen_film || 'Winf'} (${Number(job.meters || 0)}m)</p>
+          <p><strong>VALOR APROVADO:</strong> R$ ${Number(job.serviceValue || 0).toFixed(2)}</p>
+          <hr style="border-top: 1px dashed black;" />
+          <h3>FICHA DE VISTORIA PRÉ-SERVIÇO:</h3>
+          <p style="white-space: pre-wrap;">${job.avariaText || 'Nenhuma avaria relatada.'}</p>
+          <hr style="border-top: 1px dashed black;" />
+          <p style="text-align: center;">Colar via no Capô / Prancheta de Execução</p>
+        </div>
+      `;
+      const newWindow = window.open('', '', 'width=800,height=600');
+      if (newWindow) {
+        newWindow.document.write(printContent);
+        newWindow.document.close();
+        newWindow.focus();
+        setTimeout(() => { 
+          try {
+            newWindow.print(); 
+            newWindow.close();
+          } catch (err) {
+            console.warn("Print dialog closed or blocked", err);
+          }
+        }, 250);
+      }
+    } catch (e) {
+      console.warn("Error opening print window:", e);
     }
   };
 
@@ -201,12 +228,23 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
     <div className="animate-fade-in pb-12 w-full text-zinc-300">
       {/* Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-[#444746] pb-6 mb-8">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-[10px] font-medium tracking-wide text-white/60 mb-3 rounded-none">
-            <span className="w-1.5 h-1.5 bg-zinc-500 rounded-none animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
-            Sistema Ativo
+        <div className="flex items-center gap-4">
+          {onBack && (
+            <button 
+              onClick={onBack} 
+              className="p-2.5 bg-[#1e1f20] hover:bg-zinc-800 border border-[#444746] text-zinc-400 hover:text-white rounded-none transition-colors"
+              title="Voltar"
+            >
+              <ArrowLeft size={18} />
+            </button>
+          )}
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 text-[10px] font-medium tracking-wide text-white/60 mb-3 rounded-none">
+              <span className="w-1.5 h-1.5 bg-emerald-500 rounded-none animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
+              Sistema Ativo
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white mb-2">Winf™ | OS Industrial</h1>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white mb-2">Winf™ | OS Industrial</h1>
         </div>
 
         <div className="flex gap-3 w-full md:w-auto">
@@ -232,8 +270,8 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
       </div>
 
       {notification && (
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="col-span-12 bg-zinc-500/10 border border-zinc-500/20 text-zinc-400 p-4 mb-6 rounded-none font-medium text-sm flex items-center gap-3">
-          <CheckCircle size={18} className="text-zinc-500" />
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="col-span-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-4 mb-6 rounded-none font-medium text-sm flex items-center gap-3">
+          <CheckCircle size={18} className="text-emerald-500" />
           <span>{notification}</span>
         </motion.div>
       )}
@@ -314,7 +352,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                     className="w-full bg-[#131314] border border-[#444746] text-white text-sm p-4 rounded-none focus:border-zinc-500 hover:border-zinc-700 transition-colors outline-none appearance-none"
                   >
                     <option value="">Selecione o material...</option>
-                    {products.map(p => (
+                    {safeProducts.map(p => (
                       <option key={p.id} value={p.id}>{p.name}</option>
                     ))}
                   </select>
@@ -328,9 +366,9 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                     className="w-full bg-[#131314] border border-[#444746] text-white text-sm p-4 rounded-none focus:border-zinc-500 hover:border-zinc-700 transition-colors outline-none appearance-none cursor-pointer"
                   >
                     <option value="">Selecione a bobina de origem...</option>
-                    {stockItems.map(item => (
+                    {safeStockItems.map(item => (
                       <option key={item.id} value={item.id}>
-                        {item.product_name} — ({(item.remaining_meters || 0).toFixed(1)}m disponíveis)
+                        {item.product_name} — ({Number(item.remaining_meters || 0).toFixed(1)}m disponíveis)
                       </option>
                     ))}
                   </select>
@@ -420,7 +458,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                     <div className="space-y-2">
                       <label className="text-xs uppercase font-medium tracking-wide text-zinc-500 block">Razão Social / Nome Fiscal</label>
                       <input 
-                        type="text"
+                        type="text" 
                         value={razaoSocial}
                         onChange={(e) => setRazaoSocial(e.target.value)}
                         placeholder="Nome social corporativo ou de faturamento"
@@ -433,7 +471,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                       <div className="space-y-2">
                         <label className="text-xs uppercase font-medium tracking-wide text-zinc-500 block">CNPJ / CPF</label>
                         <input 
-                          type="text"
+                          type="text" 
                           value={cnpj}
                           onChange={(e) => setCnpj(e.target.value)}
                           placeholder="00.000.000/0001-00"
@@ -444,7 +482,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                       <div className="space-y-2">
                         <label className="text-xs uppercase font-medium tracking-wide text-zinc-500 block">CEP</label>
                         <input 
-                          type="text"
+                          type="text" 
                           value={cep}
                           onChange={(e) => setCep(e.target.value)}
                           placeholder="00000-000"
@@ -476,11 +514,11 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                   <Clock size={16} /> Ordens de Serviço Ativas
                 </h3>
                 <div className="text-[10px] text-zinc-500 font-medium px-3 py-1 bg-[#1e1f20] rounded-none border border-[#444746]">
-                  {installationJobs?.length || 0} Registros
+                  {safeInstallationJobs.length} Registros
                 </div>
               </div>
 
-              {installationJobs?.length === 0 ? (
+              {safeInstallationJobs.length === 0 ? (
                 <div className="text-center py-16 px-4 border border-dashed border-[#444746] rounded-none">
                   <FileText size={32} className="mx-auto text-zinc-600 mb-4" />
                   <p className="text-zinc-300 text-sm font-medium">Nenhuma Ordem de Serviço registrada</p>
@@ -488,17 +526,19 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {installationJobs?.map((job: any) => {
+                  {safeInstallationJobs.map((job: any) => {
+                    if (!job) return null;
                     const isCompleted = job.status === 'Completed' || job.status === 'completed';
+                    const numValue = Number(job.serviceValue || 0);
                     return (
                       <div 
-                        key={job.id} 
+                        key={job.id || Math.random()} 
                         className="bg-[#1e1f20] border border-[#444746] p-5 rounded-none flex flex-col md:flex-row justify-between items-start md:items-center gap-5 hover:border-zinc-600 transition-all"
                       >
                         <div className="space-y-2 flex-1 w-full">
                           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                             <span className="font-bold text-base text-zinc-100">
-                              {job.customer_name || job.customerName}
+                              {job.customer_name || job.customerName || 'Cliente'}
                             </span>
                             
                             <div className="flex items-center gap-2">
@@ -506,7 +546,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                                 Prio: {job.priority || 'Normal'}
                               </span>
                               <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-none w-fit bg-zinc-800 text-zinc-300 border border-zinc-700">
-                                R$ {job.serviceValue ? Number(job.serviceValue).toFixed(2) : '0.00'}
+                                R$ {isNaN(numValue) ? '0.00' : numValue.toFixed(2)}
                               </span>
                               
                               {job.needs_invoice && (
@@ -520,11 +560,11 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                           <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
                             <span className="text-xs text-zinc-400 flex items-center gap-1.5">
                               {job.projectType === 'Automotivo' ? <Car size={12} /> : <MapPin size={12} />}
-                              {job.projectName || job.projectDetails}
+                              {job.projectName || job.projectDetails || 'Projeto Técnico'}
                             </span>
 
                             <span className="text-xs text-zinc-400 flex items-center gap-1.5">
-                              <Database size={12} /> {job.chosen_film || 'Película Padrão'} ({job.meters || 0}m)
+                              <Database size={12} /> {job.chosen_film || 'Película Padrão'} ({Number(job.meters || 0)}m)
                             </span>
                           </div>
 
@@ -540,7 +580,7 @@ export const ModuleOsSuite: React.FC<{onBack: () => void}> = ({ onBack }) => {
                         </div>
 
                         <div className="flex flex-col md:items-end gap-2 w-full md:w-auto mt-4 md:mt-0 shrink-0 border-t border-[#444746] md:border-none pt-4 md:pt-0">
-                          <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-none text-center ${isCompleted ? 'bg-zinc-500/10 text-zinc-400' : 'bg-winf-primary/10 text-winf-primary border border-winf-primary/20'}`}>
+                          <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-none text-center ${isCompleted ? 'bg-zinc-500/10 text-zinc-400' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}`}>
                             {job.status || 'Aguardando Veiculo'}
                           </span>
 

@@ -23,11 +23,11 @@ const ModuleWarranties: React.FC<{onBack: () => void}> = ({ onBack }) => {
   const { warranties } = useWinf();
   const [searchTerm, setSearchTerm] = useState('');
 
-  const filteredWarranties = warranties.filter(w => 
-    w.customerName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    w.serialNumber?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    w.customerEmail?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    w.customerPhone?.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredWarranties = (warranties || []).filter(w => 
+    (w.customerName || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (w.serialNumber || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (w.customerEmail || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+    (w.customerPhone || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const getStatusColor = (status: string) => {

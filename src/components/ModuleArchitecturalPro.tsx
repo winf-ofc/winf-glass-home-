@@ -1268,16 +1268,12 @@ Garantia imutável atrelada ao blockchain WINF OS™
                                     </ResponsiveContainer>
                                 </div>
 
-                                <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 relative z-10">
-                                    <div className="p-4 bg-zinc-800/10 border border-zinc-700/20 rounded-none">
-                                        <p className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-white/40 uppercase font-bold mb-1 tracking-wider">Payback Estimado</p>
-                                        <p className="text-2xl text-white font-bold font-mono">{roiData.monthsToPay.toFixed(1)} <span className="text-xs text-white/40 font-sans font-normal">meses</span></p>
-                                    </div>
+                                <div className="mt-6 grid grid-cols-1 gap-4 relative z-10">
                                     <div className="p-4 bg-white/5 border border-[#444746] rounded-none">
                                         <p className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-white/40 uppercase font-bold mb-1 tracking-wider">Economia Mensal</p>
                                         <p className="text-2xl text-white/40 font-bold font-mono">R$ {roiData.monthlySavings.toFixed(2)}</p>
                                     </div>
-                                    <div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-none col-span-2">
+                                    <div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded-none">
                                         <p className="text-xs md:text-[10px] md:text-sm md:text-[11px] text-zinc-500 uppercase font-bold mb-1 tracking-wider">Lucratividade do Especificador (Estimada)</p>
                                         <p className="text-xl font-mono text-white font-black">R$ {(totalM2 * (clientPrice - architectCost)).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
                                     </div>
@@ -1289,7 +1285,7 @@ Garantia imutável atrelada ao blockchain WINF OS™
                                 <div>
                                     <p className="text-white font-bold text-sm mb-1 uppercase tracking-wide">NeuroArgument™</p>
                                     <p className="text-xs text-white/40 leading-relaxed font-light">
-                                        Ao investir na tecnologia <strong>{selectedFilmName}</strong>, o retorno total ocorre em apenas <strong>{roiData.monthsToPay.toFixed(0)} meses</strong>. Após esse período, o sistema gera lucro líquido mensal de <strong>R$ {roiData.monthlySavings.toFixed(2)}</strong> em eficiência energética pura.
+                                        Ao investir na tecnologia <strong>{selectedFilmName}</strong>, o sistema gera eficiência energética pura com lucro sólido e economia recorrente de <strong>R$ {roiData.monthlySavings.toFixed(2)}</strong> mensais.
                                     </p>
                                 </div>
                             </div>

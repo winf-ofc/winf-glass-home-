@@ -127,6 +127,8 @@ const AboutUs: React.FC<AboutUsProps> = ({ onBack }) => {
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 text-[#050505] leading-[0.9]">Nossa<br/><span className="font-light text-zinc-400">Visão.</span></h2>
               <p className="text-lg text-zinc-500 font-light leading-relaxed">
                 Ser a marca global sinônimo de inteligência, proteção e valorização de superfícies, liderando a inovação em conforto e eficiência para um mundo em constante evolução.
+                <br/><br/>
+                Acreditamos que cada superfície conta uma história e nossa tecnologia é a ponte para a proteção e estética perfeita. Nosso foco é elevar o padrão do setor globalmente através de soluções que combinam engenharia de precisão com design impecável.
               </p>
             </motion.div>
             <motion.div 
@@ -139,6 +141,8 @@ const AboutUs: React.FC<AboutUsProps> = ({ onBack }) => {
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8 text-[#050505] leading-[0.9]">Nossa<br/><span className="font-light text-zinc-400">Missão.</span></h2>
               <p className="text-lg text-zinc-500 font-light leading-relaxed">
                 Oferecer soluções tecnológicas de ponta através de um ecossistema de parceiros de elite, proporcionando uma experiência impecável que transforma a maneira como as pessoas interagem com seus ambientes e bens mais valiosos.
+                <br/><br/>
+                Comprometidos com a sustentabilidade e inovação contínua, nossa missão vai além de vender produtos; nós criamos relacionamentos duradouros baseados em confiança, resultados e o compromisso inabalável com a performance técnica de alto nível.
               </p>
             </motion.div>
           </div>

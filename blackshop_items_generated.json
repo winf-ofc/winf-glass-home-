@@ -1,0 +1,20 @@
+[
+  {
+    "id": "m1",
+    "name": "Professional Glass Squeegee",
+    "classification": "Cleaning Tool",
+    "category": "tools",
+    "desc": "A professional-grade handheld glass squeegee, featuring an ergonomic black and yellow design. It is used for efficiently removing liquids, such as water or cleaning solutions, from glass surfaces, often in commercial or high-end residential settings. Its robust design is suitable for demanding tasks like window cleaning or film application.",
+    "price": 120,
+    "img": "/images/blackshop/blackshop-01.png"
+  },
+  {
+    "id": "m2",
+    "name": "Camisa Polo Corporativa Exolvo",
+    "classification": "Vestuário Corporativo",
+    "category": "merch",
+    "desc": "Camisa polo de manga curta na cor preta, com detalhes dourados na gola e nas mangas. Apresenta o logo corporativo 'Exolvo' (ou similar) bordado no peito esquerdo, servindo como uniforme padrão para colaboradores, transmitindo uma imagem profissional e coesa. O tecido é provavelmene piqué, comum em polos, garantindo conforto e durabilidade.",
+    "price": 120,
+    "img": "/images/blackshop/blackshop-02.png"
+  }
+]

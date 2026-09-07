@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "motion/react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowRight,
   ShieldCheck,
@@ -8,7 +8,14 @@ import {
   Zap,
   Box,
   BarChart,
+  MapPin,
+  X,
+  Cpu,
+  Layers,
+  Fingerprint,
+  Users
 } from "lucide-react";
+import { INITIAL_TERRITORIES } from "./AdminTerritories";
 
 const WinfBrandLanding: React.FC<{
   onEnter: () => void;
@@ -16,147 +23,108 @@ const WinfBrandLanding: React.FC<{
   onNavigateToSynthwave?: () => void;
   onNavigateToPublicPortal?: () => void;
 }> = ({ onEnter, onBack, onNavigateToSynthwave, onNavigateToPublicPortal }) => {
+  const [showTerritories, setShowTerritories] = useState(false);
+
+  const benefits = [
+    { title: "Tecnologia", icon: Cpu, desc: "Materiais de última geração com patentes exclusivas." },
+    { title: "Performance", icon: Zap, desc: "Ferramentas que elevam a produtividade da sua equipe." },
+    { title: "Segurança", icon: ShieldCheck, desc: "Certificações ABNT para projetos críticos." },
+    { title: "Parceria", icon: Users, desc: "Suporte técnico especializado para cada instalação." },
+  ];
+
   return (
-    <div className="min-h-screen bg-white text-zinc-900 font-sans selection:bg-[#131314]/10">
-      <nav className="fixed top-0 w-full p-6 md:p-8 flex justify-between items-center z-50 bg-white/80 backdrop-blur-xl border-b border-zinc-100">
+    <div className="min-h-screen bg-[#050505] text-white font-sans selection:bg-white/10 overflow-x-hidden">
+      {/* Background */}
+      <div className="fixed inset-0 z-0 bg-black">
+        <video
+          src="/intro1.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-black/60 to-black" />
+      </div>
+
+      <nav className="fixed top-0 w-full p-6 md:p-8 flex justify-between items-center z-50 bg-black/50 backdrop-blur-md border-b border-white/5">
         <div className="flex items-center gap-4">
           {onBack && (
-            <button
-              onClick={onBack}
-              className="p-2 hover:bg-zinc-100 rounded-none transition-colors mr-2"
-            >
+            <button onClick={onBack} className="p-2 hover:bg-white/10 transition-colors mr-2">
               <ArrowLeft size={20} />
             </button>
           )}
-          <div className="text-xl md:text-2xl font-black font-heading tracking-tighter cursor-pointer text-black">
-            WINF™ BLACKSHOP
-          </div>
+          <div className="text-xl font-black tracking-tighter uppercase">WINF™</div>
         </div>
-        <button
-          onClick={onEnter}
-          className="text-xs md:text-[10px] md:text-xs uppercase tracking-[0.2em] font-semibold hover:text-zinc-500 transition-colors"
-        >
-          Acessar a Loja
-        </button>
+        <div className="flex gap-4">
+          <button onClick={() => setShowTerritories(true)} className="text-[10px] uppercase tracking-[0.2em] font-semibold hover:text-white/70 transition-colors">Territórios</button>
+          <button onClick={onEnter} className="text-[10px] uppercase tracking-[0.2em] font-semibold hover:text-white/70 transition-colors">Acessar Loja</button>
+        </div>
       </nav>
 
-      <main className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20">
+      <main className="relative z-10 pt-40 pb-20 px-6">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center w-full max-w-5xl mx-auto"
+          className="max-w-7xl mx-auto"
         >
-          <span className="inline-block py-1 px-3 rounded-none bg-zinc-100 text-zinc-500 text-xs md:text-[10px] md:text-sm md:text-[11px] uppercase tracking-[0.3em] mb-8 font-bold border border-zinc-200">
-            WINF™ Lifestyle & Business
-          </span>
-          <h1 className="text-4xl md:text-7xl lg:text-[8rem] font-heading font-black tracking-tighter uppercase mb-6 leading-[0.9] text-black">
-            The Ultimate <br /> Store.
-          </h1>
-          <p className="text-lg md:text-2xl font-light text-zinc-500 mb-4 tracking-tight max-w-2xl mx-auto">
-            O ecossistema definitivo para clientes premium, aspirantes a parceiros e investidores visionários.
-          </p>
-          <p className="text-sm md:text-base font-light text-zinc-400 mb-12 max-w-2xl mx-auto">
-            Do lifestyle WINF™ com produtos de design exclusivo a soluções para se tornar um licenciado oficial ou investir em operações de alta performance. <b>A WINF™ não é apenas uma película. É uma marca.</b>
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full mt-4">
+          {/* Hero */}
+          <div className="mb-32">
+            <h1 className="text-6xl md:text-[8rem] font-black tracking-tighter uppercase leading-[0.9] mb-8">
+              A Engenharia <br /> do Seu Sucesso.
+            </h1>
+            <p className="text-xl md:text-3xl font-light text-white/60 max-w-2xl mb-12">
+              Transformamos vidros em soluções de alta performance para o aplicador exigente.
+            </p>
             <button
                onClick={onEnter}
-               className="flex items-center justify-center gap-3 bg-[#131314] text-white px-8 md:px-12 py-5 font-bold uppercase text-xs md:text-sm tracking-[0.2em] shadow-2xl hover:shadow-xl hover:-translate-y-1 transition-all rounded-none w-full sm:w-auto shrink-0"
+               className="group flex items-center gap-4 bg-white text-black px-12 py-6 font-bold uppercase text-sm tracking-[0.2em] hover:bg-zinc-200 transition-all"
             >
-              Acessar Blackshop
-              <ShoppingBag size={18} className="group-hover:translate-x-1 transition-transform" />
+              Iniciar Simulação
+              <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
             </button>
           </div>
-        </motion.div>
 
-        {/* Subtle grid background */}
-        <div
-          className="absolute inset-0 pointer-events-none z-[-1] opacity-5 mix-blend-multiply"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, #000 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        ></div>
+          {/* Benefits Grid */}
+          <div className="grid md:grid-cols-4 gap-4 mb-32">
+            {benefits.map((b, i) => (
+              <div key={i} className="p-8 bg-white/5 border border-white/5 hover:border-white/20 transition-all group">
+                <b.icon className="mb-6 opacity-50 group-hover:opacity-100 transition-opacity" />
+                <h3 className="font-bold uppercase tracking-widest mb-2">{b.title}</h3>
+                <p className="text-white/50 text-sm font-light">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Call to Action */}
+          <div className="border border-white/10 p-12 md:p-20 flex flex-col md:flex-row justify-between items-center gap-8">
+            <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tighter">Quer dominar seu território?</h2>
+            <button onClick={() => setShowTerritories(true)} className="px-10 py-5 border border-white uppercase text-xs tracking-[0.2em] hover:bg-white hover:text-black transition-all">Ver Disponibilidade</button>
+          </div>
+        </motion.div>
       </main>
 
-      {/* Feature Showcase Grid */}
-      <section className="py-24 px-6 md:px-12 max-w-[1400px] mx-auto bg-zinc-50 rounded-none mb-24">
-        <div className="text-center mb-16">
-          <h2 className="text-2xl md:text-4xl font-black tracking-tighter uppercase mb-4 text-black">
-            Ecossistema Completo
-          </h2>
-          <p className="text-zinc-500 font-light max-w-xl mx-auto">
-            Desenvolvido como os melhores marketplaces do mundo, direto para sua
-            operação.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            {
-              title: "WINF™ Lifestyle",
-              desc: "Vestuário premium, acessórios e produtos da marca para fãs e clientes VIP.",
-              icon: ShoppingBag,
-            },
-            {
-              title: "Seja um Parceiro",
-              desc: "Kits de licenciamento, suprimentos iniciais e treinamento oficial WINF™.",
-              icon: Box,
-            },
-            {
-              title: "Investidores",
-              desc: "Modelos de negócio Kiosk e Studio para equity e lucro rápido.",
-              icon: BarChart,
-            },
-            {
-              title: "Masterclass & IA",
-              desc: "Consultorias de alta performance, benefícios de rede e ferramentas digitais VIP.",
-              icon: Zap,
-            },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="group bg-white p-6 md:p-10 border border-zinc-100 shadow-sm hover:shadow-2xl transition-all duration-500 rounded-none relative overflow-hidden flex flex-col items-start hover:-translate-y-2"
-            >
-              <div className="w-12 h-12 rounded-none bg-zinc-50 flex items-center justify-center mb-6 group-hover:bg-[#131314] group-hover:text-white transition-colors text-zinc-900">
-                <item.icon size={20} />
+      {/* Territories Modal */}
+      <AnimatePresence>
+        {showTerritories && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-6"
+          >
+            <div className="bg-[#0a0a0a] border border-white/10 p-12 w-full max-w-4xl relative">
+              <button onClick={() => setShowTerritories(false)} className="absolute top-8 right-8"><X /></button>
+              <h2 className="text-4xl font-bold uppercase mb-10 tracking-tighter">Territórios Disponíveis</h2>
+              <div className="grid md:grid-cols-3 gap-4">
+                {INITIAL_TERRITORIES.filter(t => t.status === 'available').map(t => (
+                  <div key={t.id} className="p-6 bg-white/5 border border-white/5 text-sm uppercase tracking-widest text-center">
+                    {t.city} - {t.state}
+                  </div>
+                ))}
               </div>
-              <h3 className="font-bold text-lg tracking-tight mb-3 text-black">
-                {item.title}
-              </h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">
-                {item.desc}
-              </p>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Image Banner Section */}
-      <section className="h-[60vh] md:h-[80vh] w-full relative mb-24">
-        <div className="absolute inset-0 bg-zinc-900">
-          <img
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=2000"
-            className="w-full h-full object-cover mix-blend-luminosity opacity-40 hover:opacity-100 transition-opacity duration-1000"
-            alt="White Space"
-          />
-        </div>
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mix-blend-difference tracking-tighter uppercase px-6 text-center max-w-4xl leading-tight">
-            TÃO ELEGANTE QUANTO EFICIENTE
-          </h2>
-        </div>
-      </section>
-
-      <footer className="py-20 text-center flex flex-col items-center justify-center border-t border-zinc-100">
-        <div className="text-2xl font-black font-heading tracking-tighter mb-6 text-black">
-          WINF™ BLACKSHOP
-        </div>
-        <p className="text-white/40 text-xs md:text-[10px] md:text-sm md:text-[11px] uppercase tracking-[0.3em] font-medium">
-          © 2026 WINF INTERNATIONAL GROUP.
-        </p>
-      </footer>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

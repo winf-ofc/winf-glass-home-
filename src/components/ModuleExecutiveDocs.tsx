@@ -254,6 +254,82 @@ A visão terminal da WINF Partners é focada em um evento definitivo de liquidez
 - Fase 2: Internacionalização: Exportação do modelo FaaS (Franchise-as-a-Service) e das licenças digitais do WINF OS™ para mercados selecionados das Américas e Europa. Faturamento em moedas fortes (Dólar/Euro).
 - Fase 3: Evento de Saída M&A: Abertura de negociação de fusão ou venda de participação majoritária de holding diretamente a fabricante asiático. Liquidez Máxima (Exit) com prêmio de valorização astronômico, multiplicando o capital principal.
 
+--------------------------------------------------------------------------------
+DOCUMENTO 12: PROCEDIMENTO OPERACIONAL PADRÃO (POP) – IMPLANTAÇÃO TURN-KEY ALPHA
+--------------------------------------------------------------------------------
+CLASSIFICAÇÃO: MANUAL DE EXECUÇÃO TÉCNICA E PROCEDIMENTOS TURN-KEY (OPERACIONAL)
+
+⏱️ GATILHO INICIAL: Confirmação do pagamento de R$ 15.000,00 + retirada do Formulário de Ativação Territorial preenchido.
+🕒 PRAZO LIMITE DE ENTREGA: 48 horas impreterivelmente.
+
+01. INFRAESTRUTURA DE IDENTIDADE (E-MAIL E WORKSPACE)
+O primeiro tijolo digital. Sem isso, o parceiro não acessa a rede. O que criar: 1 conta de e-mail corporativo exclusivo no Google Workspace.
+- Padrão de Nomenclatura (Obrigatório): cidade@winfpartners.com (Ex: santos@winfpartners.com).
+- Aceder ao Painel de Administrador do Google Workspace da holding e criar o usuário.
+- Gerar senha provisória padrão (Winf2026*cidade) com "Exigir alteração de senha no primeiro acesso".
+- Configurar aliases e grupos para redundância das notificações corporativas na central da holding.
+
+02. PRESENÇA WEB (SUBDOMÍNIO E LANDING PAGE LOCAL)
+A página de pouso regional onde o robô capturará os clientes de alto padrão. O que criar: Subdomínio ativo e Landing Page regionalizada de alta conversão.
+- Acessar o construtor do ecossistema e clonar o template "Alpha-Landing-Base".
+- Substituir as variáveis de texto: Nome da Cidade, Região de Atuação e WhatsApp do parceiro.
+- Configurar o apontamento CNAME do subdomínio para a nova página (Ex: maceio.winfpartners.com).
+- Testar formulário de captura e link de direcionamento para o WhatsApp W-NO.
+
+03. GOOGLE MEU NEGÓCIO (SEO LOCAL E MAPAS)
+A maior fonte de clientes de urgência. Quando o dono de uma mansão ou Porsche busca por proteção térmica no Google, o parceiro tem de aparecer no mapa.
+- Criar empresa via Google Business Profile master no padrão: Winf Partners - Películas Premium - [Nome da Cidade].
+- Configuração de Categoria: Serviços de Insulfilm ou Controle Solar e Térmico.
+- Inserir área de cobertura geográfica exata do contrato (bloqueando cidades vizinhas).
+- Subir kit visual monocromático em Preto e Branco AeroCore™ (supercarros, aplicações e estúdios rústicos) e acionar verificação padrão.
+
+04. VITRINES DIGITAIS E IMPULSIONAMENTO (REDES SOCIAIS & ADS)
+A engrenagem que gera o desejo visual em clientes de alto ticket. Criação de Facebook Page, Instagram comercial e conta Meta/Google Ads.
+- Criar perfil no Instagram @winf.[cidade] vinculado à página correspondente do Facebook.
+- Aplicar foto oficial WINF Partners, biografia padronizada e link do subdomínio local.
+- Publicar feed conceitual de largada com 6 a 9 posts da Linha Select™ (Dual Reflect, BlackPro, Invisible).
+- Instalar pixel de rastreamento e configurar campanha com 10% do spread de largada em bairros nobres e condomínios fechados.
+
+05. ATIVAÇÃO DO CÓRTEX COMERCIAL (WHATSAPP BUSINESS + IA W-NO)
+O coração automatizado da operação. O robô que atende e agenda 24h por dia.
+- Assegurar número ativo do whatsapp business do parceiro com Linha Select cadastrada no catálogo.
+- Gerar QR Code na plataforma (Firebase/Evolution API) e parear dispositivo.
+- Injetar Prompt específico da cidade no W-NO (bairros atendidos e tabela de preços locais do WINF Precision™).
+- Efetuar 3 simulações reais de clientes abordando objeções de calor de 90% infravermelho e gerando ordens de serviço automáticas.
+
+06. CHECKLIST DE ENTREGA FINAL (O QUE ENVIAR AO PARCEIRO)
+- Credenciais do E-mail Workspace: Usuário (cidade@winfpartners.com) e Senha provisória.
+- Acesso WINF OS™: Link de acesso ao painel + Chave de Acesso Territorial contratada.
+- Links Oficiais Ativos: URL da Landing Page local configurada + Ficha do Google Maps ativa.
+- Status do Córtex: Pareamento verificado e IA W-NO (Núcleo Operacional) ativa.
+- Convite WINF Academy: Link exclusivo para os módulos práticos de capacitação e aplicação de m².
+
+--------------------------------------------------------------------------------
+DOCUMENTO 13: MANUAL DE POSICIONAMENTO DIGITAL E MÍDIA
+--------------------------------------------------------------------------------
+CLASSIFICAÇÃO: DIRETRIZES DE EXECUÇÃO PARA REDES SOCIAIS E SEO LOCAL
+
+01. IDENTIDADE VISUAL BASE E POSICIONAMENTO ULTRA-PREMIUM
+A comunicação e a linha editorial das praças territoriais autorizadas WINF Partners devem seguir rigorosamente a estética de alta sofisticação do "Universo Dark". O posicionamento tático visa extinguir de forma absoluta a percepção de mercado de "oficina comum de insulfilm", elevando a unidade local ao patamar de estúdio de engenharia térmica e curadoria digital de alta performance.
+Todos os conteúdos gráficos, fotos e criativos devem priorizar enquadramentos limpos, iluminação cinematográfica e ambientes que remetam ao padrão arquitetônico loft industrial rústico associados a supercarros ou residências Triple-A.
+
+02. ENGENHARIA DO FEED HÍBRIDO (INSTAGRAM E FACEBOOK)
+A grade de postagens (Grid) das unidades locais deve operar de forma simétrica e intercalada, equilibrando autoridade corporativa com forte apelo aspiracional de consumo:
+- Criativos Padrão Institucionais (Templates Fixos): Publicações em formato estático ou carrossel utilizando o acervo limpo e de alta conversão fornecido pela matriz. Foco em chamadas de impacto direto no problema do calor extremo.
+- Conteúdo Dinâmico em Vídeo (Reels e Bastidores): Captação em alta definição registrando os processos reais de instalação nas residências e veículos nobres. A narrativa deve enfatizar o cuidado extremo com o patrimônio do cliente.
+- Estruturação Estrita de Destaques (Highlights): 1. TECNOLOGIA 2. PORTFÓLIO 3. EXPERIÊNCIA 4. AGENDAMENTO
+
+03. PARAMETRIZAÇÃO DO GOOGLE MEU NEGÓCIO (SEO LOCAL)
+A ficha geolocalizada no Google Maps constitui o canal primário de captura de leads orgânicos de alta urgência na praça licenciada.
+- Acervo de Imagens Geotagged: Utilizar unicamente a coleção de mídias otimizada para o Google Business.
+- Atualizações Semanais: Replicar as postagens institucionais de bloqueio térmico e proteção solar na aba de atualizações.
+
+04. ESTRUTURAÇÃO DO CATÁLOGO CORPORATIVO (WHATSAPP BUSINESS)
+A qualificação e o fechamento automático realizados pelo Córtex Cognitivo Auron W-NO devem ser amparados pelo catálogo oficial de produtos do aplicativo comercial. O Squad de Operações deve configurar os itens com mídias quadradas dedicadas e especificações técnicas idênticas à matriz.
+
+05. LOGÍSTICA DO ARSENAL TÁTICO SEMANAL
+A distribuição e o fornecimento contínuo de novas peças publicitárias ocorrem através da central da holding. O time interno de design e tráfego tem o dever de abastecer o painel do Arsenal Tático de cada praça parceira até o último dia útil de cada semana, disponibilizando os criativos fatiados.
+
 ================================================================================
 FIM DA DOCUMENTAÇÃO SOCIETÁRIA INTEGRADA - DATA CORE SINCRO
 ================================================================================`;
@@ -417,6 +493,18 @@ FIM DA DOCUMENTAÇÃO SOCIETÁRIA INTEGRADA - DATA CORE SINCRO
               <span className="text-xs tracking-wider uppercase font-medium">Doc 12: POP – Implantação Alpha</span>
               {activeDoc === 12 && <CheckCircle2 className="w-4 h-4 text-winf-primary" />}
             </button>
+
+            <button 
+              onClick={() => setActiveDoc(13)}
+              className={`w-full text-left p-4 border transition-colors flex items-center justify-between ${
+                activeDoc === 13 ? 'border-winf-primary bg-winf-primary/10 text-white' : 'border-winf-gray/20 bg-[#131314] text-winf-gray/80 hover:bg-winf-gray/5'
+              }`}
+            >
+              <span className="text-xs tracking-wider uppercase font-medium">Doc 13: Diretrizes de Mídia</span>
+              {activeDoc === 13 && <CheckCircle2 className="w-4 h-4 text-winf-primary" />}
+            </button>
+
+
           </div>
 
           {/* Document Content */}
@@ -1053,6 +1141,145 @@ FIM DA DOCUMENTAÇÃO SOCIETÁRIA INTEGRADA - DATA CORE SINCRO
                       <li><strong className="text-winf-primary">● Links Oficiais Ativos:</strong> URL da Landing Page local configurada + Ficha do Google Maps ativa.</li>
                       <li><strong className="text-winf-primary">● Status do Córtex:</strong> Pareamento verificado e IA W-NO (Núcleo Operacional) ativa.</li>
                       <li><strong className="text-winf-primary">● Convite WINF Academy:</strong> Link exclusivo para os módulos práticos de capacitação e aplicação de m².</li>
+                    </ul>
+                  </div>
+
+                  <button 
+                    onClick={handleDownload}
+                    className="mt-8 w-full py-4 border border-winf-primary text-winf-primary hover:bg-winf-white hover:bg-winf-primary hover:text-black transition-colors font-medium flex justify-center items-center cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4 mr-2" />
+                    AUTENTICAR, VALIDAR E EXPORTAR CADERNOS (.TXT)
+                  </button>
+                </div>
+              </motion.div>
+            )}
+
+            {activeDoc === 13 && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border border-winf-gray/20 bg-[#131314] relative">
+                <div className="p-6 border-b border-winf-gray/20 bg-[#070707]">
+                   <h2 className="text-xl text-white font-medium flex items-center uppercase tracking-widest font-mono">DOCUMENTO 13: MANUAL DE POSICIONAMENTO DIGITAL E MÍDIA</h2>
+                   <p className="text-xs font-mono text-winf-primary mt-2">CLASSIFICAÇÃO: DIRETRIZES DE EXECUÇÃO PARA REDES SOCIAIS E SEO LOCAL</p>
+                </div>
+                
+                <div className="p-8 space-y-6 text-sm text-winf-gray/80 leading-relaxed font-mono">
+                  <div className="space-y-4">
+                    <h3 className="text-white font-medium uppercase tracking-wider">01. IDENTIDADE VISUAL BASE E POSICIONAMENTO ULTRA-PREMIUM</h3>
+                    <p className="text-justify text-xs leading-relaxed">
+                      A comunicação e a linha editorial das praças territoriais autorizadas WINF Partners devem seguir rigorosamente a estética de alta sofisticação do "Universo Dark". O posicionamento tático visa extinguir de forma absoluta a percepção de mercado de "oficina comum de insulfilm", elevando a unidade local ao patamar de estúdio de engenharia térmica e curadoria digital de alta performance.
+                    </p>
+                    <p className="text-justify text-xs leading-relaxed">
+                      Todos os conteúdos gráficos, fotos e criativos devem priorizar enquadramentos limpos, iluminação cinematográfica e ambientes que remetam ao padrão arquitetônico loft industrial rústico associados a supercarros ou residências Triple-A.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-white font-medium uppercase tracking-wider">02. ENGENHARIA DO FEED HÍBRIDO (INSTAGRAM E FACEBOOK)</h3>
+                    <p className="text-justify text-xs leading-relaxed">
+                      A grade de postagens (Grid) das unidades locais deve operar de forma simétrica e intercalada, equilibrando autoridade corporativa com forte apelo aspiracional de consumo:
+                    </p>
+                    <ul className="list-none space-y-2 text-xs">
+                      <li><strong className="text-white">Criativos Padrão Institucionais (Templates Fixos):</strong> Publicações em formato estático ou carrossel utilizando o acervo limpo e de alta conversão fornecido pela matriz. Foco em chamadas de impacto direto no problema do calor extremo.</li>
+                      <li><strong className="text-white">Conteúdo Dinâmico em Vídeo (Reels e Bastidores):</strong> Captação em alta definição registrando os processos reais de instalação nas residências e veículos nobres. A narrativa deve enfatizar o cuidado extremo com o patrimônio do cliente.</li>
+                      <li><strong className="text-white">Estruturação Estrita de Destaques (Highlights):</strong>
+                        <ul className="pl-4 mt-2 space-y-1">
+                          <li>1. TECNOLOGIA: Explicação molecular do bloqueio de até 100% UV e 90% IR da Linha Select™.</li>
+                          <li>2. PORTFÓLIO: Amostragem real das séries Dual Reflect, BlackPro e Invisible aplicadas em campo.</li>
+                          <li>3. EXPERIÊNCIA: Provas sociais e depoimentos de clientes.</li>
+                          <li>4. AGENDAMENTO: Gatilho de direcionamento automático para a conversão via IA Auron W-NO.</li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-white font-medium uppercase tracking-wider">03. PARAMETRIZAÇÃO DO GOOGLE MEU NEGÓCIO (SEO LOCAL)</h3>
+                    <p className="text-justify text-xs leading-relaxed">
+                      A ficha geolocalizada no Google Maps constitui o canal primário de captura de leads orgânicos de alta urgência na praça licenciada.
+                    </p>
+                    <ul className="list-none space-y-2 text-xs">
+                      <li><strong className="text-winf-primary">● Acervo de Imagens Geotagged:</strong> Utilizar unicamente a coleção de mídias otimizada para o Google Business. Todas as imagens enviadas ao painel devem obrigatoriamente conter metadados de geolocalização ativos apontados para o perímetro territorial contratado.</li>
+                      <li><strong className="text-winf-primary">● Atualizações Semanais:</strong> Replicar as postagens institucionais de bloqueio térmico e proteção solar na aba de atualizações e ofertas do Google.</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h3 className="text-white font-medium uppercase tracking-wider">04. ESTRUTURAÇÃO DO CATÁLOGO CORPORATIVO (WHATSAPP BUSINESS)</h3>
+                    <p className="text-justify text-xs leading-relaxed">
+                      A qualificação e o fechamento automático realizados pelo Córtex Cognitivo Auron W-NO devem ser amparados pelo catálogo oficial de produtos do aplicativo comercial. O Squad de Operações deve configurar os itens com mídias quadradas dedicadas e especificações técnicas idênticas à matriz.
+                    </p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-white font-medium uppercase tracking-wider">05. LOGÍSTICA DO ARSENAL TÁTICO SEMANAL</h3>
+                    <p className="text-justify text-xs leading-relaxed">
+                      A distribuição e o fornecimento contínuo de novas peças publicitárias ocorrem através da central da holding. O time interno de design e tráfego tem o dever de abastecer o painel do Arsenal Tático de cada praça parceira até o último dia útil de cada semana, disponibilizando os criativos fatiados.
+                    </p>
+                  </div>
+
+                  <button 
+                    onClick={handleDownload}
+                    className="mt-8 w-full py-4 border border-winf-primary text-winf-primary hover:bg-winf-white hover:bg-winf-primary hover:text-black transition-colors font-medium flex justify-center items-center cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4 mr-2" />
+                    AUTENTICAR, VALIDAR E EXPORTAR CADERNOS (.TXT)
+                  </button>
+                </div>
+              </motion.div>
+            )}
+
+            {activeDoc === 14 && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="border border-winf-gray/20 bg-[#131314] relative">
+                <div className="p-6 border-b border-winf-gray/20 bg-[#070707]">
+                   <h2 className="text-xl text-white font-medium flex items-center uppercase tracking-widest font-mono">DOCUMENTO 14: TERMO DE PARCERIA E INVESTIMENTO INICIAL</h2>
+                   <p className="text-xs font-mono text-winf-primary mt-2">CLASSIFICAÇÃO: CONFIDENCIAL / CONTRATO DE APORTE E CESSÃO</p>
+                </div>
+                
+                <div className="p-8 space-y-6 text-sm text-winf-gray/80 leading-relaxed font-mono">
+                  
+                  <div className="space-y-4">
+                    <h3 className="text-white font-semibold uppercase tracking-wider">1. IDENTIFICAÇÃO DAS PARTES</h3>
+                    <ul className="text-xs space-y-2 bg-[#0c0c0c] p-4 border border-winf-gray/20">
+                      <li><strong className="text-winf-primary">● Fundador / Criador do Ecossistema:</strong> Tiago Augusto Correa (detentor de todo o know-how de mais de 25 anos no mercado de Window Film, e desenvolvedor do sistema WINF Partners, modelo Asset Light, UniversoDark, SynthwaveFM, Blackshop).</li>
+                      <li><strong className="text-winf-primary">● Investidor Inicial:</strong> Carlos.</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-white font-semibold uppercase tracking-wider">2. OBJETO DA PARCERIA</h3>
+                    <div className="bg-[#131314] p-4 border border-winf-gray/20 space-y-2 text-xs">
+                      <p>O presente documento estabelece as bases da parceria estratégica para o lançamento do piloto de 1 (uma) unidade Kiosk e 1 (uma) unidade Studio, além da exploração subsequente da venda das franquias e lançamento das linhas comerciais AeroCore e NeoSkin.</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-white font-semibold uppercase tracking-wider">3. VALORES DE APORTE FINANCEIRO</h3>
+                    <p className="text-xs">O Investidor Inicial (Carlos) se compromete a realizar o aporte total de R$ 100.000,00 (cem mil reais), divididos nas seguintes tranches:</p>
+                    <ul className="text-xs space-y-2 bg-[#0c0c0c] p-4 border border-winf-gray/20">
+                      <li><strong className="text-white">A.</strong> R$ 50.000,00 (cinquenta mil reais) transferidos de forma direta para a conta PIX particular do Fundador (Tiago Augusto Correa).</li>
+                      <li><strong className="text-white">B.</strong> R$ 50.000,00 (cinquenta mil reais) depositados no caixa da empresa (conta escrow/corrente) como capital de giro para o custeio operacional e infraestrutura dos lançamentos pilotos.</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-white font-semibold uppercase tracking-wider">4. RECONHECIMENTO DE VALOR E PROPRIEDADE INTELECTUAL</h3>
+                    <div className="bg-[#131314] p-4 border border-winf-gray/20 space-y-4 text-xs">
+                      <p>Fica expressamente reconhecido entre as partes que os R$ 50.000,00 pagos diretamente ao Fundador representam apenas um valor simbólico de ingresso. Este montante não cobre sequer 50% dos custos reais e do esforço intelectual já investido, considerando:</p>
+                      <ul className="list-disc pl-5 space-y-2">
+                        <li>O desenvolvimento do sistema computacional e arquitetura tecnológica (custo estimado superior a R$ 100.000,00).</li>
+                        <li>Custos de formatação de franquia e processos (estimado em R$ 20.000,00).</li>
+                        <li>O know-how e expertise prático do Fundador, forjado em mais de 25 anos de experiência e atuação no mercado de películas.</li>
+                      </ul>
+                      <p className="text-winf-primary border-t border-winf-gray/20 pt-4">Portanto, a tecnologia, o WINF OS™, os códigos-fonte, algoritmos e a estruturação dos modelos de negócio mantêm-se como propriedade intelectual irrevogável da holding controladora, cabendo ao investidor o direito à participação nos resultados (spread/royalties/dividendos) definidos no contrato definitivo de SCP ou Mútuo Conversível.</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4 pt-4 border-t border-winf-gray/10">
+                    <h3 className="text-white font-semibold uppercase tracking-wider">5. PRÓXIMOS PASSOS (ROADMAP PILOTO)</h3>
+                    <ul className="text-xs space-y-2 bg-[#0c0c0c] p-4 border border-winf-gray/20">
+                      <li><strong className="text-winf-primary">● Piloto Físico:</strong> Lançamento de 1 unidade Kiosk e 1 unidade Studio (validação e prova de conceito física).</li>
+                      <li><strong className="text-winf-primary">● Linhas Comerciais:</strong> Lançamento das linhas AeroCore e NeoSkin.</li>
+                      <li><strong className="text-winf-primary">● Escala Nacional:</strong> Abertura oficial para comercialização e expansão de novas licenças/franquias da marca a nível nacional.</li>
                     </ul>
                   </div>
 

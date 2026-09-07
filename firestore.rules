@@ -10,6 +10,18 @@ service cloud.firestore {
       return isSignedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Admin';
     }
     function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    
+    function belongsToTenant(resource) {
+      return isSignedIn() && resource.data.tenant_id == getUserData().tenant_id;
+    }
+    
+    function canWriteToTenant(request) {
+      return isSignedIn() && request.resource.data.tenant_id == getUserData().tenant_id;
+    }
     function isValidRetalho(data) {
       return data.product_id is string && data.product_id.size() <= 128 &&
              data.product_name is string && data.product_name.size() <= 128 &&
@@ -65,8 +77,8 @@ service cloud.firestore {
     // ==========================================
     // - Proteção Absoluta contra geração e alteração de Garantias na mão.
     match /warranties/{warrantyId} {
-      allow read: if isSignedIn(); // Public verification allowed only for authenticated members
-      allow create: if isSignedIn(); // Allow creation, but ideally should be validated
+      allow read: if belongsToTenant(resource) || isAdmin();
+      allow create: if canWriteToTenant(request);
       allow update, delete: if isAdmin();
     }
 
@@ -96,9 +108,16 @@ service cloud.firestore {
       allow update, delete: if isSignedIn() && (resource.data.user_id == request.auth.uid || isAdmin());
     }
 
+    match /installation_jobs/{jobId} {
+      allow read: if isSignedIn() && (resource.data.user_id == request.auth.uid || resource.data.collaborator_id == request.auth.uid || isAdmin());
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (resource.data.user_id == request.auth.uid || isAdmin());
+    }
+
     match /leads/{leadId} {
-      allow read: if isSignedIn() && (resource.data.user_id == request.auth.uid || resource.data.assigned_to_id == request.auth.uid || resource.data.is_public == true || isAdmin());
-      allow write: if isSignedIn() && (resource.data.user_id == request.auth.uid || isAdmin() || (resource.data == null)); // Allow creation if user_id is properly set
+      allow read: if belongsToTenant(resource) || resource.data.is_public == true || isAdmin();
+      allow create: if canWriteToTenant(request);
+      allow update, delete: if belongsToTenant(resource) || isAdmin();
     }
 
     match /quotes/{quoteId} {
@@ -129,6 +148,11 @@ service cloud.firestore {
       allow write: if isSignedIn() && (resource.data.owner_id == request.auth.uid || isAdmin());
     }
 
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
+    }
+    
     match /security_audits/{auditId} {
       allow read, write: if isAdmin(); // Server only
     }
@@ -171,7 +195,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     match /stock_items/{itemId} { 
-      allow read: if isSignedIn();
+      allow read: if belongsToTenant(resource) || isAdmin();
+      allow update: if (belongsToTenant(resource) && 
+                    request.resource.data.remaining_meters <= resource.data.remaining_meters &&
+                    request.resource.data.remaining_meters >= 0 &&
+                    request.resource.data.diff(resource.data).affectedKeys().hasOnly(['remaining_meters'])) || isAdmin();
       allow write: if isAdmin();
     }
     match /documents/{docId} {
@@ -203,9 +231,9 @@ service cloud.firestore {
     // MODULE: BLACKSHOP & WINF CHAIN
     // ==========================================
     match /blackshop/{orderId} {
-      allow read: if isSignedIn() && (resource.data.user_id == request.auth.uid || isAdmin());
-      allow create: if isSignedIn();
-      allow update: if isSignedIn() && (resource.data.user_id == request.auth.uid || isAdmin());
+      allow read: if belongsToTenant(resource) || isAdmin();
+      allow create: if canWriteToTenant(request);
+      allow update: if belongsToTenant(resource) || isAdmin();
     }
     match /winf_chain/{txId} {
       allow read: if isSignedIn();
@@ -244,8 +272,8 @@ service cloud.firestore {
     }
 
     match /doc_signatures/{sigId} {
-      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.user_id == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && request.resource.data.user_id == request.auth.uid;
       allow update, delete: if isAdmin();
     }
 

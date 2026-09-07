@@ -98,7 +98,7 @@ const CheckoutBlackshop: React.FC<CheckoutBlackshopProps> = ({ onBack, onSuccess
       // Save order to firestore
       const trackingCode = 'WN-' + Math.floor(Math.random() * 1000000000).toString();
       await addDoc(collection(db, 'blackshop'), {
-          userId: user?.id || 'unknown',
+          user_id: user?.id || 'unknown',
           userEmail: user?.email || '',
           items,
           itemsTotal,

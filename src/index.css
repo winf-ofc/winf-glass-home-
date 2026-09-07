@@ -72,24 +72,48 @@
     @apply bg-winf-background text-winf-text_primary font-sans antialiased;
     background-color: var(--bg-dark);
     color: var(--accent-winf);
-    background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.04) 1px, transparent 0);
-    background-size: 40px 40px;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    background-size: 32px 32px;
     margin: 0;
     padding: 0;
     line-height: 1.6;
     letter-spacing: 0.01em;
   }
   ::selection {
-    @apply bg-winf-primary text-winf-background;
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
   }
+}
+
+/* Glass & Industrial Card Utilities */
+.glass-panel {
+  background: rgba(30, 31, 32, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-subtle {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hover-lift {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 /* Sistema de Grid Responsivo Unificado */
 .winf-container {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 15px;
-  padding: 20px;
+  gap: 16px;
+  padding: 24px;
   max-width: 1440px;
   margin: auto;
 }

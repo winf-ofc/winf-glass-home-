@@ -93,6 +93,7 @@ export enum ViewState {
   DASHBOARD_ASSET_LIGHT = 'DASHBOARD_ASSET_LIGHT',
   MODULE_ESSENTIAL_TOOLS = 'ESSENTIAL_TOOLS',
   MODULE_SYSTEM_MANUAL = 'MODULE_SYSTEM_MANUAL',
+  Cortex_component_module_infocortex = 'Cortex_component_module_infocortex',
   
   MODULE_CUSTOMER_REGISTRATION = 'MODULE_CUSTOMER_REGISTRATION',
   LANDING_PAGE = 'LANDING_PAGE',
@@ -130,6 +131,7 @@ export enum ViewState {
   HUB_ARCHITECT = 'HUB_ARCHITECT',
   HUB_ASSET_LIGHT = 'HUB_ASSET_LIGHT',
   WINF_BRAND_LANDING = 'WINF_BRAND_LANDING',
+  PAGE_WINF = 'PAGE_WINF',
   LANDING_SYNTHWAVE = 'LANDING_SYNTHWAVE',
   LANDING_BRIEFING = 'LANDING_BRIEFING',
   BRAND_SHOWROOM = 'BRAND_SHOWROOM',
@@ -193,6 +195,7 @@ export interface WRankMission {
 
 export interface User {
   id: string;
+  tenant_id?: string;
   name: string;
   email: string;
   role: 'Licenciado' | 'Admin' | 'Member' | 'Collaborator' | 'Instalador' | 'Arquiteto' | 'Architect' | 'Investor' | 'ADMIN' | 'ARCHITECT' | 'ASSET_LIGHT' | 'INVESTOR';
@@ -292,6 +295,8 @@ export interface WarrantyRegistration {
   quoteId?: string | null;
   serviceOrderId?: string;
   licenciado_id?: string;
+  attachment_url?: string;
+  photo_url?: string;
   created_at?: string;
 }
 
@@ -597,7 +602,6 @@ export interface WinfContextType {
   isLoading: boolean;
   
   login: (email: string, password: string, overrideRole?: string) => Promise<{ success: boolean; error: string | null }>;
-  loginAsPrototype: (role?: 'Admin' | 'Architect' | 'Member' | 'Licenciado' | 'Collaborator' | 'ADMIN' | 'ARCHITECT' | 'ASSET_LIGHT' | 'INVESTOR') => Promise<void>;
   logout: () => Promise<void>;
   updateUserCoins: (amount: number, reason: string, xp?: number) => Promise<void>;
   gamify: (action: GamificationAction, details?: any) => void;
@@ -665,8 +669,10 @@ export interface WinfContextType {
 
   // Squad & Installation
   installationJobs: InstallationJob[];
+  fetchInstallationJobs: () => Promise<void>;
   addInstallationJob: (job: any) => Promise<{ success: boolean; error: string | null }>;
   updateInstallationJob: (id: string, updates: any) => Promise<{ success: boolean; error: string | null }>;
+  deleteInstallationJob: (id: string) => Promise<{ success: boolean; error: string | null }>;
   completeJobAndGenerateWarranty: (jobId: string) => Promise<{ success: boolean; warrantyId?: string; error: string | null }>;
 
   fetchTotalLeads: () => Promise<void>;

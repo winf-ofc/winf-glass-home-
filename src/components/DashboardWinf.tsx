@@ -40,8 +40,10 @@ import {
   Check,
   Bot,
   Shield,
-  CalendarDays
-, Trophy } from 'lucide-react';
+  CalendarDays,
+  Cpu,
+  Trophy,
+  FileSignature } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useWinf } from '../contexts/WinfContext';
 import { ViewState, Lead, User, Installation, InstallationJob } from '../types';
@@ -63,64 +65,76 @@ interface ActionButtonProps {
     isLocked?: boolean;
     isGreen?: boolean;
     isWhite?: boolean;
+    isComingSoon?: boolean;
 }
 
-const ActionButton: React.FC<ActionButtonProps> = ({ icon: Icon, label, onClick, isActive, isHighlighted, isLocked, isGreen, isWhite }) => (
+const ActionButton: React.FC<ActionButtonProps> = ({ icon: Icon, label, onClick, isActive, isHighlighted, isLocked, isGreen, isWhite, isComingSoon }) => (
   <motion.button
-    whileHover={{ y: isLocked ? 0 : -2 }}
-    whileTap={{ scale: isLocked ? 1 : 0.95 }}
-    onClick={onClick}
-    className={`flex flex-col items-center gap-2 transition-all relative group w-[85px] sm:w-[100px] shrink-0 px-1 py-3.5 rounded-none border ${
-      isLocked 
-        ? 'bg-[#131314]/80 border-[#444746]/40' 
+    whileHover={{ y: isLocked || isComingSoon ? 0 : -3 }}
+    whileTap={{ scale: isLocked || isComingSoon ? 1 : 0.96 }}
+    onClick={isComingSoon ? undefined : onClick}
+    className={`flex flex-col items-center gap-2.5 transition-all duration-200 relative group w-[88px] sm:w-[104px] shrink-0 p-3 rounded-none border ${
+      isComingSoon
+        ? 'bg-[#131314]/30 border-[#444746]/20 opacity-40 cursor-not-allowed'
+        : isLocked 
+        ? 'bg-[#131314]/80 border-[#444746]/40 cursor-pointer' 
         : isGreen 
-        ? 'bg-zinc-900/20 border-zinc-400/20 text-zinc-300 shadow-[0_0_15px_rgba(16,185,129,0.05)]' 
+        ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.08)] hover:border-emerald-400/50' 
         : isWhite 
-        ? 'bg-white/5 border-[#444746] text-white shadow-[0_0_15px_rgba(255,255,255,0.08)]' 
-        : 'bg-[#131314] border-[#444746]/60 hover:bg-[#1e1f20] hover:border-zinc-700/50 hover:text-white'
+        ? 'bg-white/5 border-white/30 text-white shadow-[0_0_20px_rgba(255,255,255,0.08)] hover:border-white/50' 
+        : 'bg-[#18191a] border-[#383a3c] hover:bg-[#222426] hover:border-zinc-500/60 hover:text-white text-zinc-300 shadow-sm'
     }`}
   >
-    {isHighlighted && !isLocked && (
-      <div className={`absolute inset-0 blur-xl rounded-none ${isWhite ? 'bg-white/10' : isGreen ? 'bg-white/10' : 'bg-zinc-200/5'}`}></div>
+    {isHighlighted && !isLocked && !isComingSoon && (
+      <div className={`absolute inset-0 blur-xl rounded-none pointer-events-none ${isWhite ? 'bg-white/10' : isGreen ? 'bg-emerald-500/10' : 'bg-white/5'}`}></div>
     )}
     
-    <div className={`w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center rounded-none transition-all relative z-10 
-      ${isLocked 
-        ? 'bg-[#131314] text-zinc-600' 
+    <div className={`w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center rounded-none transition-all duration-200 relative z-10 border 
+      ${isComingSoon
+        ? 'bg-[#131314] text-zinc-700 border-zinc-800'
+        : isLocked 
+        ? 'bg-[#131314] text-zinc-600 border-zinc-800' 
         : isGreen 
-        ? 'bg-white/10 text-zinc-300 shadow-[0_0_12px_rgba(16,185,129,0.1)]' 
+        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 group-hover:bg-emerald-500/25' 
         : isWhite 
-        ? 'bg-white/10 text-white shadow-[0_0_12px_rgba(255,255,255,0.2)]' 
+        ? 'bg-white/10 text-white border-white/30 group-hover:bg-white/20' 
         : isActive 
-        ? 'bg-zinc-100 text-zinc-950 shadow-[0_0_12px_rgba(255,255,255,0.15)]' 
-        : 'bg-[#1e1f20] text-zinc-450 group-hover:text-zinc-200 group-hover:bg-[#282a2c]'
+        ? 'bg-white text-zinc-950 border-white shadow-[0_0_16px_rgba(255,255,255,0.2)]' 
+        : 'bg-[#242628] text-zinc-300 border-white/10 group-hover:text-white group-hover:bg-[#2e3033] group-hover:border-white/20'
       }`}
     >
-      <Icon size={20} className="sm:w-6 sm:h-6" strokeWidth={1.5} />
+      <Icon size={20} className="sm:w-5 sm:h-5" strokeWidth={1.75} />
       {/* Small lock icon indicator */}
-      {isLocked && (
-        <span className="absolute -top-1.5 -right-1.5 bg-[#1e1f20] text-[8px] font-mono font-bold text-zinc-500 px-1 py-0.5 rounded-none border border-[#444746] flex items-center justify-center shadow-sm">
+      {isLocked && !isComingSoon && (
+        <span className="absolute -top-1.5 -right-1.5 bg-[#1e1f20] text-[8px] font-mono font-bold text-zinc-400 px-1 py-0.5 rounded-none border border-[#444746] flex items-center justify-center shadow-md">
           <Lock size={10} className="mr-0.5" />
         </span>
       )}
-      {isGreen && (
-        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white rounded-none border-2 border-[#444746] animate-pulse"></span>
+      {isComingSoon && (
+        <span className="absolute -top-1.5 -right-3 bg-zinc-900 text-[7px] font-mono font-bold text-zinc-500 px-1 py-0.5 rounded-none border border-zinc-700 flex items-center justify-center shadow-sm uppercase tracking-widest whitespace-nowrap">
+          Breve
+        </span>
       )}
-      {isWhite && (
-        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-white rounded-none border-2 border-[#444746] shadow-[0_0_6px_white] animate-pulse"></span>
+      {isGreen && !isComingSoon && (
+        <span className="absolute -top-1 -right-1 w-2 h-2 bg-emerald-400 rounded-none border border-black shadow-[0_0_8px_#34d399] animate-pulse"></span>
+      )}
+      {isWhite && !isComingSoon && (
+        <span className="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-none border border-black shadow-[0_0_8px_white] animate-pulse"></span>
       )}
     </div>
     
-    <span className={`text-[11px] sm:text-[12px] font-semibold text-center leading-tight tracking-tight px-1 
-      ${isLocked 
-        ? 'text-zinc-600' 
+    <span className={`text-[11px] sm:text-[12px] font-medium text-center leading-tight tracking-tight px-0.5 line-clamp-1
+      ${isComingSoon
+        ? 'text-zinc-600'
+        : isLocked 
+        ? 'text-zinc-500' 
         : isGreen 
-        ? 'text-zinc-300/95 font-bold' 
+        ? 'text-emerald-300 font-semibold' 
         : isWhite 
-        ? 'text-white font-bold' 
+        ? 'text-white font-semibold' 
         : isActive 
-        ? 'text-zinc-200' 
-        : 'text-zinc-450 group-hover:text-zinc-200 transition-colors'
+        ? 'text-white font-bold' 
+        : 'text-zinc-300 group-hover:text-white transition-colors'
       }`}
     >
       {label}
@@ -137,24 +151,31 @@ const ServiceItem: React.FC<ServiceItemProps> = ({ installation, onClick }) => {
   return (
     <div 
       onClick={onClick}
-      className="px-6 py-4.5 flex items-center justify-between hover:bg-[#131314]/65 transition-colors cursor-pointer group border-b border-[#444746] last:border-0"
+      className="px-6 py-4 flex items-center justify-between hover:bg-white/[0.04] transition-all duration-150 cursor-pointer group border-b border-[#383a3c] last:border-0"
     >
-      <div className="flex items-center gap-4">
-        <div className="w-12 h-12 rounded-none flex items-center justify-center border transition-colors bg-[#1e1f20] border-[#444746]/80 text-zinc-500 group-hover:text-zinc-300">
-          <ArrowUpRight size={20} strokeWidth={1.5} />
+      <div className="flex items-center gap-4 min-w-0">
+        <div className="w-11 h-11 rounded-none flex items-center justify-center border transition-all bg-[#1a1b1c] border-[#383a3c] text-zinc-400 group-hover:text-white group-hover:border-zinc-500 group-hover:bg-[#222426] shrink-0">
+          <ArrowUpRight size={18} strokeWidth={1.75} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </div>
-        <div>
-          <p className="text-sm sm:text-base font-medium text-zinc-200 group-hover:text-zinc-100 transition-colors tracking-wide truncate max-w-[150px] sm:max-w-xs">{installation.customer_name}</p>
-          <p className="text-xs md:text-sm text-zinc-500 font-mono tracking-widest mt-1.5 uppercase">{installation.vehicle_model || installation.chosen_film}</p>
+        <div className="min-w-0">
+          <p className="text-sm sm:text-base font-medium text-zinc-200 group-hover:text-white transition-colors truncate">{installation.customer_name}</p>
+          <div className="flex items-center gap-2 mt-1">
+            <span className="text-[11px] text-zinc-400 font-mono tracking-wider uppercase truncate max-w-[200px]">{installation.vehicle_model || installation.chosen_film}</span>
+            {installation.glass_type && (
+              <span className="hidden sm:inline-block text-[9px] font-mono px-1.5 py-0.5 bg-white/5 text-zinc-400 border border-white/10">
+                {installation.glass_type}
+              </span>
+            )}
+          </div>
         </div>
       </div>
-      <div className="text-right">
-        <p className="text-base font-mono tracking-tighter text-zinc-100 leading-none">
-          {installation.scheduled_date ? new Date(installation.scheduled_date).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : 'Não agendado'}
+      <div className="text-right shrink-0 pl-3">
+        <p className="text-sm sm:text-base font-mono tracking-tight text-zinc-100 font-semibold">
+          {installation.scheduled_date ? new Date(installation.scheduled_date).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : 'A definir'}
         </p>
-        <div className="flex items-center justify-end gap-1.5 mt-2">
-           <span className="w-1.5 h-3 rounded-none bg-zinc-400"></span>
-           <p className="text-[10px] md:text-xs font-mono uppercase tracking-widest text-zinc-400">AGENDADO</p>
+        <div className="flex items-center justify-end gap-1.5 mt-1.5">
+           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+           <p className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold">Agendado</p>
         </div>
       </div>
     </div>
@@ -203,19 +224,20 @@ const DashboardWinf: React.FC<DashboardWinfProps> = ({ user, onChangeView }) => 
     { id: 'financeiro', icon: DollarSign, label: 'Caixa', view: ViewState.MODULE_FINANCIAL, requiresActivation: true },
     { id: 'blackshop', icon: ShoppingBag, label: 'Blackshop', view: ViewState.MODULE_BLACKSHOP, requiresActivation: true },
     { id: 'agenda', icon: CalendarDays, label: 'OS', view: ViewState.MODULE_INSTALLATIONS, requiresActivation: true },
-    { id: 'territorio', icon: MapPin, label: 'Território', view: ViewState.GEO_STRATEGY, requiresActivation: false },
+    { id: 'territorio', icon: MapPin, label: 'Território', view: ViewState.GEO_STRATEGY, requiresActivation: false, isComingSoon: true },
     { id: 'novos_negocios', icon: Target, label: 'Radar', view: ViewState.MODULE_CAPTURE, requiresActivation: true },
     { id: 'orcamentos', icon: FileText, label: 'Orçamentos', view: ViewState.MODULE_QUOTES, requiresActivation: true },
     { id: 'precision', icon: Scissors, label: 'Precision™', view: ViewState.MODULE_WINF_PRECISION, requiresActivation: true },
     { id: 'arsenal', icon: Zap, label: 'Arsenal M.A.W™', view: ViewState.MODULE_ARSENAL, requiresActivation: true },
     { id: 'cortex_v2', icon: Bot, label: 'WINF Córtex', view: ViewState.MODULE_CORTEX_TERMINAL, requiresActivation: true },
-    { id: 'audio_intel', icon: Headphones, label: 'Áudio WINF', view: ViewState.MODULE_AUDIO_INTELLIGENCE, requiresActivation: true },
-    { id: 'guest_lounge', icon: Briefcase, label: 'Lounge', view: ViewState.GUEST_LOUNGE, requiresActivation: true },
+    { id: 'Cortex_component_module_infocortex', icon: Cpu, label: 'WinF Cortex', view: ViewState.Cortex_component_module_infocortex, requiresActivation: false },
+    { id: 'audio_intel', icon: Headphones, label: 'Áudio WINF', view: ViewState.MODULE_AUDIO_INTELLIGENCE, requiresActivation: true, isComingSoon: true },
+    { id: 'guest_lounge', icon: Briefcase, label: 'Lounge', view: ViewState.GUEST_LOUNGE, requiresActivation: true, isComingSoon: true },
     { id: 'catalogo', icon: Briefcase, label: 'Catálogo', view: ViewState.PRODUCTS_CATALOG, requiresActivation: false },
     { id: 'garantia', icon: Award, label: 'Garantias', view: ViewState.WARRANTY, requiresActivation: true },
     { id: 'estoque', icon: Package, label: 'Estoque & Rolls', view: ViewState.MODULE_STOCK, requiresActivation: true },
     { id: 'academy', icon: GraduationCap, label: 'Academy™', view: ViewState.MODULE_ACADEMY, requiresActivation: false, isGreen: true },
-    { id: 'board', icon: Trophy, label: 'The Board™', view: ViewState.MODULE_THE_BOARD, requiresActivation: false },
+    { id: 'board', icon: Trophy, label: 'The Board™', view: ViewState.MODULE_THE_BOARD, requiresActivation: false, isComingSoon: true },
   ], []);
 
   const defaultApps = useMemo(() => ['cadastro_clientes', 'orcamentos', 'agenda', 'catalogo', 'garantia', 'arsenal', 'cortex_v2', 'audio_intel', 'guest_lounge', 'blackshop', 'estoque', 'board'], []);
@@ -454,6 +476,12 @@ const DashboardWinf: React.FC<DashboardWinfProps> = ({ user, onChangeView }) => 
               </div>
               <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                 <button
+                  onClick={() => onChangeView(ViewState.EXECUTIVE_DOCS)}
+                  className="px-5 py-3 bg-zinc-900 border border-[#444746] hover:bg-zinc-800 text-white text-[10px] font-mono uppercase tracking-widest font-bold transition-colors rounded-none flex items-center justify-center gap-1.5 shrink-0"
+                >
+                   <FileSignature size={14} /> Cadernos Executivos
+                </button>
+                <button
                   onClick={() => onChangeView(ViewState.MODULE_DOCUMENTS_ADMIN)}
                   className="px-5 py-3 bg-zinc-900 border border-[#444746] hover:bg-zinc-800 text-white text-[10px] font-mono uppercase tracking-widest font-bold transition-colors rounded-none flex items-center justify-center gap-1.5 shrink-0"
                 >
@@ -469,98 +497,97 @@ const DashboardWinf: React.FC<DashboardWinfProps> = ({ user, onChangeView }) => 
             </div>
           )}
 
-          <div className={`px-2 ${showTutorial && tourStepsData[tourStep].target === 'balance' ? 'ring-1 ring-zinc-700/50 rounded-none relative z-50 bg-[#1e1f20]/40 py-6' : ''}`}>
-            <div className="flex justify-between items-start w-full mb-2">
+          <div className={`p-6 bg-[#161718] border border-[#383a3c] shadow-lg mb-8 ${showTutorial && tourStepsData[tourStep].target === 'balance' ? 'ring-1 ring-zinc-500 rounded-none relative z-50' : ''}`}>
+            <div className="flex justify-between items-start w-full mb-3">
               <button 
                 onClick={() => onChangeView(ViewState.MODULE_FINANCIAL)}
-                className="text-left w-auto hover:opacity-80 transition-opacity bg-transparent border-none cursor-pointer p-0 pt-6"
+                className="text-left w-auto hover:opacity-90 transition-all group bg-transparent border-none cursor-pointer p-0"
               >
-                <div className="flex items-end gap-3 mb-4 mt-2 bg-transparent">
-                  <h1 className={`text-2xl sm:text-3xl font-mono tracking-tighter transition-all ${showBalance ? 'text-white' : 'text-zinc-700 blur-[4px]'}`}>
-                    R$ {Math.floor(Number(totalRevenue) || 0).toLocaleString('pt-BR')}<span className="text-lg text-zinc-400">,{((Number(totalRevenue) || 0) % 1).toFixed(2).substring(2)}</span>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 font-bold flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 bg-emerald-400 animate-pulse"></span>
+                    Receita Operacional Acumulada
+                  </span>
+                  <ArrowUpRight size={12} className="text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+                <div className="flex items-baseline gap-2 bg-transparent">
+                  <h1 className={`text-3xl sm:text-4xl font-mono tracking-tight font-light transition-all ${showBalance ? 'text-white' : 'text-zinc-700 blur-[6px]'}`}>
+                    R$ {Math.floor(Number(totalRevenue) || 0).toLocaleString('pt-BR')}<span className="text-xl text-zinc-400 font-mono">,{((Number(totalRevenue) || 0) % 1).toFixed(2).substring(2)}</span>
                   </h1>
                 </div>
               </button>
 
-              <div className="flex flex-col items-end gap-5">
-                 <button onClick={() => setShowBalance(!showBalance)} className="text-zinc-500 hover:text-zinc-300 transition-colors">
-                    {showBalance ? <span className="text-[10px] uppercase font-mono tracking-widest px-3 py-1.5 bg-[#1e1f20]/60 rounded-none border border-[#444746]/60">Ocultar</span> : <span className="text-[10px] uppercase font-mono tracking-widest px-3 py-1.5 bg-[#1e1f20]/60 rounded-none border border-[#444746]/60 text-zinc-300">Mostrar</span>}
+              <div className="flex items-center gap-2">
+                 <button 
+                   onClick={() => setShowBalance(!showBalance)} 
+                   className="text-[10px] uppercase font-mono tracking-widest px-3 py-1.5 bg-[#202123] hover:bg-[#282a2c] text-zinc-400 hover:text-white rounded-none border border-[#444746] transition-colors"
+                 >
+                    {showBalance ? 'Ocultar' : 'Mostrar'}
                  </button>
               </div>
             </div>
             
-            <div className="flex flex-col lg:flex-row lg:items-start justify-between font-mono text-xs md:text-sm mb-8 mt-2">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-4">
-                  <button 
-                    onClick={handleToggleTurbo}
-                    className={`uppercase tracking-widest flex items-center gap-3 px-4 py-2 bg-transparent border rounded-none transition-colors font-medium cursor-pointer ${isTurboActivated ? 'border-orange-500/50 text-zinc-200' : 'border-zinc-700/80 text-zinc-400 hover:border-zinc-500 hover:text-zinc-300'}`}
-                    title={isTurboActivated ? 'Market Advanced Windowfilm' : 'Modo Operacional Padrão'}
-                  >
-                    <span>{isTurboActivated ? 'M.A.W ATIVADO' : 'OPERAÇÃO PADRÃO'}</span>
-                    
-                    <div className={`relative inline-flex h-4 w-7 items-center rounded-none transition-colors ${isTurboActivated ? 'bg-orange-500 shadow-[0_0_8px_0_rgba(249,115,22,0.6)]' : 'bg-zinc-600'}`}>
-                      <span className={`inline-block h-3 w-3 transform rounded-none bg-white transition-transform duration-300 ${isTurboActivated ? 'translate-x-[14px]' : 'translate-x-0.5'}`} />
-                    </div>
-                  </button>
-                  <button 
-                    onClick={() => setShowTurboConfirm(true)}
-                    className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 hover:scale-110 shrink-0 ${
-                      isTurboActivated 
-                        ? 'text-orange-500 drop-shadow-[0_0_12px_rgba(249,115,22,0.8)] animate-pulse' 
-                        : 'text-zinc-600 hover:text-zinc-400'
-                    }`}
-                    title="Acessar BlackShop"
-                  >
-                    <Zap size={22} strokeWidth={1} />
-                  </button>
-                </div>
-                
-                <div className="flex flex-col gap-2">
-                  <span className={`uppercase tracking-widest flex items-center gap-1.5 font-medium ${isTurboActivated ? 'text-zinc-300' : 'text-zinc-400'}`}>
-                    <Clock size={14}/> {isTurboActivated ? '6h/dia' : '3h/dia'}
-                    <span className={`ml-3 border-l pl-3 ${isTurboActivated ? 'border-zinc-600' : 'border-zinc-700 opacity-90'}`}>{isTurboActivated ? '5 a 6x/semana' : '3 a 4x/semana'}</span>
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between font-mono text-xs gap-4 pt-4 border-t border-white/5">
+              <div className="flex flex-wrap items-center gap-4">
+                <button 
+                  onClick={handleToggleTurbo}
+                  className={`uppercase tracking-widest flex items-center gap-3 px-3.5 py-2 border rounded-none transition-all font-medium cursor-pointer ${
+                    isTurboActivated 
+                      ? 'bg-amber-950/20 border-amber-500/50 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.15)]' 
+                      : 'bg-[#1e1f20] border-[#444746] text-zinc-400 hover:border-zinc-500 hover:text-zinc-200'
+                  }`}
+                  title={isTurboActivated ? 'Market Advanced Windowfilm Ativo' : 'Modo Operacional Padrão'}
+                >
+                  <span className="text-[11px] font-bold">{isTurboActivated ? 'M.A.W ATIVADO' : 'OPERAÇÃO PADRÃO'}</span>
+                  
+                  <div className={`relative inline-flex h-4 w-7 items-center rounded-none transition-colors ${isTurboActivated ? 'bg-amber-500 shadow-[0_0_8px_0_rgba(245,158,11,0.6)]' : 'bg-zinc-700'}`}>
+                    <span className={`inline-block h-3 w-3 transform rounded-none bg-white transition-transform duration-200 ${isTurboActivated ? 'translate-x-[14px]' : 'translate-x-0.5'}`} />
+                  </div>
+                </button>
+                <button 
+                  onClick={() => setShowTurboConfirm(true)}
+                  className={`w-9 h-9 flex items-center justify-center border transition-all shrink-0 ${
+                    isTurboActivated 
+                      ? 'bg-amber-500/10 border-amber-500/40 text-amber-400 hover:bg-amber-500/20 shadow-[0_0_10px_rgba(245,158,11,0.2)]' 
+                      : 'bg-[#1e1f20] border-[#444746] text-zinc-500 hover:text-zinc-300 hover:border-zinc-500'
+                  }`}
+                  title="Acessar BlackShop & Suprimentos"
+                >
+                  <Zap size={16} strokeWidth={1.75} />
+                </button>
+
+                <div className="flex items-center gap-3 text-zinc-400 text-[11px]">
+                  <span className="flex items-center gap-1.5">
+                    <Clock size={13} className="text-zinc-500" /> {isTurboActivated ? '6h/dia' : '3h/dia'}
                   </span>
-                  <span className={`uppercase tracking-widest flex items-center gap-1.5 font-medium ${isTurboActivated ? 'text-zinc-300' : 'text-zinc-400'}`}>
-                    Volume: {(totalM2Sold || 0).toFixed(1)} m² / {assetLightTargetM2} m²
+                  <span className="text-zinc-600">•</span>
+                  <span>
+                    Volume: <strong className="text-zinc-200 font-mono">{(totalM2Sold || 0).toFixed(1)} m²</strong> / {assetLightTargetM2} m²
                   </span>
                 </div>
-              </div>
-              
-              <div className="mt-4 lg:mt-0 flex shrink-0">
-                 {/*  */}
               </div>
             </div>
 
             {/* Financial Metric Goal (Medidor de Meta) */}
-            <div className="space-y-4 pb-2 pt-2 border-t border-[#444746]/40 cursor-help" title={`Meta de Produção Ideal: ${assetLightTargetM2} m². Capacidade Máx: ${isAdvancedLevel ? 600 : 300} m²`}>
-               <div className="flex justify-between items-end bg-transparent">
-                  <span className="text-xl sm:text-2xl font-mono tracking-tighter text-zinc-100 flex items-center gap-2 transition-all">
-                    {metricsPct}% <span className="text-xs text-zinc-500 font-light font-sans tracking-normal uppercase relative -top-0.5">da capacidade {isAdvancedLevel ? 'expandida' : 'base'}</span>
+            <div className="space-y-2 pt-5 mt-4 border-t border-white/5 cursor-help" title={`Meta de Produção Ideal: ${assetLightTargetM2} m². Capacidade Máx: ${isAdvancedLevel ? 600 : 300} m²`}>
+               <div className="flex justify-between items-end">
+                  <span className="text-sm font-mono text-zinc-300 flex items-center gap-2">
+                    <strong className="text-lg font-bold text-white">{metricsPct}%</strong> 
+                    <span className="text-[11px] text-zinc-400 font-sans tracking-normal uppercase">da capacidade {isAdvancedLevel ? 'expandida' : 'base'}</span>
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+                    Meta: {isAdvancedLevel ? '400m²' : '200m²'}
                   </span>
                </div>
                
                {/* Timeline style gauge */}
-               <div className="relative w-full h-1.5 bg-[#1e1f20] rounded-none mt-2">
+               <div className="relative w-full h-2 bg-[#1e1f20] border border-[#383a3c] rounded-none overflow-hidden">
                  <motion.div 
-                   className={`absolute top-0 left-0 h-full rounded-none transition-colors ${isTurboActivated ? 'bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.5)]' : 'bg-zinc-300 shadow-[0_0_6px_rgba(255,255,255,0.2)]'}`}
+                   className={`h-full transition-all ${isTurboActivated ? 'bg-gradient-to-r from-amber-500 to-orange-400 shadow-[0_0_12px_rgba(245,158,11,0.5)]' : 'bg-gradient-to-r from-zinc-400 to-white shadow-[0_0_8px_rgba(255,255,255,0.3)]'}`}
                    initial={{ width: 0 }}
-                   animate={{ width: `${metricsPct || 0}%` }}
-                   transition={{ duration: 1.5, ease: "easeOut" }}
+                   animate={{ width: `${Math.min(metricsPct || 0, 100)}%` }}
+                   transition={{ duration: 1.2, ease: "easeOut" }}
                  />
-                 
-                 {/* Max capacity marker line extending past the basic target virtually */}
-                 <div className="absolute top-0 right-0 h-full bg-indigo-500/20 rounded-none" style={{ width: '33%', left: '100%', clipPath: 'inset(0 0 0 0)'}}></div>
-                 
-                 {/* Target Marker */}
-                 <div className="absolute h-5 -top-1.5 border-r-2 border-zinc-500 z-10 transition-all duration-1000" style={{ left: '100%' }}>
-                    <span className="absolute -top-4 -translate-x-1/2 text-[8px] font-mono text-zinc-500 transition-all duration-1000">{isAdvancedLevel ? '400m²' : '200m²'}</span>
-                 </div>
-                 
-                 {/* Capacity Stretch Marker (150%) - visualized relatively */}
-                 <div className="absolute h-5 -top-1.5 border-r border-[#444746] z-10 border-dashed transition-all duration-1000" style={{ left: '150%' }}>
-                    <span className="absolute -top-4 -translate-x-1/2 text-[8px] font-mono text-indigo-400/50 transition-all duration-1000">{isAdvancedLevel ? '600m²' : '300m²'} (Máx)</span>
-                 </div>
                </div>
             </div>
 
@@ -623,7 +650,9 @@ const DashboardWinf: React.FC<DashboardWinfProps> = ({ user, onChangeView }) => 
                   isGreen={app.isGreen}
                   isHighlighted={app.requiresActivation && digitalState === 'ACTIVATED'}
                   isWhite={app.id === 'territorio' && digitalState === 'ACTIVATED'}
+                  isComingSoon={app.isComingSoon}
                   onClick={() => {
+                    if (app.isComingSoon) return;
                     if (app.requiresActivation && digitalState !== 'ACTIVATED') {
                       setTriedModule(app.label);
                       setShowLockModal(true);
@@ -783,10 +812,9 @@ const DashboardWinf: React.FC<DashboardWinfProps> = ({ user, onChangeView }) => 
                       Ativar Agora
                     </button>
                     <button 
-                      onClick={() => onChangeView(ViewState.GEO_STRATEGY)}
-                      className="px-3 py-3 bg-[#1e1f20] hover:bg-[#282a2c] text-zinc-300 border border-[#444746] font-bold text-[9px] uppercase tracking-widest rounded-none transition-all"
+                      className="px-3 py-3 bg-[#1e1f20] text-zinc-500 border border-[#444746] font-bold text-[9px] uppercase tracking-widest rounded-none transition-all cursor-not-allowed"
                     >
-                      Configurar
+                      Em breve
                     </button>
                   </div>
                 </div>

@@ -8,7 +8,20 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    sourcemap: false
+    sourcemap: false,
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-ui': ['lucide-react', 'motion', 'framer-motion', 'clsx', 'tailwind-merge'],
+          'vendor-three': ['three'],
+          'vendor-charts': ['recharts', 'd3-geo'],
+          'vendor-maps': ['leaflet', 'react-leaflet', 'react-simple-maps'],
+          'vendor-export': ['jspdf']
+        }
+      }
+    }
   },
   server: {
     port: 3000,

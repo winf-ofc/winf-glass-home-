@@ -207,7 +207,7 @@ const AdminPanel: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     setUpdatingUserId(userId);
     const updatedStatus = !currentStatus;
     try {
-      if (!userId.startsWith('proto-')) {
+      if (!false) {
         await updateDoc(doc(db, 'users', userId), { is_active: updatedStatus });
       }
       setLocalMembers(prev => prev.map(m => m.id === userId ? { ...m, is_active: updatedStatus } : m));
@@ -229,7 +229,7 @@ const AdminPanel: React.FC<{ onBack: () => void }> = ({ onBack }) => {
       if (!uEntity) return;
       const newCoins = Math.max(0, (uEntity.winfCoins || 0) + coinsDiff);
       
-      if (!userId.startsWith('proto-')) {
+      if (!false) {
         await updateDoc(doc(db, 'users', userId), { winfCoins: newCoins });
       }
       setLocalMembers(prev => prev.map(m => m.id === userId ? { ...m, winfCoins: newCoins } : m));
@@ -247,7 +247,7 @@ const AdminPanel: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const handleCustomFieldSave = async (userId: string, fields: Partial<User>) => {
     setUpdatingUserId(userId);
     try {
-      if (!userId.startsWith('proto-')) {
+      if (!false) {
         await updateDoc(doc(db, 'users', userId), fields);
       }
       setLocalMembers(prev => prev.map(m => m.id === userId ? { ...m, ...fields } : m));

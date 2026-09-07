@@ -23,7 +23,7 @@ interface Customer extends CustomerFormData {
 }
 
 const ModuleCustomerRegistration: React.FC<ModuleCustomerRegistrationProps> = ({ onBack }) => {
-  const { addLead } = useWinf();
+  const { addLead, leads } = useWinf();
   const [formData, setFormData] = useState<CustomerFormData>({
     nome: '',
     telefone: '',
@@ -42,11 +42,11 @@ const ModuleCustomerRegistration: React.FC<ModuleCustomerRegistrationProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const filteredCustomers = useMemo(() => {
-    return customers.filter(c => 
-      c.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      c.email.toLowerCase().includes(searchTerm.toLowerCase())
+    return leads.filter(c => 
+      c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (c.email || '').toLowerCase().includes(searchTerm.toLowerCase())
     );
-  }, [customers, searchTerm]);
+  }, [leads, searchTerm]);
 
   const validate = () => {
     const newErrors: Partial<CustomerFormData> = {};
@@ -72,19 +72,19 @@ const ModuleCustomerRegistration: React.FC<ModuleCustomerRegistrationProps> = ({
       }
       setIsSubmitting(true);
       
-      // Simulating DB add and local state update for search
-      const newCustomer: Customer = { ...formData, id: Date.now().toString() };
-      setCustomers([...customers, newCustomer]);
-
       const res = await addLead({
         name: formData.nome,
         phone: formData.telefone,
+        email: formData.email,
         city: formData.endereco,
         service_type: formData.isEspecial ? 'WINF Especial' : 'WINF Select™',
         status: 'new',
         is_public: false,
         source: 'Manual - App Registration',
-        vehicle_model: 'Residencial/Comercial'
+        vehicle_model: 'Residencial/Comercial',
+        category: formData.categoria,
+        is_special: formData.isEspecial,
+        is_recurring: formData.isRecorrente
       });
       setIsSubmitting(false);
 
@@ -92,7 +92,7 @@ const ModuleCustomerRegistration: React.FC<ModuleCustomerRegistrationProps> = ({
         setSuccess(true);
         setTimeout(() => {
           setSuccess(false);
-          setFormData({ nome: '', telefone: '', email: '', endereco: '', isRecorrente: false, isEspecial: false });
+          setFormData({ nome: '', telefone: '', email: '', endereco: '', categoria: 'Cliente Final', isRecorrente: false, isEspecial: false });
         }, 3000);
       } else {
         alert(res.error);
@@ -268,19 +268,19 @@ const ModuleCustomerRegistration: React.FC<ModuleCustomerRegistrationProps> = ({
                       <div key={c.id} className="p-4 bg-[#131314] border border-[#444746] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group hover:border-zinc-500 transition-colors">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="font-bold text-white text-lg">{c.nome}</span>
-                              <span className="px-2 py-0.5 bg-zinc-800 text-zinc-300 text-[10px] uppercase font-bold tracking-widest border border-zinc-700">{c.categoria}</span>
-                              {c.isEspecial && <span className="px-2 py-0.5 bg-amber-500/10 text-amber-500 text-[10px] uppercase font-bold tracking-widest border border-amber-500/20">Especial 100</span>}
-                              {c.isRecorrente && <span className="px-2 py-0.5 bg-blue-500/10 text-blue-400 text-[10px] uppercase font-bold tracking-widest border border-blue-500/20">Recorrente</span>}
+                              <span className="font-bold text-white text-lg">{c.name}</span>
+                              <span className="px-2 py-0.5 bg-zinc-800 text-zinc-300 text-[10px] uppercase font-bold tracking-widest border border-zinc-700">{c.category || 'Cliente'}</span>
+                              {c.is_special && <span className="px-2 py-0.5 bg-amber-500/10 text-amber-500 text-[10px] uppercase font-bold tracking-widest border border-amber-500/20">Especial 100</span>}
+                              {c.is_recurring && <span className="px-2 py-0.5 bg-blue-500/10 text-blue-400 text-[10px] uppercase font-bold tracking-widest border border-blue-500/20">Recorrente</span>}
                             </div>
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-400 font-mono">
-                              <span className="flex items-center gap-1"><Mail size={12} /> {c.email}</span>
-                              <span className="flex items-center gap-1"><Phone size={12} /> {c.telefone}</span>
+                              <span className="flex items-center gap-1"><Mail size={12} /> {c.email || 'N/A'}</span>
+                              <span className="flex items-center gap-1"><Phone size={12} /> {c.phone}</span>
                             </div>
                           </div>
                           <div className="text-xs text-zinc-500 flex items-start gap-1 max-w-xs">
                             <MapPin size={14} className="shrink-0 mt-0.5" />
-                            <span className="line-clamp-2">{c.endereco}</span>
+                            <span className="line-clamp-2">{c.city}</span>
                           </div>
                       </div>
                   ))

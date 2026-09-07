@@ -103,8 +103,8 @@ const ModuleStock: React.FC<ModuleStockProps> = ({ onBack }) => {
         alert(`Agente Neural acionado para reposição de: ${itemNames}`);
     };
 
-    const filteredStock = stockItems.filter(item => 
-        item.product_name?.toLowerCase().includes(searchQuery.toLowerCase())
+    const filteredStock = (stockItems || []).filter(item => 
+        (item.product_name || '').toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     const displayHistory = stockHistory.length > 0 ? stockHistory.slice(0, 5) : [

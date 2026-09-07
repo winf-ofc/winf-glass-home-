@@ -54,13 +54,13 @@ const GlobalSearch: React.FC<GlobalSearchProps> = ({ onClose, onNavigate }) => {
     const query = searchQuery.toLowerCase();
 
     // Filter Modules
-    const filteredModules = allModules.filter(m => 
-      m.title?.toLowerCase().includes(query) || m.desc?.toLowerCase().includes(query)
+    const filteredModules = (allModules || []).filter(m => 
+      (m.title || '').toLowerCase().includes(query) || (m.desc || '').toLowerCase().includes(query)
     ).map(m => ({ ...m, type: 'Tool' as const }));
 
     // Filter Products
-    const filteredProducts = products.filter(p => {
-      const matchesQuery = p.name?.toLowerCase().includes(query) || p.description?.toLowerCase().includes(query);
+    const filteredProducts = (products || []).filter(p => {
+      const matchesQuery = (p.name || '').toLowerCase().includes(query) || (p.description || '').toLowerCase().includes(query);
       const matchesCategory = selectedCategory === 'All' || p.category === selectedCategory;
       
       let matchesDate = true;
@@ -82,8 +82,8 @@ const GlobalSearch: React.FC<GlobalSearchProps> = ({ onClose, onNavigate }) => {
     }).map(p => ({ ...p, type: 'Product' as const }));
 
     // Filter Documents
-    const filteredDocs = documentItems.filter(d => {
-      const matchesQuery = d.title?.toLowerCase().includes(query) || d.content?.toLowerCase().includes(query);
+    const filteredDocs = (documentItems || []).filter(d => {
+      const matchesQuery = (d.title || '').toLowerCase().includes(query) || (d.content || '').toLowerCase().includes(query);
       const matchesCategory = selectedCategory === 'All' || d.category === selectedCategory;
       
       let matchesDate = true;
@@ -104,8 +104,8 @@ const GlobalSearch: React.FC<GlobalSearchProps> = ({ onClose, onNavigate }) => {
     }).map(d => ({ ...d, type: 'Document' as const }));
 
     // Filter Training
-    const filteredTraining = trainingModules.filter(t => {
-      const matchesQuery = t.title?.toLowerCase().includes(query) || t.description?.toLowerCase().includes(query);
+    const filteredTraining = (trainingModules || []).filter(t => {
+      const matchesQuery = (t.title || '').toLowerCase().includes(query) || (t.description || '').toLowerCase().includes(query);
       // Training modules don't have a specific category from the product list, but we can filter by their own category
       const matchesCategory = selectedCategory === 'All' || t.category === selectedCategory;
       return matchesQuery && matchesCategory;

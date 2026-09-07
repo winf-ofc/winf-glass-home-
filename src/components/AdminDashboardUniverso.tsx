@@ -44,9 +44,9 @@ export const AdminDashboardUniverso: React.FC<AdminDashboardUniversoProps> = ({ 
     }
   };
 
-  const filteredInvestments = investments.filter(inv => 
-    inv.investorName?.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    inv.seatCode?.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredInvestments = (investments || []).filter(inv => 
+    (inv.investorName || '').toLowerCase().includes(searchTerm.toLowerCase()) || 
+    (inv.seatCode || '').toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const totalInvested = investments.filter(i => i.status === 'approved').reduce((acc, curr) => acc + (curr.amount || 0), 0);

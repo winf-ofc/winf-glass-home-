@@ -30,7 +30,8 @@ import {
   Database,
   Server,
   AlertTriangle,
-  Lock
+  Lock,
+  FileCheck
 } from 'lucide-react';
 import { ViewState } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -131,7 +132,7 @@ const SOCIAL_MEDIA_DOWNLOADS: SocialDownloadAsset[] = [
 const ModuleArsenal: React.FC<{ onBack: () => void, onNavigate: (view: ViewState) => void }> = ({ onBack, onNavigate }) => {
   const [assets, setAssets] = useState(getArsenalAssets());
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'assets' | 'campaigns' | 'technical' | 'links' | 'martech' | 'documents' | 'ai-generator'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'assets' | 'campaigns' | 'technical' | 'links' | 'martech' | 'documents' | 'ai-generator' | 'dev-docs'>('dashboard');
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [socialFilter, setSocialFilter] = useState<'all' | 'status' | 'feed'>('all');
@@ -252,6 +253,7 @@ const ModuleArsenal: React.FC<{ onBack: () => void, onNavigate: (view: ViewState
                       {[
                         { id: 'dashboard', label: 'Sincronização Diária', icon: Layout },
                         { id: 'documents', label: 'Documentos Oficiais', icon: FileText },
+                        { id: 'dev-docs', label: 'Docs Programadores', icon: Server },
                         { id: 'martech', label: 'Motor MarTech', icon: Activity },
                         { id: 'ai-generator', label: 'Gerador IA Autônomo', icon: Zap },
                         { id: 'assets', label: 'Testes de Criativos', icon: ImageIcon },
@@ -813,7 +815,7 @@ const ModuleArsenal: React.FC<{ onBack: () => void, onNavigate: (view: ViewState
             animate={{ opacity: 1, y: 0 }}
             className="space-y-8 px-4 md:px-0"
           >
-            {false && (!isAdmin && !(user?.id?.startsWith('proto-'))) ? (
+            {false && (!isAdmin && !(false)) ? (
               <div className="py-20 text-center border border-red-500/20 bg-[#181111] p-8 max-w-xl mx-auto mt-10">
                 <Lock className="mx-auto text-red-500 mb-4" size={32} />
                 <h3 className="text-xl font-black text-red-500 uppercase tracking-tighter mb-2">Acesso Restrito</h3>
@@ -928,7 +930,88 @@ const ModuleArsenal: React.FC<{ onBack: () => void, onNavigate: (view: ViewState
           </motion.div>
         )}
 
-        {activeTab !== 'dashboard' && activeTab !== 'martech' && activeTab !== 'documents' && (
+        {activeTab === 'dev-docs' && (
+          <motion.div
+            key="dev-docs"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-8 px-4 md:px-0"
+          >
+            <div className="space-y-6">
+               <div className="mb-6">
+                 <h3 className="text-2xl font-black text-white uppercase italic tracking-tighter flex items-center gap-3">
+                   <div className="w-8 h-8 rounded-none bg-blue-900/20 border border-blue-500/20 flex items-center justify-center">
+                     <Server className="text-blue-500" size={16} />
+                   </div>
+                   Handoff & Engenharia
+                 </h3>
+                 <p className="text-[10px] text-white/40 mt-1 uppercase tracking-widest max-w-xl">
+                   Manuais técnicos, chaves de API e arquitetura de implantação.
+                 </p>
+               </div>
+               
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {documentItems.filter(doc => doc.category === 'Documentos de Utilização Interna' || doc.id?.includes('PROGRAMADOR') || doc.title.includes('PROGRAMADOR')).map((doc, index) => {
+                     const wordCount = doc.content ? doc.content.split(' ').length : 0;
+                     const pages = Math.max(1, Math.ceil(wordCount / 250));
+                     const sizeMB = (Math.max(0.1, wordCount * 0.005)).toFixed(1);
+
+                     return (
+                       <div key={doc.id} className="bg-[#131111] border border-blue-500/20 p-8 flex flex-col justify-between hover:border-blue-500/40 transition-all border-t-blue-500 border-t-4 relative group">
+                          <div className="space-y-6">
+                            <div className="w-14 h-14 bg-gradient-to-br from-blue-600/20 via-[#131111] to-black border border-blue-500/20 flex items-center justify-center text-blue-500/70 group-hover:text-blue-500 transition-all transform group-hover:scale-105">
+                               <Server size={24} />
+                            </div>
+                            
+                            <div className="space-y-1">
+                              <span className="text-[8px] uppercase tracking-[0.3em] text-blue-500/50 font-black block">
+                                Engenharia & Código Oculto
+                              </span>
+                              <h4 className="text-white font-black text-lg leading-tight uppercase italic tracking-tighter">
+                                {doc.title}
+                              </h4>
+                            </div>
+
+                            <div className="text-[11px] text-white/50 leading-relaxed font-medium markdown-body overflow-hidden max-h-32 relative">
+                               {doc.content}
+                               <div className="absolute bottom-0 left-0 w-full height-12 bg-gradient-to-t from-[#131111] to-transparent h-12"></div>
+                            </div>
+
+                            <div className="flex items-center gap-3 text-[9px] font-mono text-blue-500/30 uppercase font-black tracking-widest">
+                              <span className="bg-blue-500/5 px-2 py-0.5 border border-blue-500/10">{sizeMB} MB</span>
+                              <span className="bg-blue-500/5 px-2 py-0.5 border border-blue-500/10">{pages} PÁGINAS TÉCNICAS</span>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-col gap-2 pt-8 mt-8 border-t border-blue-500/10">
+                            <button
+                              onClick={() => handleDownloadCustomDoc(doc)}
+                              disabled={downloadingId === doc.id}
+                              className="w-full flex items-center justify-center gap-3 bg-blue-600/10 text-blue-400 border border-blue-500/20 font-black text-[10px] uppercase tracking-[0.2em] py-3.5 transition-all hover:bg-blue-600 hover:text-white disabled:opacity-50"
+                            >
+                              {downloadingId === doc.id ? (
+                                <span className="inline-block animate-spin rounded-none h-3 w-3 border-2 border-blue-400 border-t-transparent" />
+                              ) : (
+                                <Download size={14} />
+                              )}
+                              {downloadingId === doc.id ? 'COMPILANDO DOC TÉCNICO...' : 'BAIXAR REPOSITÓRIO (PDF)'}
+                            </button>
+                          </div>
+                       </div>
+                     );
+                  })}
+
+                  {documentItems.filter(doc => doc.category === 'Documentos de Utilização Interna' || doc.id?.includes('PROGRAMADOR') || doc.title.includes('PROGRAMADOR')).length === 0 && (
+                     <div className="col-span-full py-12 text-center text-blue-500/40 font-black uppercase tracking-widest text-[10px] border border-blue-500/10 bg-blue-500/5">
+                        Nenhum manifesto técnico encontrado sincronizado.
+                     </div>
+                  )}
+               </div>
+            </div>
+          </motion.div>
+        )}
+
+        {activeTab !== 'dashboard' && activeTab !== 'martech' && activeTab !== 'documents' && activeTab !== 'dev-docs' && activeTab !== 'ai-generator' && (
           <motion.div
             key="grid"
             initial={{ opacity: 0, y: 20 }}

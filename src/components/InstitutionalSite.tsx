@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState, Suspense } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import Lenis from 'lenis';
-import { ArrowLeft, ArrowRight, Shield, Globe, Leaf, Users, ShieldCheck, Cpu } from 'lucide-react';
-import { WINF_CONSTANTS } from '../constants';
+import { CITIES_LIST } from '../data/universo-dark-data';
+import { Leaf, Users, Globe, Building2, CheckCircle, ArrowLeft, ArrowRight, Shield, ShieldCheck, Cpu, X, Music, Send } from 'lucide-react';
+import { WinfLogo } from './WinfLogo';
+import { CentralBrasilDashboard } from './CentralBrasilDashboard';
 
 // ==========================================
 // KOENIGSEGG INSPIRED INTRO
@@ -66,6 +68,8 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
   onNavigateToClientView,
 }) => {
   const [introDone, setIntroDone] = useState(false);
+  const [activeTab, setActiveTab] = useState<'BRAND' | 'PARTNER'>(territory === 'Brasil' ? 'PARTNER' : 'BRAND');
+  const [showTerritories, setShowTerritories] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: containerRef });
   
@@ -101,9 +105,7 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
 
   return (
     <div ref={containerRef} className="relative min-h-screen bg-[#131314] text-white selection:bg-white selection:text-black font-sans overflow-x-hidden">
-      {!introDone && <IntroExperience onComplete={() => setIntroDone(true)} />}
-
-      {territory && introDone && (
+      {territory && (
         <div className="fixed top-0 left-0 w-full z-[60] bg-white text-black p-2 flex justify-center items-center shadow-lg transform translate-y-0 transition-transform">
            <div className="flex items-center gap-2 text-xs md:text-sm font-mono opacity-80">
               <Globe size={14} />
@@ -116,7 +118,7 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
       {/* Clean Navigation */}
       <motion.nav 
         initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : -10 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.2 }}
         className={`fixed top-0 w-full z-50 p-6 md:p-8 flex items-center justify-between mix-blend-difference text-white ${territory ? 'mt-8' : ''}`}
       >
@@ -129,6 +131,26 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
               <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" /> BACK
             </button>
           )}
+
+          {territory === 'Brasil' && (
+            <div className="hidden sm:flex items-center gap-1 bg-white/5 border border-white/10 p-1 rounded-none scale-90">
+              <button 
+                onClick={() => setActiveTab('BRAND')}
+                className={`px-4 py-2 text-[9px] font-black uppercase tracking-widest transition-all ${activeTab === 'BRAND' ? 'bg-white text-black' : 'text-zinc-500 hover:text-white'}`}
+              >
+                A Marca
+              </button>
+              <button 
+                onClick={() => setActiveTab('PARTNER')}
+                className={`px-4 py-2 text-[9px] font-black uppercase tracking-widest transition-all ${activeTab === 'PARTNER' ? 'bg-white text-black' : 'text-zinc-500 hover:text-white'}`}
+              >
+                <div className="flex items-center gap-2">
+                   <Building2 size={12} />
+                   <span>Central Brasil</span>
+                </div>
+              </button>
+            </div>
+          )}
         </div>
         <div className="font-light tracking-[0.4em] text-[12px] uppercase">
           WINF<span className="font-bold">™</span>
@@ -136,161 +158,109 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
       </motion.nav>
 
       <div className="relative z-10 w-full">
+        {activeTab === 'PARTNER' && territory === 'Brasil' ? (
+          <CentralBrasilDashboard />
+        ) : (
+          <>
              {/* ================= HERO SECTION ================= */}
-        <section className="relative h-screen flex flex-col justify-end pb-24 px-6 md:px-12 overflow-hidden">
+        <section className="relative h-screen flex flex-col justify-center px-6 md:px-12 py-32">
           <motion.div 
-            style={{ y: yHero, opacity: opacityHero }} 
-            className="absolute inset-0 z-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-7xl mx-auto w-full"
           >
-            <div className="absolute inset-0 bg-[#131314]/60 z-10" />
-            <img 
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop" 
-              alt="High-End Architecture" 
-              className="w-full h-full object-cover object-center"
-            />
-          </motion.div>
-
-          <motion.div 
-            className="relative z-20 max-w-7xl mx-auto w-full"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 30 }}
-            transition={{ duration: 1.5, delay: 0.4 }}
-          >
-            <span className="text-xs md:text-[10px] md:text-[12px] uppercase tracking-[0.4em] font-medium text-white/70 mb-6 block">
-              O estado da arte em controle de energia radiante.
-            </span>
-            <h1 className="text-5xl md:text-8xl lg:text-[7rem] font-heading font-bold tracking-tighter uppercase leading-[0.85] text-white">
-              WINF™:<br />
-              <span className="text-white/60">A SOBERÂNIA DO CONFORTO TÉRMICO.</span>
+            <h1 className="text-6xl md:text-[8rem] font-black tracking-tighter uppercase leading-[0.9] mb-8">
+              A CIÊNCIA <br /> DO CONFORTO
             </h1>
+            <p className="text-xl md:text-3xl font-light text-white/60 max-w-2xl mb-12">
+              Especialistas em películas arquitetônicas de alta performance: controle solar, bloqueio infravermelho e segurança reforçada para vidros, portas e janelas.
+            </p>
           </motion.div>
         </section>
 
-        {/* ================= IN-HOUSE INNOVATIONS ================= */}
-        <section className="relative min-h-screen flex items-center bg-zinc-950 py-32 px-6 md:px-12">
-          <div className="max-w-7xl mx-auto w-full">
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1 }}
-              className="mb-20"
-            >
-              <h2 className="text-3xl md:text-6xl font-heading font-light uppercase tracking-tighter text-white">
-                A CIÊNCIA <span className="font-bold">DO CONFORTO</span>
-              </h2>
-              <div className="w-24 h-1 bg-white/20 mt-8" />
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-16">
-              {[
-                { title: "Estética Inviolável", desc: "A integridade visual do seu projeto é absoluta. Nossa tecnologia de nanolâminas domina o espectro solar sem alterar a transparência ou a fachada original. Um desempenho extremo existe em silêncio.", icon: Globe },
-                { title: "Eficiência Térmica de Alta Densidade", desc: "Neutralizamos a carga térmica de origem. Repelimos a radiação infravermelha (TIR 98%+) diretamente na superfície do vidro, garantindo um balanço energético otimizado com engenharia de precisão.", icon: Shield },
-                { title: "Blindagem de Patrimônio", desc: "A luz natural não é um risco. Bloqueamos 99,9% da radiação ultravioleta (UVR), eliminando o desgaste fotoquímico e preservando a integridade de interiores e ativos de alto valor.", icon: Cpu }
-              ].map((item, idx) => (
-                <motion.div 
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 1, delay: idx * 0.2 }}
-                  className="group"
-                >
-                  <item.icon size={32} className="text-white/30 mb-8 group-hover:text-white transition-colors duration-500" />
-                  <h3 className="text-xl font-heading font-bold uppercase tracking-widest text-white mb-4">{item.title}</h3>
-                  <p className="text-zinc-400 font-light leading-relaxed">{item.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= SOBRE A ARQUITETURA ================= */}
-        <section className="relative h-[120vh] flex items-center overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black z-10 opacity-80" />
-            <motion.img 
-              initial={{ scale: 1.1 }}
-              whileInView={{ scale: 1 }}
-              transition={{ duration: 3 }}
-              viewport={{ once: true }}
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2000&auto=format&fit=crop" 
-              alt="Supremacia Arquitetônica" 
-              className="w-full h-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-1000"
-            />
-          </div>
-
-          <div className="relative z-20 max-w-7xl mx-auto w-full px-6 md:px-12 flex flex-col justify-center">
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.2 }}
-              className="max-w-2xl"
-            >
-              <div className="flex items-center gap-4 mb-6">
-                <ShieldCheck size={20} className="text-white" />
-                <span className="text-xs md:text-[10px] uppercase tracking-[0.4em] font-bold text-white">O Padrão Oculto do Conforto</span>
-              </div>
-              <h2 className="text-5xl md:text-7xl font-heading font-bold uppercase tracking-tighter text-white mb-10 leading-[0.9]">
-                ASSUMA O CONTROLE <span className="font-light text-white/60">DO SEU AMBIENTE.</span>
-              </h2>
-              <div className="space-y-6 text-zinc-300 font-light text-lg md:text-xl leading-relaxed">
-                <p>
-                  Fachadas envidraçadas são obras de arte, não fontes de desequilíbrio térmico. Nós nos integramos luxo e bem-estar através de uma malha tecnológica de alto desempenho que isola o ambiente sem comprometer a clareza ótica. A WINF™ neutraliza o desconforto radiante, garantindo que a grandiosidade arquitetônica seja sustentada pela eficiência operacional.
+        {/* ================= LOCAL SEO SECTION ================= */}
+        <section className="py-20 px-6 md:px-12 bg-white text-black">
+            <div className="max-w-7xl mx-auto text-center">
+                <h2 className="text-3xl md:text-5xl font-bold uppercase tracking-tight mb-8">Atendimento WINF™ Brasil</h2>
+                <p className="text-lg text-zinc-600 max-w-3xl mx-auto mb-12">
+                    Nossa engenharia de películas está disponível em todo o território nacional. 
+                    Conte com especialistas locais, como em Santos e grandes metrópoles, para soluções 
+                    personalizadas de controle térmico, segurança e design inteligente para vidros residenciais e corporativos.
                 </p>
+                <button 
+                  onClick={() => setShowTerritories(true)}
+                  className="bg-black text-white px-8 py-4 uppercase tracking-widest text-xs font-bold hover:bg-zinc-800 transition-all"
+                >
+                  Quer ver se seu território ainda está disponível?
+                </button>
+            </div>
+        </section>
+
+        {/* ================= SERVICES ================= */}
+        <section className="py-32 px-6 md:px-12 bg-[#050505]">
+          <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
+            {[
+              { title: "Conforto Térmico Invisível", desc: "Nanolâminas cerâmicas patenteadas que bloqueiam 98% do calor infravermelho, preservando a transparência total e a vista panorâmica." },
+              { title: "Blindagem Arquitetônica", desc: "Filmes de alta performance com multi-camadas que garantem resistência contra impactos e vandalismo, certificados globalmente." },
+              { title: "Privacidade Inteligente (PDLC)", desc: "Tecnologia de cristal líquido que transforma vidros transparentes em opacos instantaneamente, ideal para privacidade corporativa e luxo residencial." },
+              { title: "Patentes de Alta Performance", desc: "Materiais exclusivos WINF™ de linha internacional, disponíveis no Brasil, que eliminam 99,9% dos raios UV preservando o mobiliário de luxo." }
+            ].map((item, i) => (
+              <div key={i} className="p-10 border border-white/5 hover:border-white/20 transition-all bg-white/5">
+                <h3 className="text-xl font-bold uppercase tracking-widest mb-6">{item.title}</h3>
+                <p className="text-white/50 leading-relaxed font-light">{item.desc}</p>
               </div>
-            </motion.div>
+            ))}
           </div>
         </section>
 
-        {/* ================= SUSTENTABILIDADE & RESPONSABILIDADE ================= */}
-        <section className="relative py-32 px-6 md:px-12 bg-[#131314]">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-32">
-            
-            {/* Sustentabilidade */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.2 }}
-              className="flex flex-col group"
-            >
-              <div className="w-16 h-16 bg-white/5 rounded-none flex items-center justify-center mb-8 border border-[#444746] group-hover:bg-white transition-colors duration-500">
-                <Leaf className="text-white group-hover:text-black transition-colors duration-500" size={24} />
+        {/* ================= PROJECTS GALLERY ================= */}
+        <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-20">Projetos e Aplicações</h2>
+          <div className="grid md:grid-cols-2 gap-12">
+            {[
+              { title: "Fachadas em Structural Glazing", cat: "Corporativo", desc: "Tecnologia de colagem de alto desempenho com películas de controle térmico extremo." },
+              { title: "Controle Solar Residencial", cat: "Controle Solar", desc: "Redução de até 40% na carga térmica com nanolâminas de alta transparência." },
+              { title: "Blindagem de Segurança", cat: "Segurança", desc: "Filmes de alta performance para proteção contra impactos e vandalismo em janelas." },
+              { title: "Privacidade e Design", cat: "Privacidade", desc: "Películas decorativas e inteligentes para divisórias de alto padrão." },
+              { title: "WINF SELECT | Controle Solar", cat: "Controle Solar", desc: "Redução térmica de alta performance em fachadas envidraçadas, mantendo clareza ótica total." },
+              { title: "WINF SELECT | Película Inteligente", cat: "Privacidade", desc: "Vidros que alternam entre transparente e opaco por comando, ideais para salas de reuniões." },
+              { title: "WINF SELECT | Blindagem de Segurança", cat: "Segurança", desc: "Filmes de alta resistência contra vandalismo e impacto, certificados para proteção de ativos críticos." },
+              { title: "WINF SELECT | Película Decorativa", cat: "Privacidade", desc: "Aplicação geométrica exclusiva que garante privacidade com design de alto luxo." }
+            ].map((proj, i) => (
+              <div key={i} className="group cursor-pointer">
+                <div className="aspect-video bg-white/5 mb-6 group-hover:bg-white/10 transition-all" />
+                <span className="text-[10px] uppercase font-bold text-amber-500 tracking-widest">{proj.cat}</span>
+                <h3 className="text-xl font-bold uppercase tracking-tight my-2">{proj.title}</h3>
+                <p className="text-white/50 text-sm font-light">{proj.desc}</p>
               </div>
-              <h2 className="text-3xl md:text-5xl font-heading font-black uppercase tracking-tighter text-white mb-8">
-                Sustentabilidade via Engenharia.
-              </h2>
-              <div className="h-px w-full bg-white/10 mb-8" />
-              <p className="text-zinc-400 font-light leading-relaxed text-lg mb-6">
-                Arquitetura icônica exige responsabilidade sistêmica. Ao mitigar um incidente de carga solar, reduzimos a demanda de climatização, promovendo a descarbonização e a inteligência financeira através do balanço energético constante.
-              </p>
-            </motion.div>
-
-            {/* Responsabilidade Social */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.2, delay: 0.2 }}
-              className="flex flex-col group"
-            >
-              <div className="w-16 h-16 bg-white/5 rounded-none flex items-center justify-center mb-8 border border-[#444746] group-hover:bg-white transition-colors duration-500">
-                <Users className="text-white group-hover:text-black transition-colors duration-500" size={24} />
-              </div>
-              <h2 className="text-3xl md:text-5xl font-heading font-black uppercase tracking-tighter text-white mb-8">
-                Chancela de Elite na Execução.
-              </h2>
-              <div className="h-px w-full bg-white/10 mb-8" />
-              <p className="text-zinc-400 font-light leading-relaxed text-lg mb-6">
-                A tecnologia de ponta exige uma execução certificada. Nossa rede de especialistas opera sob os protocolos de governança WINF™, garantindo uma intervenção técnica impecável, silenciosa e em total harmonia com o projeto original.
-              </p>
-            </motion.div>
-
+            ))}
           </div>
         </section>
+
+        {/* Territories Modal */}
+        <AnimatePresence>
+          {showTerritories && (
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-6"
+            >
+              <div className="bg-[#0a0a0a] border border-white/10 p-12 w-full max-w-4xl max-h-[80vh] overflow-y-auto relative">
+                <button onClick={() => setShowTerritories(false)} className="absolute top-8 right-8"><X /></button>
+                <h2 className="text-4xl font-bold uppercase mb-10 tracking-tighter">Territórios para Ativação</h2>
+                <div className="grid md:grid-cols-2 gap-4">
+                  {CITIES_LIST.filter(city => city.status === 'Livre').map((city, i) => (
+                    <div key={i} className="p-6 bg-white/5 border border-white/5 flex justify-between items-center">
+                      <span className="text-sm uppercase tracking-widest">{city.city} - {city.state}</span>
+                      <span className="text-[10px] uppercase font-bold text-green-500">
+                        {city.status}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* ================= FINAL CTA ================= */}
         <section className="relative py-48 px-6 bg-[#131314] flex flex-col items-center justify-center text-center overflow-hidden">
@@ -331,7 +301,7 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
                   onClick={onNavigateToClientView}
                   className="group flex items-center justify-center gap-4 bg-transparent text-amber-500 border border-amber-500/30 px-12 py-5 font-bold uppercase tracking-[0.2em] text-xs md:text-[10px] hover:bg-amber-500 hover:text-black transition-all duration-500"
                 >
-                  Versão do Cliente
+                  Viva a Experiência
                 </button>
               )}
               
@@ -346,18 +316,37 @@ const InstitutionalSite: React.FC<InstitutionalSiteProps> = ({
             </div>
           </motion.div>
         </section>
+        </>
+        )}
         
-         {/* Minimal Footer */}
-         <footer className="py-12 px-6 md:px-12 flex flex-col items-center gap-6 border-t border-[#444746] bg-[#131314] text-center">
-           <div className="flex items-center gap-8 text-[10px] uppercase tracking-[0.3em] text-zinc-500 font-bold">
-             <a href="https://www.instagram.com/winfpartners/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
-               INSTAGRAM
-             </a>
-             <span className="hover:text-white transition-colors cursor-pointer">
-               LEGAL SECURITIES (INPI_DEED)
-             </span>
-           </div>
-         </footer>
+          <footer className="py-12 px-6 md:px-12 flex flex-col items-center gap-12 border-t border-[#444746] bg-[#131314] text-center">
+            <div className="flex items-center gap-6 text-zinc-500 text-[10px] uppercase tracking-[0.2em] font-bold">
+                <a href="#" aria-label="LinkedIn" className="hover:text-white transition-colors">
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="#" aria-label="X / Twitter" className="hover:text-white transition-colors">
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" aria-label="Facebook" className="hover:text-white transition-colors">
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.12 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.89h-2.33v6.99C18.34 21.12 22 16.99 22 12z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/winfpartners/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-white transition-colors">
+                  <svg className="w-4 h-4 stroke-current fill-none" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="#" aria-label="Send" className="hover:text-white transition-colors">
+                  <Send size={16} />
+                </a>
+                <a href="#" aria-label="Music" className="hover:text-white transition-colors">
+                  <Music size={16} />
+                </a>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-6 text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-bold">
+              {['AeroCore', 'NeoSkin', 'WINF Partners', 'Synthwave.fm', 'Universo Dark'].map(brand => (
+                  <a key={brand} href="#" className="hover:text-white transition-colors">{brand}</a>
+              ))}
+              <span className="cursor-pointer hover:text-white transition-colors">LEGAL SECURITIES (INPI_DEED)</span>
+            </div>
+          </footer>
 
       </div>
     </div>

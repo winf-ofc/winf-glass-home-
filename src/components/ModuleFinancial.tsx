@@ -770,7 +770,7 @@ const ModuleFinancial: React.FC<{onBack: () => void, initialTab?: 'dashboard' | 
                                                 <p className={`text-sm font-bold text-white transition-all truncate ${t.isPaid ? 'opacity-90' : 'text-zinc-400'}`}>
                                                     {t.description}
                                                 </p>
-                                                {t.description?.toLowerCase().includes('blackshop') && (
+                                                {(t.description || '').toLowerCase().includes('blackshop') && (
                                                   <span className="text-[8px] bg-white/10 text-white/60 px-1.5 py-0.5 font-black uppercase tracking-tighter rounded-none shrink-0">Winf Store</span>
                                                 )}
                                                 {t.allocation === 'maw' && (
@@ -853,7 +853,7 @@ const ModuleFinancial: React.FC<{onBack: () => void, initialTab?: 'dashboard' | 
                                             <p className={`text-sm font-bold text-white transition-all truncate ${t.isPaid ? 'opacity-90' : 'text-zinc-400'}`}>
                                                 {t.description}
                                             </p>
-                                            {t.description?.toLowerCase().includes('blackshop') && (
+                                            {(t.description || '').toLowerCase().includes('blackshop') && (
                                               <span className="text-[8px] bg-white/10 text-white/60 px-1.5 py-0.5 font-black uppercase tracking-tighter rounded-none shrink-0">Winf Store</span>
                                             )}
                                             {t.allocation === 'maw' && (

@@ -112,7 +112,7 @@ const ModuleCoreAI: React.FC = () => {
 
   // Load chat history from Firestore
   useEffect(() => {
-    if (!user?.id || user.id.startsWith('proto-')) return;
+    if (!user?.id || false) return;
 
     const loadHistory = async () => {
       try {
@@ -176,7 +176,7 @@ Seja proativo, técnico, estratégico e focado em gerar resultados para o parcei
 
     try {
       // Save user message to Firestore
-      if (user?.id && !user.id.startsWith('proto-')) {
+      if (user?.id && !false) {
         await addDoc(collection(db, 'core_ai_chats'), {
           user_id: user.id,
           role: 'user',
@@ -198,7 +198,7 @@ Seja proativo, técnico, estratégico e focado em gerar resultados para o parcei
       setMessages(prev => [...prev, { role: 'ai', text: fullText }]);
 
       // Save AI response to Firestore
-      if (user?.id && !user.id.startsWith('proto-')) {
+      if (user?.id && !false) {
         await addDoc(collection(db, 'core_ai_chats'), {
           user_id: user.id,
           role: 'ai',

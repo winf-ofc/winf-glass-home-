@@ -958,9 +958,9 @@ APRESENTADO POR: PARCEIRO WINF™ // INTELLECTUAL PROPERTY REVERSED
       if (!user?.id) return;
 
       // 1. Load signatures from Firestore (with localstorage fallback)
-      if (!user.id.startsWith('proto-')) {
+      if (!false) {
         try {
-          const q = query(collection(db, 'doc_signatures'), where('userId', '==', user.id));
+          const q = query(collection(db, 'doc_signatures'), where('user_id', '==', user.id));
           const snapshot = await getDocs(q);
           const sigs = snapshot.docs.map(docu => docu.data().docId);
           setSignedDocIds(sigs);
@@ -979,7 +979,7 @@ APRESENTADO POR: PARCEIRO WINF™ // INTELLECTUAL PROPERTY REVERSED
       }
 
       // 2. Load recent audit logs from Firestore (with fallbacks)
-      if (!user.id.startsWith('proto-')) {
+      if (!false) {
         try {
           const qLogs = query(
             collection(db, 'agent_logs'), 
@@ -1984,10 +1984,10 @@ APRESENTADO POR: PARCEIRO WINF™ // INTELLECTUAL PROPERTY REVERSED
     // Sign complete
     const biometricHash = 'sha256_' + Math.random().toString(16).substring(2, 12);
 
-    if (user?.id && !user.id.startsWith('proto-')) {
+    if (user?.id && !false) {
       try {
         await addDoc(collection(db, 'doc_signatures'), {
-          userId: user.id,
+          user_id: user.id,
           userEmail: user.email || '',
           userName: signatureName,
           userCPF: signatureCPF,
@@ -2515,7 +2515,7 @@ APRESENTADO POR: PARCEIRO WINF™ // INTELLECTUAL PROPERTY REVERSED
                       <td className="px-6 py-4 text-right">
                         <button
                           onClick={async () => {
-                            if (user?.id && !user.id.startsWith('proto-')) {
+                            if (user?.id && !false) {
                               try {
                                 await deleteDoc(doc(db, 'doc_vault', file.id));
                                 triggerNotification('Documento Removido', `O arquivo "${file.title}" foi eliminado do Firestore.`);
@@ -2614,7 +2614,7 @@ APRESENTADO POR: PARCEIRO WINF™ // INTELLECTUAL PROPERTY REVERSED
                     const previewType = consentDoc.type;
                     setConsentDoc(null);
 
-                    if (user?.id && !user.id.startsWith('proto-')) {
+                    if (user?.id && !false) {
                       try {
                         await addDoc(collection(db, 'agent_logs'), {
                           user_id: user.id,

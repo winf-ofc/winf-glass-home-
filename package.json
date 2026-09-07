@@ -1,18 +1,19 @@
 {
   "name": "eco-sistema-winf",
+  "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "vite build",
-    "lint": "eslint .",
-    "start": "node server.ts"
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "start": "node dist/server.cjs",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@google/genai": "^1.50.1",
     "@react-pdf/renderer": "^4.5.1",
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.17.14",
     "@tailwindcss/vite": "^4.2.2",
     "@types/d3-geo": "^3.1.0",
     "@types/express": "^5.0.6",
@@ -55,10 +56,8 @@
   },
   "devDependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
     "eslint": "^10.3.0"
-  },
-  "overrides": {
-    "react": "$react",
-    "react-dom": "$react-dom"
   }
 }
